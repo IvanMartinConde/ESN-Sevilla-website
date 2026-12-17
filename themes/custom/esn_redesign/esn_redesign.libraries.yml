@@ -12,3 +12,33 @@ global-styling:
 
   js:
     js/custom.js: {}
+
+# CSS que antes estaba guardado en la base de datos con el módulo Asset Injector.
+# Se carga después de global-styling y en el mismo orden que antes,
+# para que la web se vea exactamente igual. Ver css/legacy/README.md.
+legacy:
+  version: 1.x
+  css:
+    theme:
+      css/legacy/quienes-somos.css: {}
+      css/legacy/actividades-de-esn.css: {}
+      css/legacy/blog.css: {}
+      css/legacy/blog-de-silvio.css: {}
+      css/legacy/cabecera.css: {}
+      css/legacy/causas.css: {}
+      css/legacy/conocer-sevilla.css: {}
+      css/legacy/discount-ppage.css: {}
+      css/legacy/esn-goes-to.css: {}
+      css/legacy/esncard.css: {}
+      css/legacy/fuente-kelson.css: {}
+      css/legacy/gateways.css: {}
+      css/legacy/google-translate.css: {}
+      css/legacy/mapa.css: {}
+      css/legacy/menu-supperfish.css: {}
+      css/legacy/news-blog-silvio.css: {}
+      css/legacy/pagina-principal.css: {}
+      css/legacy/partners-transaccion.css: {}
+      css/legacy/semana-santa.css: {}
+      css/legacy/viajes-de-esn.css: {}
+  dependencies:
+    - esn_redesign/global-styling

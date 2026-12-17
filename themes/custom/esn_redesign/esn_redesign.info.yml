@@ -6,6 +6,7 @@ base theme: bartik
 
 libraries:
   - esn_redesign/global-styling
+  - esn_redesign/legacy
 
 regions:
   header: Header
