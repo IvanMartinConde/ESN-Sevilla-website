@@ -1,0 +1,264 @@
+/* ===================================================
+   PORTADA: SECCIONES NUEVAS
+   El contenido de cada sección es un bloque de Drupal (HTML completo);
+   el HTML de referencia está en bloques/. Aquí solo va el diseño.
+   Ver PORTADA.md.
+   =================================================== */
+
+/* ---------- ¿Acabas de llegar a Sevilla? ---------- */
+
+/* Mismo ancho que la tarjeta "ESN Sevilla" de debajo (85 %, máx. 1400 px),
+   para que queden alineadas. El bloque hereda Kelson de .field__item;
+   aquí se vuelve a la fuente del tema. */
+.esn-pasos {
+  width: 85%;
+  max-width: 1400px;
+  margin: 3rem auto 1rem;
+  padding: 0;
+  font-family: var(--font-base);
+}
+
+.esn-pasos .esn-pasos__titulo {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-base);
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: #0f172a;
+}
+
+.esn-pasos .esn-pasos__lista {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.esn-pasos .esn-paso {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  list-style: none;
+}
+
+.esn-pasos .esn-paso__numero {
+  font-family: 'kelson', var(--font-base);
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--esn-magenta);
+}
+
+.esn-pasos .esn-paso:nth-child(3) .esn-paso__numero {
+  color: var(--esn-cyan-dark);
+}
+
+.esn-pasos .esn-paso__nombre {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.esn-pasos .esn-paso__texto {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+/* Botón en burbuja al final de la tarjeta, alineado abajo aunque el texto
+   sea corto. En azul ESN; el de la ESNcard se cambia a naranja más abajo. */
+.esn-pasos .esn-paso__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--esn-dark-blue);
+  font-family: var(--font-base);
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  transition: transform 0.15s ease-out, background-color 0.2s ease;
+}
+
+.esn-pasos .esn-paso__enlace:hover {
+  background: #3d41b0;
+  color: var(--white);
+}
+
+/* Al pulsar se hunde un poco: confirma el toque, también en móvil. */
+.esn-pasos .esn-paso__enlace:active {
+  transform: scale(0.97);
+}
+
+.esn-pasos .esn-paso__enlace::after {
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+.esn-pasos .esn-paso__enlace:hover::after {
+  transform: translateX(3px);
+}
+
+.esn-pasos .esn-paso__enlace:focus-visible {
+  outline: 3px solid var(--esn-cyan-dark);
+  outline-offset: 3px;
+}
+
+/* Paso 1 (ESNcard): el más importante, en azul ESN. */
+.esn-pasos .esn-paso--principal {
+  border-color: var(--esn-dark-blue);
+  background: var(--esn-dark-blue);
+  box-shadow: 0 10px 24px rgba(46, 49, 146, 0.25);
+}
+
+.esn-pasos .esn-paso--principal .esn-paso__numero {
+  color: var(--esn-cyan);
+}
+
+.esn-pasos .esn-paso--principal .esn-paso__nombre {
+  font-size: 1.6rem;
+  color: var(--white);
+}
+
+.esn-pasos .esn-paso--principal .esn-paso__texto {
+  color: #e2e8f0;
+}
+
+/* En el paso principal el enlace es un botón naranja, como "¿Quiénes somos?". */
+.esn-pasos .esn-paso--principal .esn-paso__enlace {
+  background: var(--esn-orange);
+  color: var(--esn-dark-blue);
+}
+
+.esn-pasos .esn-paso--principal .esn-paso__enlace:hover {
+  background: #ffa31a;
+  color: var(--esn-dark-blue);
+}
+
+.esn-pasos .esn-paso--principal .esn-paso__enlace:focus-visible {
+  outline-color: var(--white);
+}
+
+/* Paso principal con dos botones (ESNcard y Descuentos), abajo de la tarjeta. */
+.esn-pasos .esn-paso__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.esn-pasos .esn-paso__acciones .esn-paso__enlace {
+  margin-top: 0;
+}
+
+/* Segundo botón: contorno blanco, para que el naranja siga siendo el principal. */
+.esn-pasos .esn-paso--principal .esn-paso__enlace--secundario {
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  background: transparent;
+  color: var(--white);
+}
+
+.esn-pasos .esn-paso--principal .esn-paso__enlace--secundario::after {
+  content: none;
+}
+
+.esn-pasos .esn-paso--principal .esn-paso__enlace--secundario:hover {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+/* Tablet: el paso principal ocupa toda la fila y los otros dos debajo. */
+@media (max-width: 1023px) {
+  .esn-pasos .esn-pasos__lista {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .esn-pasos .esn-paso--principal {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Móvil: uno debajo de otro, con el mismo ancho que la tarjeta ESN Sevilla
+   en móvil (100 % - 24 px, máx. 420 px). */
+@media (max-width: 768px) {
+  .esn-pasos {
+    width: calc(100% - 24px);
+    max-width: 420px;
+    margin-top: 2rem;
+  }
+
+  .esn-pasos .esn-pasos__lista {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .esn-pasos .esn-paso {
+    padding: 1.25rem;
+  }
+}
+
+/* ---------- Animaciones al pasar el ratón (solo portátil/escritorio) ----------
+   (hover: hover) and (pointer: fine) deja fuera las pantallas táctiles, donde
+   el hover se queda "pegado" tras tocar. */
+@media (hover: hover) and (pointer: fine) {
+  /* La tarjeta sube 4 px, crece la sombra y el borde toma el color de su número. */
+  .esn-pasos .esn-paso {
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+  }
+
+  .esn-pasos .esn-paso:hover {
+    transform: translateY(-4px);
+    border-color: var(--esn-magenta);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+  }
+
+  .esn-pasos .esn-paso:nth-child(3):hover {
+    border-color: var(--esn-cyan-dark);
+  }
+
+  .esn-pasos .esn-paso--principal:hover {
+    border-color: var(--esn-dark-blue);
+    box-shadow: 0 18px 36px rgba(46, 49, 146, 0.35);
+  }
+
+  /* Los botones crecen un poco. */
+  .esn-pasos .esn-paso__enlace:hover {
+    transform: scale(1.05);
+  }
+
+  .esn-pasos .esn-paso__enlace:hover:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Menos movimiento: sin desplazamientos ni cambios de tamaño; el cambio de
+   sombra y de color se mantiene. */
+@media (prefers-reduced-motion: reduce) {
+  .esn-pasos .esn-paso:hover,
+  .esn-pasos .esn-paso__enlace:hover,
+  .esn-pasos .esn-paso__enlace:active,
+  .esn-pasos .esn-paso__enlace:hover::after {
+    transform: none;
+  }
+}
