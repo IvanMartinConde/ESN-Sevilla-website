@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Campos de cada fila de la vista "frontpage" (listado de /node, la portada).
+ *
+ * La vista pone el campo "Título de página" dentro de un <h1> en cada fila.
+ * Eso deja varios <h1> en la portada (y vacíos cuando el contenido no tiene
+ * ese campo), cuando debe haber uno solo: el del bloque "H1 SEO portada".
+ *
+ * Esta plantilla:
+ * - convierte esos <h1> en <h2>;
+ * - no pinta un campo con etiqueta (h1, h2…) si no tiene texto.
+ *
+ * Igual que la de core (views-view-fields.html.twig) en todo lo demás.
+ */
+#}
+{% for field in fields -%}
+  {% set element = field.element_type == 'h1' ? 'h2' : field.element_type %}
+  {% set is_empty_heading = element in ['h2', 'h3', 'h4', 'h5', 'h6'] and field.content|render|striptags|trim is empty %}
+  {% if not is_empty_heading %}
+    {{ field.separator }}
+    {%- if field.wrapper_element -%}
+      <{{ field.wrapper_element }}{{ field.wrapper_attributes }}>
+    {%- endif %}
+    {%- if field.label -%}
+      {%- if field.label_element -%}
+        <{{ field.label_element }}{{ field.label_attributes }}>{{ field.label }}{{ field.label_suffix }}</{{ field.label_element }}>
+      {%- else -%}
+        {{ field.label }}{{ field.label_suffix }}
+      {%- endif %}
+    {%- endif %}
+    {%- if element -%}
+      <{{ element }}{{ field.element_attributes }}>{{ field.content }}</{{ element }}>
+    {%- else -%}
+      {{ field.content }}
+    {%- endif %}
+    {%- if field.wrapper_element -%}
+      </{{ field.wrapper_element }}>
+    {%- endif %}
+  {% endif %}
+{%- endfor %}
