@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Destacado de la portada: los eventos próximos, del más cercano al más
+ * lejano (ver esn_redesign_preprocess_block()). El primero es la portada.
+ * El paso de diapositivas está en js/custom.js.
+ * Sin eventos próximos, el bloque no se muestra.
+ */
+#}
+{% if eventos %}
+  <div{{ attributes.addClass('esn-destacado') }}>
+    {{ title_prefix }}
+    {{ title_suffix }}
+    <div class="destacado-slider" id="destacadoSlider" aria-roledescription="carrusel" aria-label="Próximos eventos">
+      {% for evento in eventos %}
+        <div class="destacado-slide{{ loop.first ? ' active' }}" data-fin="{{ evento.fin }}" aria-roledescription="diapositiva" aria-label="{{ loop.index }} de {{ eventos|length }}"{{ not loop.first ? ' aria-hidden="true"' }}>
+          {% if evento.imagen %}
+            <img class="destacado-bg" src="{{ evento.imagen }}" alt="" {{ loop.first ? 'fetchpriority="high"' : 'loading="lazy"' }}>
+          {% endif %}
+          <div class="destacado-overlay"></div>
+          <div class="destacado-content">
+            <h2 class="destacado-title">{{ evento.titulo }}</h2>
+            <p class="destacado-subtitle"><time datetime="{{ evento.fecha_iso }}">{{ evento.fecha }}</time></p>
+            <a class="destacado-btn" href="{{ url_eventos }}"{{ not loop.first ? ' tabindex="-1"' }}>Ver más</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% if eventos|length > 1 %}
+      <button type="button" class="destacado-arrow prev" aria-label="Evento anterior">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="destacado-arrow next" aria-label="Evento siguiente">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="destacado-dots" id="destacadoDots">
+        {% for evento in eventos %}
+          <button type="button" class="destacado-dot{{ loop.first ? ' active' }}" aria-label="Ir a {{ evento.titulo }}"{{ loop.first ? ' aria-current="true"' }}></button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

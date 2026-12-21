@@ -117,3 +117,21 @@ Los textos están en la base de datos, así que hay que cambiarlos a mano:
 3. **Título de la página de privacidad.** Contenido → «Pólitica de privacidad
    y protección de datos» → Editar → título `Política de privacidad y
    protección de datos` → Crear nueva revisión → Guardar.
+
+## Destacado automático (próximos eventos)
+
+No hay que crear nada en Drupal: se despliega con el código
+(`templates/block/block--destacadodelmes.html.twig`, `esn_redesign.theme`,
+`css/hero.css` y `js/custom.js`). Después de desplegar, **vaciar la caché**.
+
+- El bloque «Destacado del mes» sigue en su sitio, pero ya no se usa su
+  contenido: muestra solo los **eventos publicados que aún no han pasado**, del
+  más próximo al más lejano. El primero es el que se ve al entrar.
+- Cada diapositiva usa del evento: el **título**, la **fecha** («viernes 16 de
+  abril») y la **Imagen de fondo**. El botón «Ver más» lleva a la página
+  Eventos.
+- Un evento deja de salir al día siguiente de su fecha. Si no queda ninguno,
+  el destacado no se muestra y la portada empieza por el pack ESNcard.
+- Para que la foto se vea bien a pantalla completa, la Imagen de fondo de
+  cada evento debería ser horizontal y de al menos 1600 px de ancho (mejor
+  16:9). Las muy alargadas (como la de Ibiza, 1600×400) se recortan mucho.

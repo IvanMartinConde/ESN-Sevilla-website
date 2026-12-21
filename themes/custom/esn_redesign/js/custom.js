@@ -135,4 +135,138 @@
   else {
     initDonde();
   }
+
+  /**
+   * Destacado de la portada: los eventos próximos
+   * (templates/block/block--destacadodelmes.html.twig).
+   *
+   * La portada puede venir de la caché de Drupal con un evento que ya pasó:
+   * se quita aquí (cada diapositiva lleva en data-fin cuándo acaba su día).
+   * Si no queda ninguno, se quita el destacado entero.
+   */
+  function initDestacado() {
+    var bloque = document.querySelector('.esn-destacado');
+    if (!bloque) {
+      return;
+    }
+    var ahora = Date.now();
+    var slider = bloque.querySelector('.destacado-slider');
+    var puntos = bloque.querySelectorAll('.destacado-dot');
+    var slides = Array.prototype.slice.call(bloque.querySelectorAll('.destacado-slide'));
+
+    slides = slides.filter(function (slide, i) {
+      if (Number(slide.getAttribute('data-fin')) > ahora) {
+        return true;
+      }
+      slide.remove();
+      if (puntos[i]) {
+        puntos[i].remove();
+      }
+      return false;
+    });
+    if (!slides.length) {
+      bloque.remove();
+      return;
+    }
+    puntos = Array.prototype.slice.call(bloque.querySelectorAll('.destacado-dot'));
+    if (slides.length === 1) {
+      bloque.querySelectorAll('.destacado-arrow, .destacado-dots').forEach(function (el) {
+        el.remove();
+      });
+    }
+
+    var actual = 0;
+    var temporizador = null;
+
+    function mostrar(indice) {
+      actual = (indice + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var activa = i === actual;
+        slide.classList.toggle('active', activa);
+        if (activa) {
+          slide.removeAttribute('aria-hidden');
+        }
+        else {
+          slide.setAttribute('aria-hidden', 'true');
+        }
+        slide.querySelectorAll('a').forEach(function (enlace) {
+          if (activa) {
+            enlace.removeAttribute('tabindex');
+          }
+          else {
+            enlace.setAttribute('tabindex', '-1');
+          }
+        });
+      });
+      puntos.forEach(function (punto, i) {
+        punto.classList.toggle('active', i === actual);
+        if (i === actual) {
+          punto.setAttribute('aria-current', 'true');
+        }
+        else {
+          punto.removeAttribute('aria-current');
+        }
+      });
+    }
+    mostrar(0);
+
+    if (slides.length < 2) {
+      return;
+    }
+
+    // Pasa solo cada 4,5 s; se para con el ratón o el teclado encima y con
+    // "reducir movimiento" activado.
+    function parar() {
+      clearInterval(temporizador);
+      temporizador = null;
+    }
+    function arrancar() {
+      parar();
+      if (!reduceMotion.matches) {
+        temporizador = setInterval(function () {
+          mostrar(actual + 1);
+        }, 4500);
+      }
+    }
+
+    var anterior = bloque.querySelector('.destacado-arrow.prev');
+    var siguiente = bloque.querySelector('.destacado-arrow.next');
+    if (anterior) {
+      anterior.addEventListener('click', function () {
+        mostrar(actual - 1);
+        arrancar();
+      });
+    }
+    if (siguiente) {
+      siguiente.addEventListener('click', function () {
+        mostrar(actual + 1);
+        arrancar();
+      });
+    }
+    puntos.forEach(function (punto, i) {
+      punto.addEventListener('click', function () {
+        mostrar(i);
+        arrancar();
+      });
+    });
+
+    bloque.addEventListener('mouseenter', parar);
+    bloque.addEventListener('mouseleave', arrancar);
+    bloque.addEventListener('focusin', parar);
+    bloque.addEventListener('focusout', function (evento) {
+      if (!bloque.contains(evento.relatedTarget)) {
+        arrancar();
+      }
+    });
+    reduceMotion.addEventListener('change', arrancar);
+    slider.setAttribute('aria-live', 'off');
+    arrancar();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDestacado);
+  }
+  else {
+    initDestacado();
+  }
 })();

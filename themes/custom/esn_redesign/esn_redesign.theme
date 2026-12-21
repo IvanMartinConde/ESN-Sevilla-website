@@ -109,3 +109,61 @@ function _esn_redesign_resumen_horario(array $tramos) {
   }
   return $lineas;
 }
+
+/**
+ * Implements hook_preprocess_HOOK() for block.
+ *
+ * Destacado de la portada (bloque «Destacado del mes»): en vez del HTML
+ * escrito a mano en el bloque, muestra los eventos próximos, del más
+ * cercano al más lejano. Un evento deja de salir al día siguiente de
+ * celebrarse. Plantilla: templates/block/block--destacadodelmes.html.twig.
+ */
+function esn_redesign_preprocess_block(array &$variables) {
+  if (($variables['elements']['#id'] ?? '') !== 'destacadodelmes') {
+    return;
+  }
+
+  $zona = new \DateTimeZone('Europe/Madrid');
+  $hoy = new \DateTime('today', $zona);
+  $desde = (clone $hoy)->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s');
+
+  $nids = \Drupal::entityQuery('node')
+    ->accessCheck(TRUE)
+    ->condition('type', 'evento')
+    ->condition('status', 1)
+    ->condition('field_fecha_del_evento', $desde, '>=')
+    ->sort('field_fecha_del_evento', 'ASC')
+    ->execute();
+
+  $formato = \Drupal::service('date.formatter');
+  $urls = \Drupal::service('file_url_generator');
+  $eventos = [];
+  foreach (Node::loadMultiple($nids) as $node) {
+    $fecha = new \DateTime($node->get('field_fecha_del_evento')->value, new \DateTimeZone('UTC'));
+    $fecha->setTimezone($zona);
+    // «viernes 16 de abril» (la traducción de Drupal pone los meses en
+    // mayúscula).
+    $texto = mb_strtolower($formato->format($fecha->getTimestamp(), 'custom', 'l j \d\e F', 'Europe/Madrid', 'es'));
+    // Fin del día del evento: a partir de ahí el JS lo quita aunque la página
+    // venga de la caché.
+    $fin = (clone $fecha)->setTime(0, 0)->modify('+1 day');
+
+    $imagen = $node->get('field_imagen_de_fondo')->entity;
+    $eventos[] = [
+      'titulo' => $node->label(),
+      'fecha' => mb_strtoupper(mb_substr($texto, 0, 1)) . mb_substr($texto, 1),
+      'fecha_iso' => $fecha->format('Y-m-d'),
+      'fin' => $fin->getTimestamp() * 1000,
+      'imagen' => $imagen ? $urls->generateString($imagen->getFileUri()) : NULL,
+    ];
+  }
+
+  $variables['eventos'] = $eventos;
+  $variables['url_eventos'] = \Drupal\Core\Url::fromUri('internal:/eventos_esn')->toString();
+
+  // Se actualiza al guardar cualquier contenido y, para quien ha iniciado
+  // sesión, cada medianoche. La caché de páginas anónimas no caduca sola:
+  // por eso el JS también quita los eventos ya pasados.
+  $variables['#cache']['tags'][] = 'node_list';
+  $variables['#cache']['max-age'] = max(60, (clone $hoy)->modify('+1 day')->getTimestamp() - time());
+}

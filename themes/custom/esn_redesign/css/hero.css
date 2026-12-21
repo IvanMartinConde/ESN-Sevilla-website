@@ -414,14 +414,46 @@
 /* Las flechas se colocaban respecto a toda la zona destacada de la portada
    (ahora con más bloques) y acababan junto a la tarjeta "ESN Sevilla".
    Las anclamos al bloque del destacado. */
+#block-destacadodelmes,
 #block-destacadodelmes .field--name-body {
   position: relative !important;
 }
 
-/* Con una sola diapositiva no hay nada que pasar: sin flechas ni puntos. */
-#destacadoSlider:not(:has(.destacado-slide + .destacado-slide)) ~ p .destacado-arrow,
-#destacadoSlider:not(:has(.destacado-slide + .destacado-slide)) ~ .destacado-dots {
-  display: none !important;
+/* Destacado automático (templates/block/block--destacadodelmes.html.twig):
+   flechas con icono SVG y puntos que son botones. Con un solo evento no
+   se pintan. */
+.esn-destacado .destacado-arrow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  height: 56px !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+}
+
+.esn-destacado .destacado-arrow:focus-visible,
+.esn-destacado .destacado-dot:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 3px !important;
+}
+
+.esn-destacado .destacado-dot {
+  position: relative !important;
+  padding: 0 !important;
+  border: 0 !important;
+  appearance: none !important;
+}
+
+/* Zona de toque de 32 px alrededor de cada punto de 12 px. */
+.esn-destacado .destacado-dot::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -10px !important;
+}
+
+.esn-destacado .destacado-subtitle time {
+  color: inherit !important;
 }
 
 /* Puntos de navegación */
