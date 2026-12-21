@@ -17,7 +17,7 @@
   align-items: center;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1); /* frena suave, sin rebote */
 }
 
 .esn-mascot-link:hover {
@@ -37,7 +37,6 @@
   position: relative;
   z-index: 2;
   white-space: nowrap;
-  animation: esnBounce 2.5s infinite ease-in-out;
   pointer-events: none;
   border: 1.5px solid #00aeef; /* Azul ESN */
 }
@@ -65,16 +64,6 @@
   --poster-color: transparent;
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
   pointer-events: none; /* Permite que el click active directamente el enlace <a> */
-}
-
-/* Animación sutil del bocadillo */
-@keyframes esnBounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
 }
 
 /* Ajuste para dispositivos móviles */

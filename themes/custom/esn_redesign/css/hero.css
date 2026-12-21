@@ -375,6 +375,18 @@
   transform: translateY(-2px) !important;
 }
 
+/* Limpieza: la etiqueta pequeña sobre el título («EVENTOS») sobraba, el título
+   ya dice qué es. El HTML sigue en el bloque «Destacado del mes»; aquí solo se
+   oculta. El botón llevaba una sombra azul que brillaba sobre la foto oscura:
+   ahora es una sombra neutra. */
+.destacado-tag {
+  display: none !important;
+}
+
+.destacado-btn {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+}
+
 /* Flechas */
 .destacado-arrow {
   position: absolute !important;

@@ -11,12 +11,6 @@
   animation-play-state: paused !important;
 }
 
-/* El bocadillo "¡Síguenos!" bota 3 veces al cargar y se queda quieto
-   (antes botaba sin parar). */
-.esn-mascot-speech {
-  animation-iteration-count: 3 !important;
-}
-
 /* El enlace de Silvio quitaba el contorno de foco: sin él, quien navega con
    el teclado no ve dónde está. */
 .esn-mascot-link:focus-visible {

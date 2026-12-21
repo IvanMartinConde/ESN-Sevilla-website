@@ -96,3 +96,24 @@ páginas donde ya salía (todas menos `/eventos_esn`).
 
 Después de desplegar, **vaciar la caché** (Configuración → Rendimiento) para
 que Drupal lea el archivo `.theme` y la plantilla nuevos.
+
+## Limpieza y textos del pie
+
+Lo de diseño se despliega con el código: se ocultan las etiquetas pequeñas
+sobre los títulos («EVENTOS» en el destacado y «ESN SEVILLA EN INSTAGRAM»), el
+botón «Ver más» pierde el brillo azul y el bocadillo «¡Síguenos!» deja de botar.
+Las etiquetas siguen en el HTML de sus bloques; solo se ocultan con CSS.
+
+Los textos están en la base de datos, así que hay que cambiarlos a mano:
+
+1. **«FOLLOW US ON» → «Síguenos».** Estructura → Diseño de bloques → bloque
+   de redes sociales del pie (*Social Media Links*) → Configurar → Título:
+   `Síguenos` → Guardar.
+2. **«PÓLITICA» → «POLÍTICA».** Biblioteca de bloques personalizados →
+   **Aviso legal** → Editar → en el cuerpo, cambiar `PÓLITICA DE PRIVACIDAD`
+   por `POLÍTICA DE PRIVACIDAD` → Guardar. (El bloque «Pólitica de
+   privacidad» tiene la misma errata; en local también está corregido, aunque
+   no está colocado en ninguna región.)
+3. **Título de la página de privacidad.** Contenido → «Pólitica de privacidad
+   y protección de datos» → Editar → título `Política de privacidad y
+   protección de datos` → Crear nueva revisión → Guardar.

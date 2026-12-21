@@ -16,8 +16,10 @@
   padding: 0 1.5rem;
 }
 
+/* Limpieza: la etiqueta «ESN SEVILLA EN INSTAGRAM» sobre el título sobraba.
+   El HTML sigue en el bloque; aquí solo se oculta. */
 .insta-badge {
-  display: inline-block;
+  display: none;
   color: var(--esn-magenta);
   font-weight: 700;
   font-size: 0.88rem;
