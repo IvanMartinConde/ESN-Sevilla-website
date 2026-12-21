@@ -290,3 +290,128 @@ header#header,
   background: transparent;
 }
 
+
+/* El bloque "H1 SEO portada" no se ve (su h1 es solo para buscadores), pero
+   ocupaba un hueco en la fila del logo. Lo sacamos del flujo. */
+#block-h1seoportada {
+  position: absolute !important;
+}
+
+/* ==========================================================================
+   PANTALLAS MEDIANAS (769–1239 px): CABECERA EN DOS FILAS
+   Con logo, banderas y menú en una sola fila hacen falta ~1240 px; por
+   debajo, "Contacto" y "Buddy Programme" se salían de la pantalla.
+   Aquí el menú baja a una segunda fila, centrado.
+   ========================================================================== */
+@media (min-width: 769px) and (max-width: 1239px) {
+  #header,
+  header.header,
+  .site-header {
+    padding: 0.75rem 1.5rem 0.5rem !important;
+  }
+
+  #header .section,
+  #header .layout-container {
+    flex-wrap: wrap !important;
+    row-gap: 0.25rem !important;
+  }
+
+  /* Logo a la izquierda y banderas a la derecha. */
+  .region-header {
+    width: 100% !important;
+  }
+
+  #block-esn-redesign-gtranslate {
+    margin-left: auto !important;
+  }
+
+  .site-branding__logo img {
+    max-height: 64px !important;
+  }
+
+  .region-primary-menu {
+    width: 100% !important;
+    margin-left: 0 !important;
+    justify-content: center !important;
+  }
+
+  .region-primary-menu ul.menu,
+  #header ul.menu {
+    gap: 1rem !important;
+  }
+}
+
+/* ==========================================================================
+   MÓVIL (≤ 768 px): MENÚ EN VARIAS LÍNEAS
+   Antes era una tira con scroll lateral y sin pista: "Buddy Programme" y
+   "Contacto" quedaban escondidos a la derecha. Ahora las pastillas bajan de
+   línea y se ven todas. (Las reglas de la tira están en variables.css; estas
+   van después y las sustituyen.)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Logo y banderas en la misma fila (antes una encima de otra) para
+     compensar la altura que ocupan las pastillas en varias líneas. */
+  header#header .region-header,
+  .region-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 0 12px !important;
+    margin: 0 auto !important;
+  }
+
+  #block-esn-redesign-branding,
+  #block-esn-redesign-gtranslate,
+  #block-esn-redesign-gtranslate .gtranslate {
+    margin: 0 !important;
+    width: auto !important;
+  }
+
+  #block-esn-redesign-gtranslate {
+    margin-left: auto !important;
+  }
+
+  #block-esn-redesign-branding img {
+    max-height: 52px !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  #block-supperfishesn ul.clearfix.menu,
+  #block-supperfishesn .content > ul.menu,
+  .region-primary-menu ul.menu {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    margin: 4px auto 12px !important;
+    padding: 0 12px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Pastillas con zona táctil de 44 px de alto. */
+  #block-supperfishesn ul.clearfix.menu > li.menu-item > a,
+  .region-primary-menu ul.menu > li.menu-item > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    border-radius: 22px !important;
+  }
+
+  /* En móvil los submenús no se usan (ya estaban ocultos por variables.css,
+     pero una regla con #header los volvía a mostrar como una caja vacía al
+     tocar "Inicio" o "Descuentos"). */
+  #header ul.menu li ul.menu,
+  #block-supperfishesn ul.menu li ul.menu {
+    display: none !important;
+  }
+}
