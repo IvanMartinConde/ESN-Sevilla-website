@@ -35,3 +35,8 @@ sites/default/settings.php
 sites/default/files/
 sites/development.services.yml
 .htaccess
+# Skills de Claude Code descargadas (Taste Skill, Impeccable, Emil Kowalski): no se suben
+.claude/skills/
+# Carpetas de trabajo que crean sus scripts
+.taste-skill/
+.impeccable/
