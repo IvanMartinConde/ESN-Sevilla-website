@@ -103,4 +103,36 @@
   else {
     initPack();
   }
+
+  /**
+   * «Dónde estamos»: «Ver en el mapa» cambia el mapa a esa oficina.
+   */
+  function initDonde() {
+    document.querySelectorAll('.esn-donde').forEach(function (seccion) {
+      var iframe = seccion.querySelector('.esn-donde__mapa iframe');
+      var botones = seccion.querySelectorAll('.esn-donde__ver');
+      if (!iframe) {
+        return;
+      }
+      botones.forEach(function (boton) {
+        boton.addEventListener('click', function () {
+          if (boton.getAttribute('aria-pressed') === 'true') {
+            return;
+          }
+          botones.forEach(function (otro) {
+            otro.setAttribute('aria-pressed', otro === boton ? 'true' : 'false');
+          });
+          iframe.src = 'https://www.google.com/maps?q=' + encodeURIComponent(boton.getAttribute('data-mapa')) + '&output=embed';
+          iframe.title = 'Mapa: ' + boton.getAttribute('data-nombre');
+        });
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDonde);
+  }
+  else {
+    initDonde();
+  }
 })();

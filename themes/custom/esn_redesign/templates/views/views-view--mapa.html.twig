@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Sección «Dónde estamos» (vista «mapa»).
+ *
+ * Sustituye a la franja «We are here»: las oficinas con su horario (de los
+ * contenidos de tipo «Horarios», ver esn_redesign_preprocess_views_view()) y
+ * un mapa que cambia a la oficina elegida (js/custom.js).
+ * Si no hay ninguna oficina con horario, se muestra la vista tal cual.
+ */
+#}
+{% if oficinas %}
+  {% set primera = oficinas|first %}
+  <section{{ attributes.addClass('esn-donde') }} aria-labelledby="esn-donde-titulo">
+    {{ title_prefix }}
+    {{ title_suffix }}
+    <div class="esn-donde__info">
+      <h2 class="esn-donde__titulo" id="esn-donde-titulo">Dónde estamos</h2>
+      <ul class="esn-donde__oficinas">
+        {% for oficina in oficinas %}
+          <li class="esn-donde__oficina">
+            <h3 class="esn-donde__nombre">{{ oficina.nombre }}</h3>
+            {% for linea in oficina.horario %}
+              <p class="esn-donde__horario">{{ linea }}</p>
+            {% endfor %}
+            <div class="esn-donde__acciones">
+              <button type="button" class="esn-donde__ver" data-mapa="{{ oficina.mapa }}" data-nombre="{{ oficina.nombre }}" aria-pressed="{{ loop.first ? 'true' : 'false' }}">Ver en el mapa</button>
+              <a class="esn-donde__abrir" href="https://www.google.com/maps/search/?api=1&amp;query={{ oficina.mapa|url_encode }}" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="esn-donde__nota">¿En qué parte del edificio está la oficina? Lo tienes en las historias destacadas de nuestro <a href="https://www.instagram.com/esn_sevilla" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+    </div>
+    <div class="esn-donde__mapa">
+      <iframe title="Mapa: {{ primera.nombre }}" src="https://www.google.com/maps?q={{ primera.mapa|url_encode }}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </section>
+{% else %}
+  <div{{ attributes }}>
+    {{ title_prefix }}
+    {{ title_suffix }}
+    {{ rows }}
+  </div>
+{% endif %}

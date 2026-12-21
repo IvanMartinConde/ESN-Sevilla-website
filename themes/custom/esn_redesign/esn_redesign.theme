@@ -1,0 +1,111 @@
+<?php
+
+/**
+ * @file
+ * Funciones del tema ESN Sevilla Redesign.
+ */
+
+use Drupal\node\Entity\Node;
+
+/**
+ * Implements hook_preprocess_HOOK() for views_view.
+ *
+ * Sección «Dónde estamos» (vista «mapa», que sale al pie de casi todas las
+ * páginas): añade las oficinas con su horario. Los horarios salen de los
+ * contenidos de tipo «Horarios», así que se siguen editando desde Drupal.
+ * El nombre de cada oficina es el comentario del primer tramo de su horario
+ * («Centro Internacional», «Facultad CEYE»).
+ */
+function esn_redesign_preprocess_views_view(array &$variables) {
+  if ($variables['view']->id() !== 'mapa') {
+    return;
+  }
+
+  $nids = \Drupal::entityQuery('node')
+    ->accessCheck(TRUE)
+    ->condition('type', 'horarios')
+    ->condition('status', 1)
+    ->sort('nid')
+    ->execute();
+
+  $oficinas = [];
+  foreach (Node::loadMultiple($nids) as $node) {
+    if (!$node->hasField('field_horarios') || $node->get('field_horarios')->isEmpty()) {
+      continue;
+    }
+    $tramos = $node->get('field_horarios')->getValue();
+    $nombre = trim($tramos[0]['comment'] ?? '') ?: $node->label();
+    $oficinas[] = [
+      'nombre' => $nombre,
+      'horario' => _esn_redesign_resumen_horario($tramos),
+      // Búsqueda de Google Maps: el nombre basta para encontrar cada oficina.
+      'mapa' => $nombre . ', Universidad de Sevilla',
+    ];
+  }
+  $variables['oficinas'] = $oficinas;
+
+  // Que la sección se actualice al cambiar un horario.
+  $variables['#cache']['tags'][] = 'node_list';
+}
+
+/**
+ * Resume un horario de office_hours en líneas legibles.
+ *
+ * Agrupa los días seguidos con el mismo horario:
+ * [lunes..viernes 10:00-14:00] → ['Lunes a viernes: 10:00–14:00'].
+ * Los días sin horario (cerrado) no se muestran.
+ *
+ * @param array $tramos
+ *   Valores del campo office_hours (day, starthours, endhours, comment).
+ *
+ * @return string[]
+ *   Una línea por grupo de días.
+ */
+function _esn_redesign_resumen_horario(array $tramos) {
+  $dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  $hora = function ($valor) {
+    $valor = (int) $valor;
+    return sprintf('%d:%02d', intdiv($valor, 100), $valor % 100);
+  };
+
+  // Horario de cada día, con la semana empezando en lunes.
+  $porDia = [];
+  foreach ($tramos as $tramo) {
+    if (!isset($tramo['day']) || $tramo['starthours'] === '' || $tramo['starthours'] === NULL) {
+      continue;
+    }
+    $dia = ((int) $tramo['day'] + 6) % 7;
+    $porDia[$dia][] = $hora($tramo['starthours']) . '–' . $hora($tramo['endhours']);
+  }
+  ksort($porDia);
+
+  // Agrupar días consecutivos con el mismo horario.
+  $grupos = [];
+  foreach ($porDia as $dia => $franjas) {
+    $texto = implode(' y ', $franjas);
+    $ultimo = count($grupos) - 1;
+    if ($ultimo >= 0 && $grupos[$ultimo]['texto'] === $texto && $grupos[$ultimo]['hasta'] === $dia - 1) {
+      $grupos[$ultimo]['hasta'] = $dia;
+    }
+    else {
+      $grupos[] = ['desde' => $dia, 'hasta' => $dia, 'texto' => $texto];
+    }
+  }
+
+  $lineas = [];
+  foreach ($grupos as $grupo) {
+    $desde = $dias[($grupo['desde'] + 1) % 7];
+    $hasta = $dias[($grupo['hasta'] + 1) % 7];
+    if ($grupo['desde'] === $grupo['hasta']) {
+      $nombre = $desde;
+    }
+    elseif ($grupo['hasta'] === $grupo['desde'] + 1) {
+      $nombre = $desde . ' y ' . $hasta;
+    }
+    else {
+      $nombre = $desde . ' a ' . $hasta;
+    }
+    $lineas[] = mb_strtoupper(mb_substr($nombre, 0, 1)) . mb_substr($nombre, 1) . ': ' . $grupo['texto'];
+  }
+  return $lineas;
+}

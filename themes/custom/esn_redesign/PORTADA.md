@@ -76,3 +76,23 @@ con el código.
    No tocar el resto (título, botón «¿Quiénes somos?» y redes).
 3. Marcar «Crear nueva revisión» (así se puede volver al texto anterior) y
    guardar.
+
+## «Dónde estamos» (antes «We are here»)
+
+No hace falta crear nada en Drupal: se despliega con el código
+(`templates/views/views-view--mapa.html.twig`, `esn_redesign.theme`,
+`css/footer.css` y `js/custom.js`). Sustituye a la franja del mapa en todas las
+páginas donde ya salía (todas menos `/eventos_esn`).
+
+- Las oficinas y sus horarios salen de los contenidos de tipo **Horarios**
+  («Centro Internacional» y «Horario oficina CEYE»), los mismos del pie. Para
+  cambiar un horario, se edita ese contenido y cambia en los dos sitios.
+- El nombre de cada oficina es el **comentario** del primer tramo de su
+  horario («Centro Internacional», «Facultad CEYE»). El mapa busca ese nombre
+  en Google Maps, así que si se cambia, hay que comprobar que el mapa sigue
+  encontrando el sitio.
+- Si se añade otro contenido de tipo Horarios con horario, aparece como una
+  oficina más.
+
+Después de desplegar, **vaciar la caché** (Configuración → Rendimiento) para
+que Drupal lea el archivo `.theme` y la plantilla nuevos.

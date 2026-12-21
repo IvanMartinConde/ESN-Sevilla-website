@@ -1,5 +1,7 @@
+# Sin "version": con una versión fija Drupal añade siempre ?v=1.x a
+# js/custom.js y los navegadores siguen usando la copia antigua tras un
+# despliegue. Sin ella, el sufijo cambia cada vez que se vacía la caché.
 global-styling:
-  version: 1.x
   css:
     theme:
       css/variables.css: {}
