@@ -5,6 +5,343 @@
    Ver PORTADA.md.
    =================================================== */
 
+/* ---------- Tu pack ESNcard ----------
+   Texto y precio a la izquierda; a la derecha, los cuatro objetos como
+   sobre una mesa. Cada objeto hace su gesto al pasar el ratón: el abanico,
+   el abrebotellas y la bolsa con js/custom.js; la tarjeta solo con CSS. */
+
+.esn-pack {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 2rem 3rem;
+  width: 85%;
+  max-width: 1400px;
+  margin: 3rem auto 0;
+  padding: 2.5rem 3rem;
+  border-radius: 28px;
+  background: #eef6fc;
+  font-family: var(--font-base);
+  box-sizing: border-box;
+}
+
+.esn-pack .esn-pack__titulo {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: #0f172a;
+}
+
+.esn-pack .esn-pack__precio {
+  margin: 0.25rem 0 0.75rem;
+  font-family: 'kelson', var(--font-base);
+  font-size: clamp(4rem, 8vw, 6.5rem);
+  line-height: 1;
+  color: var(--esn-dark-blue);
+}
+
+.esn-pack .esn-pack__descripcion {
+  margin: 0 0 1.5rem;
+  max-width: 40ch;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: #334155;
+}
+
+/* "gratis" resaltado como con un rotulador naranja. */
+.esn-pack .esn-pack__gratis {
+  padding: 0 0.15em;
+  font-weight: 800;
+  color: #0f172a;
+  background: linear-gradient(transparent 55%, rgba(243, 146, 0, 0.45) 55%);
+}
+
+.esn-pack .esn-pack__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0 1.75rem;
+  border-radius: 9999px;
+  background: var(--esn-orange);
+  font-family: var(--font-base);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: none;
+  transition: transform 0.15s ease-out, background-color 0.2s ease;
+}
+
+.esn-pack .esn-pack__boton::after {
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+.esn-pack .esn-pack__boton:hover {
+  background: #ffa31a;
+  color: var(--esn-dark-blue);
+}
+
+.esn-pack .esn-pack__boton:hover::after {
+  transform: translateX(3px);
+}
+
+.esn-pack .esn-pack__boton:active {
+  transform: scale(0.97);
+}
+
+.esn-pack .esn-pack__boton:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+/* La mesa: un lienzo con proporción fija y los objetos colocados en %. */
+.esn-pack .esn-pack__mesa {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.esn-pack .esn-pack__objeto {
+  position: absolute;
+  margin: 0;
+  transition: translate 0.25s ease-out;
+}
+
+.esn-pack .esn-pack__objeto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.18));
+}
+
+.esn-pack .esn-pack__objeto figcaption {
+  position: absolute;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.esn-pack .esn-pack__objeto--abanico {
+  z-index: 1;
+  top: 3%;
+  left: 46%;
+  width: 52%;
+  rotate: 8deg;
+}
+
+.esn-pack .esn-pack__objeto--abanico img {
+  transform-origin: 50% 95%; /* gira desde el mango */
+}
+
+.esn-pack .esn-pack__objeto--abanico figcaption {
+  top: 6%;
+  right: 4%;
+}
+
+.esn-pack .esn-pack__objeto--bolsa {
+  z-index: 2;
+  top: 38%;
+  left: 71%;
+  width: 27%;
+  rotate: 6deg;
+}
+
+.esn-pack .esn-pack__objeto--bolsa img {
+  transform-origin: 50% 0; /* se mece desde las asas */
+}
+
+.esn-pack .esn-pack__objeto--bolsa figcaption {
+  bottom: -4%;
+  right: 0;
+}
+
+.esn-pack .esn-pack__objeto--tarjeta {
+  z-index: 3;
+  top: 38%;
+  left: 3%;
+  width: 63%;
+  rotate: -5deg;
+}
+
+.esn-pack .esn-pack__objeto--tarjeta figcaption {
+  top: -6%;
+  left: 6%;
+}
+
+.esn-pack .esn-pack__objeto--abrebotellas {
+  z-index: 4;
+  top: 72%;
+  left: 33%;
+  width: 37%;
+  rotate: -8deg;
+}
+
+.esn-pack .esn-pack__objeto--abrebotellas img {
+  transform-origin: 80% 18%; /* se balancea colgado de la anilla */
+}
+
+.esn-pack .esn-pack__objeto--abrebotellas figcaption {
+  bottom: 2%;
+  left: -12%;
+}
+
+/* Camiseta: opcional, arriba a la izquierda. Su etiqueta va en naranja
+   claro, a juego con la línea "Con la camiseta ESN Sevilla: 25 €". */
+.esn-pack .esn-pack__objeto--camiseta {
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 44%;
+  rotate: -6deg;
+}
+
+.esn-pack .esn-pack__objeto--camiseta img {
+  transform-origin: 50% 0; /* ondea colgada de los hombros */
+}
+
+.esn-pack .esn-pack__objeto--camiseta figcaption {
+  top: -4%;
+  left: 6%;
+  background: #fde9cc;
+}
+
+.esn-pack .esn-pack__objeto--camiseta figcaption span {
+  font-weight: 600;
+  color: #7c4a03;
+}
+
+.esn-pack .esn-pack__extra {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #f6d3a0;
+  border-radius: 14px;
+  background: #fdf3e3;
+  max-width: 40ch;
+}
+
+.esn-pack .esn-pack__extra-precio {
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.esn-pack .esn-pack__extra-precio strong {
+  font-family: 'kelson', var(--font-base);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--esn-dark-blue);
+}
+
+.esn-pack .esn-pack__extra-nota {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* La tarjeta y su brillo se inclinan juntos; el brillo se recorta con las
+   mismas esquinas redondeadas que la imagen. */
+.esn-pack .esn-pack__tarjeta {
+  position: relative;
+  display: block;
+  transition: transform 0.4s ease-out;
+}
+
+.esn-pack .esn-pack__brillo {
+  position: absolute;
+  inset: 0;
+  border-radius: 4.3% / 6.7%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.65) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  pointer-events: none;
+}
+
+/* Gestos al pasar el ratón (solo portátil/escritorio). */
+@media (hover: hover) and (pointer: fine) {
+  .esn-pack .esn-pack__objeto:hover {
+    z-index: 5;
+    translate: 0 -6px;
+  }
+
+  .esn-pack .esn-pack__objeto--tarjeta:hover .esn-pack__tarjeta {
+    transform: perspective(900px) rotateY(-10deg) rotateX(5deg) scale(1.02);
+  }
+
+  .esn-pack .esn-pack__objeto--tarjeta:hover .esn-pack__brillo {
+    background-position: -50% 0;
+    transition: background-position 0.9s ease-out;
+  }
+
+  .esn-pack .esn-pack__boton:hover {
+    transform: scale(1.05);
+  }
+
+  .esn-pack .esn-pack__boton:hover:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Tablet: texto arriba y la mesa debajo. */
+@media (max-width: 1023px) {
+  .esn-pack {
+    grid-template-columns: 1fr;
+    padding: 2rem;
+  }
+
+  .esn-pack .esn-pack__mesa {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+/* Móvil: mismo ancho que las demás secciones de la portada. */
+@media (max-width: 768px) {
+  .esn-pack {
+    width: calc(100% - 24px);
+    max-width: 420px;
+    margin-top: 2rem;
+    padding: 1.5rem 1.25rem 2rem;
+    border-radius: 20px;
+  }
+
+  .esn-pack .esn-pack__descripcion {
+    font-size: 1rem;
+  }
+
+  .esn-pack .esn-pack__objeto figcaption {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esn-pack .esn-pack__objeto:hover {
+    translate: none;
+  }
+
+  .esn-pack .esn-pack__objeto--tarjeta:hover .esn-pack__tarjeta,
+  .esn-pack .esn-pack__boton:hover,
+  .esn-pack .esn-pack__boton:active,
+  .esn-pack .esn-pack__boton:hover::after {
+    transform: none;
+  }
+
+  .esn-pack .esn-pack__brillo {
+    display: none;
+  }
+}
+
 /* ---------- ¿Acabas de llegar a Sevilla? ---------- */
 
 /* Mismo ancho que la tarjeta "ESN Sevilla" de debajo (85 %, máx. 1400 px),

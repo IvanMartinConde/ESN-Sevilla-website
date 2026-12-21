@@ -8,6 +8,33 @@ producción después de desplegar.
 El HTML de cada bloque está en `bloques/`. Si se cambia el texto en Drupal,
 conviene actualizar también ese archivo para que no se pierda la referencia.
 
+## Orden de la región Highlighted
+
+1. Destacado del mes
+2. Pack ESNcard
+3. Acabas de llegar
+4. Cabecera (la tarjeta «ESN Sevilla»)
+
+## Pack ESNcard
+
+Archivo: `bloques/pack-esncard.html`
+
+Las imágenes están en el tema (`images/esncard-pack/`) y se despliegan con el
+código. Los gestos de los objetos están en `js/custom.js` y el diseño en
+`css/portada.css`.
+
+1. Desplegar el código y vaciar la caché.
+2. Biblioteca de bloques personalizados → Añadir bloque (tipo *Básico*):
+   - Descripción: `Pack ESNcard`
+   - Cuerpo en **HTML completo**, modo *Código fuente*, pegar
+     `bloques/pack-esncard.html`. Guardar.
+3. Diseño de bloques → **esn_redesign** → región **Highlighted** → Colocar
+   bloque → `Pack ESNcard`. Sin título, visible solo en `<front>`.
+4. Ordenar la región como arriba y guardar.
+
+Las rutas de las imágenes y del botón son relativas: funcionan porque el
+bloque solo se muestra en la portada.
+
 ## 1. «¿Acabas de llegar a Sevilla?»
 
 Archivo: `bloques/acabas-de-llegar.html`
@@ -25,10 +52,7 @@ Archivo: `bloques/acabas-de-llegar.html`
    - Desmarcar «Mostrar título».
    - Visibilidad → Páginas → Mostrar solo en las páginas listadas: `<front>`.
    - Guardar.
-4. En la región **Highlighted**, ordenar así y guardar:
-   1. Destacado del mes
-   2. Acabas de llegar
-   3. Cabecera (la tarjeta «ESN Sevilla»)
+4. Ordenar la región **Highlighted** como arriba y guardar.
 5. Comprobar la portada en escritorio y en móvil.
 
 Los enlaces del bloque son relativos (`esncard`, `buddy-program`,
