@@ -1,3 +1,15 @@
+/* Kelson Sans, la fuente de marca de ESN (solo tenemos el peso Regular).
+   Antes se cargaba con el módulo Font Your Face, que no funciona con este
+   tema; ahora el archivo está en fonts/. Las reglas que usan 'kelson' la
+   encuentran por este nombre. */
+@font-face {
+  font-family: 'kelson';
+  src: url('../fonts/kelson-sans-regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --esn-cyan: #00aeef;
   --esn-magenta: #ec008c;

@@ -65,10 +65,11 @@ p{
   padding-right: 2em; 
    font-size: 14px; 
  height: 103px;
-        font-family: lato;
+        font-family: var(--font-base);
 }
+/* Antes 'lato', que no se carga en ningún sitio y salía Times. */
 p{
-   font-family: lato;
+   font-family: var(--font-base);
 }
 .blogFront>.views-field-body>div>p:nth-child(2){
   display:none;

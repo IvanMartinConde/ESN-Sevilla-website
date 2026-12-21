@@ -178,6 +178,13 @@
   text-align: right !important;
 }
 
+/* --- ENLACES LEGALES ---
+   El bloque "Aviso legal" lleva escrito en su contenido
+   style="font-family: monospace". Aquí se corrige sin tocar el bloque. */
+#block-esn-redesign-avisolegal a {
+  font-family: var(--font-base) !important;
+}
+
 /* --- TÍTULOS (FOLLOW US ON / HORARIOS DE OFICINA) --- */
 #footer h2,
 .site-footer h2,
