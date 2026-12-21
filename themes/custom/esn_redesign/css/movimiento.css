@@ -1,0 +1,53 @@
+/* ===================================================
+   MOVIMIENTO
+   Carruseles de Instagram y partners, y el bocadillo de Silvio.
+   =================================================== */
+
+/* Los carruseles ya se paran al pasar el ratón; también al llegar con el
+   teclado (Tab) a una de sus tarjetas. */
+.esn-carousel-track:focus-within,
+.region-featured-bottom-first .view-partner-footer ul:focus-within,
+[id*="partnersfooter"] ul:focus-within {
+  animation-play-state: paused !important;
+}
+
+/* El bocadillo "¡Síguenos!" bota 3 veces al cargar y se queda quieto
+   (antes botaba sin parar). */
+.esn-mascot-speech {
+  animation-iteration-count: 3 !important;
+}
+
+/* El enlace de Silvio quitaba el contorno de foco: sin él, quien navega con
+   el teclado no ve dónde está. */
+.esn-mascot-link:focus-visible {
+  outline: 3px solid var(--esn-cyan-dark) !important;
+  outline-offset: 4px !important;
+  border-radius: 12px;
+}
+
+/* "Reducir movimiento" activado en el sistema: nada se mueve solo.
+   Los carruseles se quedan quietos y se pueden desplazar a mano.
+   (Silvio 3D deja de girar desde js/custom.js.) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .esn-carousel-track,
+  .region-featured-bottom-first .view-partner-footer ul,
+  [id*="partnersfooter"] ul,
+  .esn-mascot-speech {
+    animation: none !important;
+  }
+
+  .esn-carousel-container,
+  .region-featured-bottom-first .view-partner-footer .item-list,
+  [id*="partnersfooter"] .item-list {
+    overflow-x: auto !important;
+  }
+}

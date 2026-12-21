@@ -16,6 +16,9 @@
   --esn-green: #7ac143;
   --esn-orange: #f39200;
   --esn-dark-blue: #2e3192;
+  /* Cian oscuro para textos y para fondos con texto blanco: el cian de la
+     marca (#00aeef) solo llega a 2,5:1 con el blanco y no se lee bien. */
+  --esn-cyan-dark: #0077b6;
   --text-main: #1e293b;
   --bg-light: #f8fafc;
   --white: #ffffff;
@@ -218,7 +221,7 @@ body.toolbar-vertical {
   #block-supperfishesn ul.menu li.menu-item a.is-active,
   #block-supperfishesn ul.menu li.menu-item a:hover {
     color: #ffffff !important;
-    background-color: #00aeef !important;
+    background-color: var(--esn-cyan-dark) !important;
   }
 
   /* Ocultar submenús anidados */
@@ -363,8 +366,8 @@ body.toolbar-vertical {
 
   #textocabecera .hero-actions h3 a {
     display: inline-block !important;
-    background-color: #ff9e1b !important;
-    color: #ffffff !important;
+    background-color: var(--esn-orange) !important;
+    color: var(--esn-dark-blue) !important; /* el blanco sobre naranja no se leía (2,1:1) */
     font-size: 0.95rem !important;
     font-weight: bold !important;
     padding: 10px 24px !important;
@@ -439,7 +442,7 @@ body.toolbar-vertical {
   .region-primary-menu ul.clearfix.menu > li.menu-item > a.is-active,
   .region-primary-menu ul.clearfix.menu > li.menu-item > a:hover {
     color: #ffffff !important;
-    background-color: #00aeef !important;
+    background-color: var(--esn-cyan-dark) !important;
   }
 
   /* 3. Ocultar tajantemente los submenús internos para que no rompan la tira horizontal */
@@ -556,7 +559,7 @@ body.toolbar-vertical {
 
   #block-supperfishesn ul.clearfix.menu > li.menu-item > a.is-active {
     color: #ffffff !important;
-    background-color: #00aeef !important;
+    background-color: var(--esn-cyan-dark) !important;
   }
 }
 

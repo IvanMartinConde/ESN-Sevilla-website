@@ -159,7 +159,7 @@ header.header::before,
 .region-primary-menu ul.menu li a.is-active,
 #header ul.menu li a:hover,
 #header ul.menu li a.is-active {
-  color: var(--esn-cyan) !important;
+  color: var(--esn-cyan-dark) !important;
   background: transparent !important;
 }
 
@@ -248,7 +248,7 @@ header.header::before,
 .region-primary-menu ul.menu li ul.menu li a:hover,
 #header ul.menu li ul.menu li a:hover {
   background-color: #f1f5f9 !important;
-  color: var(--esn-cyan) !important;
+  color: var(--esn-cyan-dark) !important;
   padding-left: 1.45rem !important;
 }
 

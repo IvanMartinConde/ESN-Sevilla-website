@@ -9,6 +9,7 @@ global-styling:
       css/events.css: {}
       css/footer.css: {}
       css/widget.css: {}
+      css/movimiento.css: {}
 
   js:
     js/custom.js: {}

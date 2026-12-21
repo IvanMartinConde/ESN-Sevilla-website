@@ -42,7 +42,7 @@
 }
 
 .esn-insta-header p a {
-  color: var(--esn-cyan);
+  color: var(--esn-cyan-dark);
   text-decoration: none;
   font-weight: 600;
 }

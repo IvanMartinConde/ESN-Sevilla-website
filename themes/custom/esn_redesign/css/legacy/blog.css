@@ -43,9 +43,9 @@ padding-top: 1em;
     text-align: center;
     padding: 0.5em; 
 }
-p{
-  text-align: justify;
-}
+/* Aquí había p { text-align: justify; } para toda la web: sin guiones
+   abría huecos grandes entre palabras. Se quita y cada párrafo toma la
+   alineación de su bloque. */
 .block-views>h2{
   text-transform: uppercase;
  letter-spacing: 0.3em;

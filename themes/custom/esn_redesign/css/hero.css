@@ -28,7 +28,8 @@
 /* 2. Tarjeta Azul Principal: aquí reside el fondo, la foto difuminada y el espaciado */
 #show_bg_2 {
   position: relative !important;
-  background: linear-gradient(135deg, #00aeef 0%, #2e3192 100%) !important;
+  /* Empieza en cian oscuro para que el texto blanco se lea (antes 3:1). */
+  background: linear-gradient(135deg, var(--esn-cyan-dark) 0%, #2e3192 100%) !important;
   border-radius: 20px !important;
   max-width: 1400px !important;
   margin: 2rem auto !important; /* Margen superior e inferior para despegarlo del header */
@@ -112,7 +113,8 @@
   display: inline-flex !important;
   align-items: center !important;
   background-color: var(--esn-orange) !important;
-  color: #ffffff !important;
+  /* Texto azul ESN: el blanco sobre naranja solo llegaba a 2,4:1. */
+  color: var(--esn-dark-blue) !important;
   font-family: var(--font-base) !important;
   font-size: 0.95rem !important;
   font-weight: 700 !important;
@@ -121,14 +123,15 @@
   text-decoration: none !important;
   padding: 0.85rem 2.2rem !important;
   border-radius: 9999px !important;
-  box-shadow: 0 4px 14px rgba(243, 146, 0, 0.45) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25) !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
 }
 
 #textocabecera h3 a:hover {
-  background-color: #d97706 !important;
+  background-color: #ffa31a !important;
+  color: var(--esn-dark-blue) !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(243, 146, 0, 0.6) !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.3) !important;
 }
 
 /* Limpieza de contenedor residual */
