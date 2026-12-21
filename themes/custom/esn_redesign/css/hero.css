@@ -42,6 +42,29 @@
   box-sizing: border-box !important;
 }
 
+/* legacy/cabecera.css daba a la vista alturas fijas (600 y 801 px) y, hasta
+   900 px, dejaba la tarjeta en 200 px de alto, sin márgenes y a todo el
+   ancho: el texto se salía por la izquierda. Fuera del móvil, la altura la
+   marca el contenido y la tarjeta conserva su ancho y sus márgenes. */
+@media (min-width: 769px) {
+  .region-highlighted .view-cabecera > div > div > article > div > div {
+    height: auto !important;
+  }
+
+  .region-highlighted #show_bg_2 {
+    width: 85% !important;
+    height: auto !important;
+    margin: 2rem auto !important;
+    padding: 4.5rem 3.5rem !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .region-highlighted #show_bg_2 {
+    padding: 3rem 2.5rem !important;
+  }
+}
+
 /* 3. Foto difuminada dentro del cuadro azul, a la derecha del texto */
 #show_bg_2::before {
   content: '' !important;
@@ -174,6 +197,20 @@
   -webkit-backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.3) !important;
   transition: all 0.25s ease !important;
+}
+
+/* En móvil, "RESET TOTAL HIJOS DE #show_bg_2" (height: auto) aplastaba los
+   botones redondos a 23 px de alto. */
+#show_bg_2 .social-btn {
+  height: 44px !important;
+  min-height: 44px !important;
+  flex-shrink: 0 !important;
+}
+
+/* El mismo reset borraba el cuadrado del icono de Instagram (un <rect> de
+   20 de alto dentro del SVG). */
+#show_bg_2 .social-btn rect {
+  height: 20px !important;
 }
 
 .social-btn:hover {
@@ -361,6 +398,19 @@
 
 .destacado-arrow.prev { left: 20px !important; }
 .destacado-arrow.next { right: 20px !important; }
+
+/* Las flechas se colocaban respecto a toda la zona destacada de la portada
+   (ahora con más bloques) y acababan junto a la tarjeta "ESN Sevilla".
+   Las anclamos al bloque del destacado. */
+#block-destacadodelmes .field--name-body {
+  position: relative !important;
+}
+
+/* Con una sola diapositiva no hay nada que pasar: sin flechas ni puntos. */
+#destacadoSlider:not(:has(.destacado-slide + .destacado-slide)) ~ p .destacado-arrow,
+#destacadoSlider:not(:has(.destacado-slide + .destacado-slide)) ~ .destacado-dots {
+  display: none !important;
+}
 
 /* Puntos de navegación */
 .destacado-dots {

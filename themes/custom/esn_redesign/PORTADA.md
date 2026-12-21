@@ -35,7 +35,7 @@ código. Los gestos de los objetos están en `js/custom.js` y el diseño en
 Las rutas de las imágenes y del botón son relativas: funcionan porque el
 bloque solo se muestra en la portada.
 
-## 1. «¿Acabas de llegar a Sevilla?»
+## «¿Acabas de llegar a Sevilla?»
 
 Archivo: `bloques/acabas-de-llegar.html`
 
@@ -57,3 +57,22 @@ Archivo: `bloques/acabas-de-llegar.html`
 
 Los enlaces del bloque son relativos (`esncard`, `buddy-program`,
 `eventos_esn`), así que funcionan igual en local y en producción.
+
+## Tarjeta «ESN Sevilla»: texto más corto
+
+No es un bloque nuevo: es el contenido **Cabecera** (nodo 1, tipo *Página
+básica*) que muestra la vista `cabecera`. El arreglo de diseño (tablet, botones
+de redes en móvil y flechas del destacado) va en `css/hero.css` y se despliega
+con el código.
+
+1. Contenido → buscar **Cabecera** → Editar.
+2. En el cuerpo (modo *Código fuente*), sustituir el párrafo que empieza por
+   «Erasmus Student Network Sevilla nace en el año 1992…» por:
+
+   ```html
+   <p>Somos la asociación de estudiantes internacionales de Sevilla. Desde 1992 acompañamos a los más de 2000 Erasmus que llegan cada año a la ciudad.</p>
+   ```
+
+   No tocar el resto (título, botón «¿Quiénes somos?» y redes).
+3. Marcar «Crear nueva revisión» (así se puede volver al texto anterior) y
+   guardar.
