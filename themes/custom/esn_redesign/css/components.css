@@ -141,3 +141,29 @@
     transform: translateX(calc(-50% - 0.75rem));
   }
 }
+
+/* Portada: entre las fotos de Instagram y "Dónde estamos" quedaban ~185 px en
+   blanco: el margen de la sección, el de #main y dos bloques sin nada a la
+   vista (la lista de portada, cuando sale vacía, y el de Silvio, que flota). */
+.path-frontpage .esn-insta-section {
+  padding-bottom: 3.5rem;
+}
+
+.path-frontpage #main {
+  margin-bottom: 0;
+}
+
+.path-frontpage #block-silvio3d,
+.path-frontpage #block-silvio3d > .content {
+  margin: 0;
+}
+
+.path-frontpage #block-esn-redesign-content:not(:has(img, a, p, h2)) {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .path-frontpage .esn-insta-section {
+    padding-bottom: 2.5rem;
+  }
+}

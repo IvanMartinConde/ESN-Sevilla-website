@@ -306,6 +306,27 @@
   transform: scale(1.08) !important;
 }
 
+/* Móvil: unos tres logos a la vez. Una regla de variables.css para las fotos
+   de los eventos (min-height: 360px) también les afectaba y los hacía
+   gigantes. */
+@media (max-width: 768px) {
+  .region-featured-bottom-first .view-partner-footer {
+    padding: 20px 0 !important;
+  }
+
+  .region-featured-bottom-first .view-partner-footer ul {
+    gap: 36px !important;
+    padding: 0 20px !important;
+  }
+
+  .region-featured-bottom-first .view-partner-footer .views-field-field-image img {
+    width: auto !important;
+    height: 72px !important;
+    min-height: 0 !important;
+    max-width: 130px !important;
+  }
+}
+
 /* Animación continua de desplazamiento */
 @keyframes partnersScroll {
   0% {

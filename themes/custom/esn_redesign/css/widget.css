@@ -106,3 +106,21 @@
 .esn-mascot-model:focus-visible {
   outline: none !important;
 }
+
+/* Silvio se aparta cuando estorba (js/custom.js pone la clase): al llegar a
+   los logos o al pie y, en móvil, mientras se baja por la página. Solo
+   opacidad: un transform aquí descolocaría el modelo, que en móvil es fixed. */
+.esn-mascot-widget {
+  transition: opacity 0.2s ease-out, visibility 0s;
+}
+
+.esn-mascot-widget.is-apartado {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease-out, visibility 0s linear 0.15s;
+}
+
+.esn-mascot-widget.is-apartado,
+.esn-mascot-widget.is-apartado * {
+  pointer-events: none !important;
+}

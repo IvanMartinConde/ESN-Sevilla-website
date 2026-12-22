@@ -41,6 +41,130 @@
   reduceMotion.addEventListener('change', updateMascot);
 
   /**
+   * Silvio se aparta cuando estorba: al llegar a los logos de los partners o
+   * al pie (donde ya están las redes) y, en móvil, mientras se baja por la
+   * página; al subir un poco vuelve. Con el foco del teclado encima se queda.
+   */
+  function initSilvioAparte() {
+    var silvio = document.querySelector('.esn-mascot-widget');
+    if (!silvio) {
+      return;
+    }
+    var movil = window.matchMedia('(max-width: 768px)');
+    var zonas = document.querySelectorAll('#block-esn-redesign-partners-footer, .site-footer');
+    var enZona = new Set();
+    var bajando = false;
+    var ultimo = window.scrollY;
+
+    function pintar() {
+      var apartar = enZona.size > 0 || (movil.matches && bajando);
+      silvio.classList.toggle('is-apartado', apartar && !silvio.contains(document.activeElement));
+    }
+
+    if ('IntersectionObserver' in window) {
+      var vigia = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          enZona[entrada.isIntersecting ? 'add' : 'delete'](entrada.target);
+        });
+        pintar();
+      });
+      zonas.forEach(function (zona) {
+        vigia.observe(zona);
+      });
+    }
+
+    window.addEventListener('scroll', function () {
+      var y = Math.max(0, window.scrollY);
+      // Menos de 10 px no cuenta: así no parpadea con el temblor del dedo.
+      if (Math.abs(y - ultimo) < 10 && y > 0) {
+        return;
+      }
+      bajando = y > ultimo && y > 80;
+      ultimo = y;
+      pintar();
+    }, {passive: true});
+    movil.addEventListener('change', pintar);
+    silvio.addEventListener('focusout', function () {
+      window.setTimeout(pintar);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSilvioAparte);
+  }
+  else {
+    initSilvioAparte();
+  }
+
+  /**
+   * Submenús en móvil: junto a cada opción con submenú se añade un botón con
+   * la flecha que abre su lista. El nombre sigue llevando a su página. Se
+   * cierra con la misma flecha, al tocar fuera o con Escape.
+   */
+  function initSubmenus() {
+    var botones = [];
+
+    function abrir(boton, abierto) {
+      boton.setAttribute('aria-expanded', String(abierto));
+      boton.parentElement.classList.toggle('submenu-abierto', abierto);
+    }
+
+    function cerrarTodos(salvo) {
+      botones.forEach(function (boton) {
+        if (boton !== salvo) {
+          abrir(boton, false);
+        }
+      });
+    }
+
+    document.querySelectorAll('#block-supperfishesn .content > ul.menu > li.menu-item--expanded').forEach(function (opcion, i) {
+      var enlace = opcion.querySelector(':scope > a');
+      var lista = opcion.querySelector(':scope > ul.menu');
+      if (!enlace || !lista) {
+        return;
+      }
+      lista.id = lista.id || 'esn-submenu-' + i;
+      var boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'esn-submenu-boton';
+      boton.setAttribute('aria-expanded', 'false');
+      boton.setAttribute('aria-controls', lista.id);
+      boton.setAttribute('aria-label', 'Más páginas de ' + enlace.textContent.trim());
+      boton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      boton.addEventListener('click', function () {
+        cerrarTodos(boton);
+        abrir(boton, boton.getAttribute('aria-expanded') !== 'true');
+      });
+      enlace.after(boton);
+      opcion.classList.add('tiene-boton');
+      botones.push(boton);
+    });
+
+    if (!botones.length) {
+      return;
+    }
+    document.addEventListener('click', function (evento) {
+      if (!evento.target.closest('#block-supperfishesn')) {
+        cerrarTodos();
+      }
+    });
+    document.addEventListener('keydown', function (evento) {
+      var abierto = document.querySelector('.esn-submenu-boton[aria-expanded="true"]');
+      if (evento.key === 'Escape' && abierto) {
+        abrir(abierto, false);
+        abierto.focus();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSubmenus);
+  }
+  else {
+    initSubmenus();
+  }
+
+  /**
    * Pack ESNcard de la portada: cada objeto hace un gesto corto al pasar el
    * ratón por encima (o al tocarlo en móvil). La animación empieza y acaba
    * en la posición de reposo, así que no salta al quitar el ratón, y no se

@@ -407,11 +407,132 @@ header#header,
     border-radius: 22px !important;
   }
 
-  /* En móvil los submenús no se usan (ya estaban ocultos por variables.css,
-     pero una regla con #header los volvía a mostrar como una caja vacía al
-     tocar "Inicio" o "Descuentos"). */
+  /* Submenús: el nombre lleva a su página y la flecha (un botón que añade
+     js/custom.js) abre la lista debajo del menú. Cerrados por defecto. */
   #header ul.menu li ul.menu,
   #block-supperfishesn ul.menu li ul.menu {
     display: none !important;
+  }
+
+  /* La lista se coloca respecto al menú entero, no a su pastilla. */
+  #header #block-supperfishesn .content > ul.menu > li.menu-item--expanded {
+    position: static !important;
+  }
+
+  #header #block-supperfishesn li.tiene-boton {
+    display: inline-flex !important;
+    align-items: center !important;
+    background: transparent !important;
+  }
+
+  #header #block-supperfishesn li.tiene-boton > a {
+    padding-right: 4px !important;
+    border-radius: 22px 0 0 22px !important;
+  }
+
+  #header #block-supperfishesn li.tiene-boton > a::after {
+    content: none !important;
+  }
+
+  .esn-submenu-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0 4px 0 0;
+    border: 0;
+    border-radius: 0 22px 22px 0;
+    background: #f1f5f9;
+    color: #1e293b;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a.is-active + .esn-submenu-boton {
+    background: var(--esn-cyan-dark);
+    color: #ffffff;
+  }
+
+  .esn-submenu-boton:active {
+    opacity: 0.8;
+  }
+
+  .esn-submenu-boton:focus-visible {
+    outline: 3px solid var(--esn-dark-blue);
+    outline-offset: 2px;
+  }
+
+  .esn-submenu-boton svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease-out;
+  }
+
+  .esn-submenu-boton[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  #header #block-supperfishesn li.submenu-abierto > ul.menu {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    top: 100% !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    gap: 0 !important;
+    flex-wrap: nowrap !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18) !important;
+    animation: esnSubmenu 0.18s ease-out;
+  }
+
+  #header #block-supperfishesn li.submenu-abierto > ul.menu > li.menu-item {
+    display: block !important;
+    height: auto !important; /* Bartik los deja a altura 0 en móvil */
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  #header #block-supperfishesn li.submenu-abierto > ul.menu > li.menu-item > a {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: #1e293b !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+
+  #header #block-supperfishesn li.submenu-abierto > ul.menu > li.menu-item > a.is-active,
+  #header #block-supperfishesn li.submenu-abierto > ul.menu > li.menu-item > a:active {
+    background: #eef6fc !important;
+    color: var(--esn-dark-blue) !important;
+  }
+}
+
+/* En pantallas grandes el submenú se abre al pasar el ratón. */
+@media (min-width: 769px) {
+  .esn-submenu-boton {
+    display: none;
+  }
+}
+
+@keyframes esnSubmenu {
+  from {
+    opacity: 0;
   }
 }
