@@ -12,8 +12,9 @@ conviene actualizar también ese archivo para que no se pierda la referencia.
 
 1. Destacado del mes
 2. Pack ESNcard
-3. Acabas de llegar
-4. Cabecera (la tarjeta «ESN Sevilla»)
+3. Viajes con ESN
+4. Acabas de llegar
+5. Cabecera (la tarjeta «ESN Sevilla»)
 
 ## Pack ESNcard
 
@@ -34,6 +35,37 @@ código. Los gestos de los objetos están en `js/custom.js` y el diseño en
 
 Las rutas de las imágenes y del botón son relativas: funcionan porque el
 bloque solo se muestra en la portada.
+
+## «Viaja con ESN Sevilla» (acordeón de viajes)
+
+Archivo: `bloques/viajes.html`
+
+Las fotos (`images/viajes/galeria/`), el diseño (`css/viajes.css`) y el
+funcionamiento (`js/viajes.js`) se despliegan con el código. En Drupal solo
+hay que crear el bloque:
+
+1. Desplegar el código y vaciar la caché.
+2. Biblioteca de bloques personalizados → Añadir bloque (tipo *Básico*):
+   - Descripción: `Viajes con ESN`
+   - Cuerpo en **HTML completo**, modo *Código fuente*, pegar
+     `bloques/viajes.html`. Guardar.
+3. Diseño de bloques → **esn_redesign** → región **Highlighted** → Colocar
+   bloque → `Viajes con ESN`. Sin título, visible solo en `<front>`.
+4. Ordenar la región como arriba y guardar.
+
+**Añadir fotos a un viaje.** Cada foto son dos archivos en la carpeta del
+viaje: `NN.webp` (1280 px de lado mayor) y `NN-m.webp` (480 px). Después se
+apunta en `images/viajes/galeria/galeria.json`, dentro de su fecha, como
+`["NN", ancho, alto]` (medidas de la foto grande). Las fechas salen en el orden
+del archivo: la más reciente primero. Guardar las fotos **sin metadatos**: las
+del móvil pueden llevar la ubicación.
+
+**Añadir un viaje o una actividad.** Crear su carpeta con las fotos y una
+`portada.webp` (1000×690), añadirlo a `galeria.json` y copiar un `<li>` en el
+bloque cambiando `data-viaje` (el nombre de la carpeta), la imagen y el nombre.
+El ancho de las fotos está calculado para **nueve** viajes: si cambia el
+número, cambiar los `8` de `--abierta` en `css/viajes.css` (son los viajes
+menos uno).
 
 ## «¿Acabas de llegar a Sevilla?»
 

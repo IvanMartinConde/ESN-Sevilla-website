@@ -13,9 +13,11 @@ global-styling:
       css/widget.css: {}
       css/movimiento.css: {}
       css/portada.css: {}
+      css/viajes.css: {}
 
   js:
     js/custom.js: {}
+    js/viajes.js: {}
 
 # CSS que antes estaba guardado en la base de datos con el módulo Asset Injector.
 # Se carga después de global-styling y en el mismo orden que antes,
