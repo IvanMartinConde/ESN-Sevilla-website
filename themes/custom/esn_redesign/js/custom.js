@@ -41,6 +41,91 @@
   reduceMotion.addEventListener('change', updateMascot);
 
   /**
+   * Portada: el contenido de cada sección aparece y sube un poco la primera
+   * vez que se llega a él; lo que entra a la vez (fotos, tarjetas) lo hace
+   * una pieza detrás de otra. Solo se esconde lo que aún queda por debajo de
+   * la pantalla. Se anima "translate" y no "transform" porque los objetos del
+   * pack y las tarjetas ya usan transform para sus propios gestos.
+   */
+  function initEntradas() {
+    if (reduceMotion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate ||
+        !document.body.classList.contains('path-frontpage')) {
+      return;
+    }
+    var piezas = document.querySelectorAll([
+      '.esn-pack > *',
+      '.esn-viajes__titulo',
+      '.esn-viajes__viaje',
+      '.esn-pasos__titulo',
+      '.esn-paso',
+      '#show_bg_2',
+      '.esn-insta-header',
+      '.esn-carousel-container',
+      '.esn-donde > *'
+    ].join(','));
+
+    var vigia = new IntersectionObserver(function (entradas) {
+      var orden = 0;
+      entradas.forEach(function (entrada) {
+        var pieza = entrada.target;
+        if (!entrada.isIntersecting) {
+          return;
+        }
+        vigia.unobserve(pieza);
+        pieza.classList.remove('esn-espera');
+        // Si se llega desde abajo (saltando al final y subiendo), ya está.
+        if (entrada.boundingClientRect.top < 0) {
+          return;
+        }
+        pieza.animate(
+          {opacity: [0, 1], translate: ['0 24px', '0 0']},
+          {
+            duration: 600,
+            delay: Math.min(orden, 8) * 60,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'backwards'
+          }
+        );
+        orden++;
+      });
+      // Bajando muy deprisa se puede saltar alguna: lo que ha quedado por
+      // encima de la pantalla se muestra ya, sin animar.
+      if (entradas.some(function (entrada) { return entrada.isIntersecting; })) {
+        document.querySelectorAll('.esn-espera').forEach(function (pieza) {
+          if (pieza.getBoundingClientRect().bottom < 0) {
+            vigia.unobserve(pieza);
+            pieza.classList.remove('esn-espera');
+          }
+        });
+      }
+    }, {rootMargin: '0px 0px -12% 0px'});
+
+    piezas.forEach(function (pieza) {
+      if (pieza.getBoundingClientRect().top > window.innerHeight) {
+        pieza.classList.add('esn-espera');
+        vigia.observe(pieza);
+      }
+    });
+
+    // Si se activa "reducir movimiento" con la página abierta, sale todo ya.
+    reduceMotion.addEventListener('change', function () {
+      if (reduceMotion.matches) {
+        vigia.disconnect();
+        document.querySelectorAll('.esn-espera').forEach(function (pieza) {
+          pieza.classList.remove('esn-espera');
+        });
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEntradas);
+  }
+  else {
+    initEntradas();
+  }
+
+  /**
    * Silvio se aparta cuando estorba: al llegar a los logos de los partners o
    * al pie (donde ya están las redes) y, en móvil, mientras se baja por la
    * página; al subir un poco vuelve. Con el foco del teclado encima se queda.

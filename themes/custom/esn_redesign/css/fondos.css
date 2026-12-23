@@ -1,0 +1,138 @@
+/* ===================================================
+   PORTADA: FRANJAS DE COLOR Y ENTRADA DE LAS SECCIONES
+   Cada sección lleva su fondo de lado a lado. Las franjas se buscan por el
+   contenido del bloque (:has), no por su id, que puede cambiar entre la web
+   local y producción. Debe cargarse después de portada.css y viajes.css.
+   =================================================== */
+
+.path-frontpage {
+  --franja-celeste: #dcf0fb;
+  --franja-naranja: #fff0d6;
+  --franja-aire: 3.5rem; /* espacio por encima y por debajo del contenido */
+}
+
+.path-frontpage .region-highlighted {
+  padding: 0;
+}
+
+/* Las franjas van pegadas: el espacio lo pone cada una por dentro. */
+.path-frontpage .region-highlighted > .block,
+.path-frontpage .region-highlighted > .block > .content {
+  margin: 0;
+}
+
+/* ---------- Pack ESNcard: celeste ---------- */
+.path-frontpage .region-highlighted > .block:has(.esn-pack) {
+  padding: var(--franja-aire) 0;
+  background: var(--franja-celeste);
+}
+
+.path-frontpage .region-highlighted > .block:has(.esn-pack) .esn-pack {
+  margin-top: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ---------- Viajes: azul ESN con azulejo ---------- */
+.path-frontpage .region-highlighted > .block:has(.esn-viajes) {
+  position: relative;
+  isolation: isolate;
+  padding: var(--franja-aire) 0 4rem;
+  background: var(--esn-dark-blue);
+}
+
+/* El azulejo se borra detrás del título para que se lea limpio. */
+.path-frontpage .region-highlighted > .block:has(.esn-viajes)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../images/azulejo.svg') center top;
+  opacity: 0.13;
+  -webkit-mask-image: radial-gradient(ellipse 34rem 9rem at 24% 3rem, transparent 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 34rem 9rem at 24% 3rem, transparent 45%, #000 100%);
+}
+
+.path-frontpage .region-highlighted > .block:has(.esn-viajes) .esn-viajes {
+  margin-top: 0;
+}
+
+.path-frontpage .region-highlighted > .block:has(.esn-viajes) .esn-viajes__titulo {
+  color: #ffffff;
+}
+
+/* ---------- Acabas de llegar y tarjeta «ESN Sevilla»: naranja suave ---------- */
+.path-frontpage .region-highlighted > .block:has(.esn-pasos) {
+  padding: var(--franja-aire) 0 2.5rem;
+  background: var(--franja-naranja);
+}
+
+.path-frontpage .region-highlighted > .block:has(.esn-pasos) .esn-pasos {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.path-frontpage .region-highlighted > .block:has(#textocabecera) {
+  display: flow-root;
+  padding-bottom: var(--franja-aire);
+  background: var(--franja-naranja);
+}
+
+/* ---------- Instagram: celeste. Dónde estamos: blanco ---------- */
+.path-frontpage #main-wrapper {
+  display: flow-root; /* que no asome el blanco por los márgenes de dentro */
+  background: var(--franja-celeste);
+}
+
+.path-frontpage #main {
+  margin-top: 0;
+}
+
+.path-frontpage .esn-insta-section {
+  background: transparent;
+}
+
+.path-frontpage .esn-insta-header p {
+  color: #475569; /* el gris de antes se quedaba corto de contraste */
+}
+
+.path-frontpage .esn-insta-header p a {
+  color: #00629b !important; /* más oscuro: el fondo ya no es blanco */
+}
+
+.path-frontpage .featured-bottom {
+  border-top: 0;
+}
+
+@media (max-width: 768px) {
+  .path-frontpage {
+    --franja-aire: 2.5rem;
+  }
+
+  .path-frontpage .region-highlighted > .block:has(.esn-viajes) {
+    padding-bottom: 3rem;
+  }
+
+  .path-frontpage .region-highlighted > .block:has(.esn-viajes)::before {
+    -webkit-mask-image: linear-gradient(transparent 5rem, #000 9rem);
+    mask-image: linear-gradient(transparent 5rem, #000 9rem);
+  }
+
+  .path-frontpage .region-highlighted > .block:has(.esn-pasos) {
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* ---------- Entrada suave al llegar a cada sección ----------
+   js/custom.js pone esta clase solo a lo que todavía no se ve y la quita al
+   llegar. Sin JavaScript o con "reducir movimiento" no se esconde nada. */
+.esn-espera {
+  opacity: 0;
+}
+
+@media print {
+  .esn-espera {
+    opacity: 1;
+  }
+}
