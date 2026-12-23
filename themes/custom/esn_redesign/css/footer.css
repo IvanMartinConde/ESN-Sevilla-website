@@ -446,9 +446,7 @@
 
 /* --- BLOQUE DE HORARIOS (ELIMINAR FONDO BLANCO) --- */
 .region-footer-fourth .block,
-.region-footer-fifth .block,
-.region-footer-fourth div,
-.region-footer-fifth div {
+.region-footer-fourth div {
   background: transparent !important;
   background-color: transparent !important;
   box-shadow: none !important;
@@ -456,8 +454,7 @@
   color: #e0e0e0 !important;
 }
 
-.region-footer-fourth p,
-.region-footer-fifth p {
+.region-footer-fourth p {
   margin: 6px 0 !important;
   font-size: 0.88rem !important;
   line-height: 1.5 !important;
@@ -478,5 +475,26 @@
     width: auto;
     margin-right: 0;
     overflow: visible;
+  }
+}
+
+/* Aviso de cookies: su bloque está en el pie (Footer fifth) y heredaba el
+   texto a la derecha y los enlaces en cian, que sobre su azul se leen mal. */
+#cookiesjsr {
+  text-align: left;
+}
+
+#cookiesjsr .cookiesjsr-banner a,
+#cookiesjsr .cookiesjsr-layer a {
+  margin-top: 0 !important;
+  color: inherit !important;
+  text-decoration: underline !important;
+}
+
+/* En móvil el aviso ocupaba casi toda la pantalla. */
+@media (max-width: 768px) {
+  #cookiesjsr .cookiesjsr-banner--text {
+    font-size: 0.8125rem;
+    line-height: 1.4;
   }
 }

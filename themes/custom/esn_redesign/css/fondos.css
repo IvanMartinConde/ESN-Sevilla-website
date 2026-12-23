@@ -67,6 +67,15 @@
   pointer-events: none;
 }
 
+/* Marca invisible sobre el puente: js/custom.js la usa para que el Silvio de la
+   esquina se aparte mientras se ve este. */
+.esn-puente {
+  position: absolute;
+  inset: auto 0 0;
+  height: 185px;
+  pointer-events: none;
+}
+
 @keyframes esn-silvio-cruza {
   0% {
     transform: translateX(-110px);
@@ -206,6 +215,10 @@
     bottom: 66px;
     width: 50px;
     animation-duration: 12s;
+  }
+
+  .esn-puente {
+    height: 112px;
   }
 
   .path-frontpage .region-highlighted > .block:has(.esn-viajes) {

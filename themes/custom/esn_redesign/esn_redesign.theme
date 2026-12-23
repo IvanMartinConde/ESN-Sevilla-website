@@ -240,3 +240,44 @@ function esn_redesign_preprocess_gtranslate(array &$variables) {
   $variables['idioma_web'] = $config->get('gtranslate_main_lang');
   $variables['#cache']['tags'][] = 'config:gtranslate.settings';
 }
+
+/**
+ * Implements hook_js_settings_alter().
+ *
+ * Aviso de cookies en español. Los textos están en textos/cookies.php.
+ */
+function esn_redesign_js_settings_alter(array &$settings) {
+  if (empty($settings['cookies'])) {
+    return;
+  }
+  $textos = require __DIR__ . '/textos/cookies.php';
+  $celdas = [];
+  foreach ($textos as $original => $traduccion) {
+    $celdas['>' . $original . '<'] = '>' . $traduccion . '<';
+  }
+  array_walk_recursive($settings['cookies'], function (&$valor) use ($textos, $celdas) {
+    if (!is_string($valor)) {
+      return;
+    }
+    $valor = strpos($valor, '<table') !== FALSE ? strtr($valor, $celdas) : ($textos[$valor] ?? $valor);
+  });
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for social_media_links_platforms.
+ *
+ * Iconos de redes del pie: son enlaces sin texto. Se les pone el nombre de la
+ * red para los lectores de pantalla.
+ */
+function esn_redesign_preprocess_social_media_links_platforms(array &$variables) {
+  foreach ($variables['platforms'] as &$red) {
+    $atributos = $red['attributes'] ?? [];
+    if (!$atributos instanceof \Drupal\Core\Template\Attribute) {
+      $atributos = new \Drupal\Core\Template\Attribute((array) $atributos);
+    }
+    if (!$atributos->offsetExists('aria-label') && !empty($red['name'])) {
+      $atributos->setAttribute('aria-label', (string) $red['name']);
+    }
+    $red['attributes'] = $atributos;
+  }
+}

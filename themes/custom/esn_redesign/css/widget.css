@@ -128,8 +128,9 @@
   outline: none !important;
 }
 
-/* Silvio se aparta cuando estorba (js/custom.js pone la clase): al llegar a
-   los logos o al pie y, en móvil, mientras se baja por la página. Solo
+/* Silvio se aparta cuando estorba (js/custom.js pone la clase): en el puente
+   del pack, los vídeos, el mapa, los logos y el pie y, en móvil, mientras se
+   baja por la página. Solo
    opacidad: un transform aquí descolocaría el modelo, que en móvil es fixed. */
 .esn-mascot-widget {
   transition: opacity 0.2s ease-out, visibility 0s;
@@ -157,4 +158,9 @@
    Silvio y no se podía pulsar. */
 #destacadoSlider {
   isolation: isolate;
+}
+
+/* Mientras se ve el aviso de cookies, Silvio no tapa sus botones. */
+body:has(.cookiesjsr-banner.active) .esn-mascot-widget {
+  visibility: hidden;
 }

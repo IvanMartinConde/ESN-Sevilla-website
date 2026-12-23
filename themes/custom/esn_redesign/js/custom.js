@@ -129,9 +129,10 @@
   }
 
   /**
-   * Silvio se aparta cuando estorba: al llegar a los logos de los partners o
-   * al pie (donde ya están las redes) y, en móvil, mientras se baja por la
-   * página; al subir un poco vuelve. Con el foco del teclado encima se queda.
+   * Silvio se aparta cuando estorba: en el puente del pack (por donde ya corre
+   * otro Silvio), en los vídeos, en el mapa, en los logos y en el pie; y, en
+   * móvil, mientras se baja por la página; al subir un poco vuelve. Con el foco
+   * del teclado encima se queda.
    */
   function initSilvioAparte() {
     var silvio = document.querySelector('.esn-mascot-widget');
@@ -139,7 +140,14 @@
       return;
     }
     var movil = window.matchMedia('(max-width: 768px)');
-    var zonas = document.querySelectorAll('#block-esn-redesign-partners-footer, .site-footer');
+    // El puente es parte del fondo: esta marca invisible dice dónde está.
+    var pack = document.querySelector('.path-frontpage .region-highlighted .esn-pack');
+    if (pack) {
+      var puente = document.createElement('span');
+      puente.className = 'esn-puente';
+      pack.closest('.block').appendChild(puente);
+    }
+    var zonas = document.querySelectorAll('.esn-puente, .esn-tiktok, .esn-donde, #block-esn-redesign-partners-footer, .site-footer');
     var enZona = new Set();
     var bajando = false;
     var ultimo = window.scrollY;

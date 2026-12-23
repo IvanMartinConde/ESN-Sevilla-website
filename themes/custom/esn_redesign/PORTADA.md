@@ -187,6 +187,9 @@ Los textos están en la base de datos, así que hay que cambiarlos a mano:
 
 ## Silvio en la esquina (todas las páginas)
 
+Se aparta solo en el puente del pack, los vídeos, el mapa, los logos y el pie,
+y mientras se ve el aviso de cookies (`js/custom.js` y `css/widget.css`).
+
 Era un modelo 3D de 15 MB que bloqueaba la página al montarse. Ahora es una
 imagen animada de medio mega (`images/silvio-baile.webp`), grabada desde ese
 modelo; con «reducir movimiento» sale quieto (`images/silvio-quieto.webp`).
@@ -214,6 +217,17 @@ desplegar, **vaciar la caché**.
   el título de la ficha. Si un colaborador tiene dos fichas con el mismo
   título (caso de Lobster), en el carrusel sale solo la más reciente; las dos
   páginas siguen publicadas.
+
+## Aviso de cookies en español (todas las páginas)
+
+Se despliega con el código; después, **vaciar la caché**. No hay que traducir
+nada en el panel: las traducciones están en `textos/cookies.php` y sustituyen a
+los textos en inglés que trae el módulo COOKiES. Si se escribe otro texto en
+Configuración → COOKiES, se ve ese. Si se añade un servicio o un grupo nuevo,
+sus textos se escriben ya en español en el panel o se añaden a ese archivo.
+
+La página «Información sobre las cookies» (`/cookies/documentation`) la genera
+el módulo aparte y sigue en inglés.
 
 ## Destacado automático (próximos eventos)
 
