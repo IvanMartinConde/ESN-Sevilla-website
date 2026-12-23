@@ -25,136 +25,128 @@
   display: none !important;
 }
 
-/* 2. Tarjeta Azul Principal: aquí reside el fondo, la foto difuminada y el espaciado */
-#show_bg_2 {
-  position: relative !important;
-  /* Empieza en cian oscuro para que el texto blanco se lea (antes 3:1). */
-  background: linear-gradient(135deg, var(--esn-cyan-dark) 0%, #2e3192 100%) !important;
-  border-radius: 20px !important;
-  max-width: 1400px !important;
-  margin: 2rem auto !important; /* Margen superior e inferior para despegarlo del header */
-  padding: 4.5rem 3.5rem !important;
-  overflow: hidden !important;
-  box-shadow: 0 10px 30px rgba(0, 174, 239, 0.15) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  box-sizing: border-box !important;
+/* 2. «ESN Sevilla»: el texto va directamente sobre el cielo (css/fondos.css) y
+   al lado una foto como impresa, un poco girada. legacy/cabecera.css todavía le
+   pone alturas y márgenes fijos: de ahí los !important que quedan. */
+.region-highlighted .view-cabecera > div > div > article > div > div {
+  height: auto !important;
 }
 
-/* legacy/cabecera.css daba a la vista alturas fijas (600 y 801 px) y, hasta
-   900 px, dejaba la tarjeta en 200 px de alto, sin márgenes y a todo el
-   ancho: el texto se salía por la izquierda. Fuera del móvil, la altura la
-   marca el contenido y la tarjeta conserva su ancho y sus márgenes. */
-@media (min-width: 769px) {
-  .region-highlighted .view-cabecera > div > div > article > div > div {
-    height: auto !important;
-  }
-
-  .region-highlighted #show_bg_2 {
-    width: 85% !important;
-    height: auto !important;
-    margin: 2rem auto !important;
-    padding: 4.5rem 3.5rem !important;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1023px) {
-  .region-highlighted #show_bg_2 {
-    padding: 3rem 2.5rem !important;
-  }
-}
-
-/* 3. Foto difuminada dentro del cuadro azul, a la derecha del texto */
-#show_bg_2::before {
-  content: '' !important;
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  width: 55% !important; /* Ocupa la mitad derecha */
-  height: 100% !important;
-  background-image: url('../images/PlazaEspaña_Sevilla.jpg') !important;
-  background-repeat: no-repeat !important;
-  background-position: center right !important;
-  background-size: cover !important;
-  opacity: 0.38 !important; /* Transparencia para integrarse con el azul */
-  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 100%) !important;
-  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 100%) !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-}
-
-/* 4. Columna de texto (se superpone por encima de la foto) */
-#textocabecera {
-  position: relative !important;
-  z-index: 2 !important;
-  max-width: 620px !important;
-  margin: 0 !important;
+.region-highlighted #show_bg_2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  box-sizing: border-box;
+  width: 85%;
+  max-width: 1400px;
+  height: auto;
+  margin: 0 auto;
   padding: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  text-align: left !important;
-  gap: 1.25rem !important;
+  background: none;
 }
 
-/* Título */
-#textocabecera h2 {
-  font-family: var(--font-base) !important;
-  font-size: 3.5rem !important;
-  font-weight: 900 !important;
-  letter-spacing: -1px !important;
-  color: #ffffff !important;
+/* La foto. Es decorativa: por eso va aquí y no en el contenido. */
+.region-highlighted #show_bg_2::after {
+  content: '';
+  box-sizing: border-box;
+  aspect-ratio: 3 / 2;
+  border: 10px solid var(--white);
+  border-radius: 20px;
+  background: url('../images/esn-torre-del-oro.webp') center / cover no-repeat;
+  box-shadow: 0 14px 30px rgba(120, 50, 20, 0.22);
+  transform: rotate(2deg);
+}
+
+.region-highlighted #textocabecera {
   margin: 0 !important;
-  line-height: 1.1 !important;
-  text-transform: uppercase;
 }
 
-/* Párrafo */
-#textocabecera p {
-  font-family: var(--font-base) !important;
-  font-size: 1.1rem !important;
-  line-height: 1.65 !important;
-  color: #f8fafc !important;
-  margin: 0 !important;
-  font-weight: 400 !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+.region-highlighted #textocabecera h2 {
+  margin: 0 0 1rem !important;
+  font-family: var(--font-base);
+  font-size: clamp(1.75rem, 3vw, 2.3rem) !important;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: #0f172a;
 }
 
-/* Contenedor del botón */
-#textocabecera h3 {
-  margin: 0.8rem 0 0 0 !important;
-  padding: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-  display: flex !important;
+.region-highlighted #textocabecera p {
+  width: auto;
+  max-width: 46ch;
+  margin: 0 0 1.75rem !important;
+  font-family: var(--font-base);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: #3b2b3a;
 }
 
-/* Botón CTA naranja */
-#textocabecera h3 a {
-  display: inline-flex !important;
-  align-items: center !important;
-  background-color: var(--esn-orange) !important;
-  /* Texto azul ESN: el blanco sobre naranja solo llegaba a 2,4:1. */
-  color: var(--esn-dark-blue) !important;
-  font-family: var(--font-base) !important;
-  font-size: 0.95rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.5px !important;
-  text-transform: uppercase !important;
-  text-decoration: none !important;
-  padding: 0.85rem 2.2rem !important;
-  border-radius: 9999px !important;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25) !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+/* Botón, igual que los de «¿Acabas de llegar a Sevilla?» */
+.region-highlighted #textocabecera h3 {
+  width: auto;
+  margin: 0;
+  background: none;
 }
 
-#textocabecera h3 a:hover {
-  background-color: #ffa31a !important;
-  color: var(--esn-dark-blue) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.3) !important;
+.region-highlighted #textocabecera h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--esn-dark-blue);
+  font-family: var(--font-base);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  transition: transform 0.15s ease-out, background-color 0.2s ease;
+}
+
+.region-highlighted #textocabecera h3 a:hover {
+  background: #3d41b0;
+  color: var(--white);
+}
+
+.region-highlighted #textocabecera h3 a:active {
+  transform: scale(0.97);
+}
+
+.region-highlighted #textocabecera h3 a::after {
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+.region-highlighted #textocabecera h3 a:hover::after {
+  transform: translateX(3px);
+}
+
+.region-highlighted #textocabecera a:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .region-highlighted #show_bg_2 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: calc(100% - 24px);
+    max-width: 420px;
+  }
+
+  /* En el móvil, la foto primero. */
+  .region-highlighted #show_bg_2::after {
+    order: -1;
+    border-width: 7px;
+    transform: rotate(1deg);
+  }
+
+  .region-highlighted #textocabecera p {
+    font-size: 1rem;
+  }
 }
 
 /* Limpieza de contenedor residual */
@@ -162,69 +154,43 @@
   display: none !important;
 }
 
-/* Fila de acciones: Botón CTA + Redes Sociales */
+/* Fila de acciones: botón y redes */
 .hero-actions {
-  display: flex !important;
-  align-items: center !important;
-  flex-wrap: wrap !important;
-  gap: 1.5rem !important;
-  margin-top: 1rem !important;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
 }
 
-#textocabecera .hero-actions h3 {
-  margin: 0 !important;
-}
-
-/* Contenedor de iconos */
 .hero-social-links {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.75rem !important;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-/* Botones circulares translúcidos */
 .social-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 44px !important;
-  height: 44px !important;
-  border-radius: 50% !important;
-  background: rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
-  text-decoration: none !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
-  transition: all 0.25s ease !important;
-}
-
-/* En móvil, "RESET TOTAL HIJOS DE #show_bg_2" (height: auto) aplastaba los
-   botones redondos a 23 px de alto. */
-#show_bg_2 .social-btn {
-  height: 44px !important;
-  min-height: 44px !important;
-  flex-shrink: 0 !important;
-}
-
-/* El mismo reset borraba el cuadrado del icono de Instagram (un <rect> de
-   20 de alto dentro del SVG). */
-#show_bg_2 .social-btn rect {
-  height: 20px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0; /* Bartik subraya los enlaces con puntos */
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--esn-dark-blue);
+  text-decoration: none;
+  transition: transform 0.2s ease-out, color 0.2s ease;
 }
 
 .social-btn:hover {
-  background: #ffffff !important;
-  transform: translateY(-3px) !important;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2) !important;
+  transform: translateY(-3px);
 }
 
 /* Colores específicos de marca al pasar el ratón */
-.social-btn.ig:hover { color: #E4405F !important; }
-.social-btn.tt:hover { color: #000000 !important; }
-.social-btn.wa:hover { color: #25D366 !important; }
-.social-btn.fb:hover { color: #1877F2 !important; }
-
+.social-btn.ig:hover { color: #e4405f; }
+.social-btn.tt:hover { color: #000000; }
+.social-btn.wa:hover { color: #128c4b; }
+.social-btn.fb:hover { color: #1877f2; }
 
 
 /* ==========================================================================
@@ -481,111 +447,12 @@
   transform: scale(1.2) !important;
 }
 
-/* ===================================================
-   CORRECCIÓN DEL BLOQUE AZUL "¿QUIÉNES SOMOS?"
-   =================================================== */
+/* En móvil, que nada quede recortado por los contenedores. */
 @media (max-width: 768px) {
-
-  /* 1. Contenedor exterior blanco: permitir que todo sea visible */
   .region-content,
   #main-wrapper,
   .block-views-blockslider-hero-block-1,
   .layout-container {
     overflow: visible !important;
   }
-
-  /* 2. La tarjeta azul completa con su degradado y foto */
-  #show_bg_2,
-  .destacado-about-box,
-  .views-element-container #show_bg_2 {
-    position: relative !important;
-    top: auto !important;             /* Anula desplazamientos que decapitan el texto */
-    margin: 1.5rem auto 1rem auto !important;
-    width: calc(100% - 24px) !important;
-    max-width: 440px !important;
-    height: auto !important;           /* Altura elástica para que no se corte */
-    min-height: auto !important;
-    padding: 2rem 1.25rem 1.5rem 1.25rem !important;
-    border-radius: 20px !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-  }
-
-  /* 3. El texto completo con margen superior visible */
-  #show_bg_2 p,
-  #show_bg_2 .about-text {
-    font-size: 0.92rem !important;
-    line-height: 1.45 !important;
-    color: #ffffff !important;
-    text-align: center !important;
-    margin: 0 0 1.25rem 0 !important;
-    padding-top: 0 !important;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4) !important;
-  }
-
-  /* 4. Botón "¿QUIÉNES SOMOS?" */
-  #show_bg_2 .btn,
-  #show_bg_2 a.button-quienes-somos,
-  #show_bg_2 .btn-primary {
-    font-size: 0.85rem !important;
-    font-weight: 800 !important;
-    padding: 0.7rem 1.6rem !important;
-    border-radius: 25px !important;
-    margin-bottom: 1.25rem !important;
-    letter-spacing: 0.5px !important;
-  }
-
-  /* 5. Iconos de redes sociales alineados abajo */
-  #show_bg_2 .social-icons,
-  #show_bg_2 .redes {
-    display: flex !important;
-    justify-content: center !important;
-    gap: 12px !important;
-    margin-top: 0 !important;
-    padding-bottom: 0.25rem !important;
-  }
-  /* ===================================================
-   RESET TOTAL HIJOS DE #show_bg_2 (TEXTO COMPLETO VISIBLE)
-   =================================================== */
-#show_bg_2 *,
-#show_bg_2 p,
-#show_bg_2 div,
-#show_bg_2 span,
-#show_bg_2 h2,
-#show_bg_2 h3 {
-  position: static !important;
-  top: auto !important;
-  bottom: auto !important;
-  transform: none !important;
-  margin-top: 0 !important;
-  height: auto !important;
-  min-height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
-  clip-path: none !important;
-  clip: auto !important;
-}
-
-/* Espaciado limpio para los textos dentro del recuadro azul */
-#show_bg_2 {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  padding-top: 2rem !important;
-  padding-bottom: 2rem !important;
-  height: auto !important;
-}
-
-#show_bg_2 p {
-  margin-bottom: 1.25rem !important;
-  color: #ffffff !important;
-  font-size: 0.9rem !important;
-  line-height: 1.5 !important;
-  text-align: center !important;
-}
 }

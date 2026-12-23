@@ -138,14 +138,31 @@
   margin-bottom: 0;
 }
 
-/* ---------- Tarde: tarjeta «ESN Sevilla» y Plaza de España ---------- */
+/* ---------- Tarde: «ESN Sevilla» y Plaza de España ----------
+   El dibujo mide 322px de alto (193 en móvil) y se funde solo con el cielo. */
 .path-frontpage .region-highlighted > .block:has(#textocabecera) {
+  position: relative;
+  isolation: isolate;
   display: flow-root;
-  padding-top: 210px;
+  padding-top: 365px;
   padding-bottom: var(--franja-aire);
   background:
     url('../images/cielo/plaza.svg') center top 20px / var(--dibujo) repeat-x,
     linear-gradient(var(--cielo-tarde), var(--cielo-ocaso));
+}
+
+/* Las barcas del canal: reman dentro de su SVG. Van en su propia capa, solo de
+   la altura del canal, para no redibujar la plaza en cada paso. */
+.path-frontpage .region-highlighted > .block:has(#textocabecera)::before {
+  content: '';
+  position: absolute;
+  top: 274px; /* 20px de la plaza + 254 hasta el canal */
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 56px;
+  background: url('../images/cielo/barcas.svg') center top / var(--dibujo) no-repeat;
+  pointer-events: none;
 }
 
 /* ---------- Atardecer: vídeos ---------- */
@@ -274,7 +291,12 @@
   }
 
   .path-frontpage .region-highlighted > .block:has(#textocabecera) {
-    padding-top: 150px;
+    padding-top: 225px;
+  }
+
+  .path-frontpage .region-highlighted > .block:has(#textocabecera)::before {
+    top: 172px;
+    height: 34px;
   }
 
   .path-frontpage .esn-tiktok::before {
@@ -301,6 +323,10 @@
 
   .path-frontpage .region-highlighted > .block:has(.esn-pasos)::after {
     display: none;
+  }
+
+  .path-frontpage .region-highlighted > .block:has(#textocabecera)::before {
+    background-image: url('../images/cielo/barcas-quietas.svg');
   }
 
   .path-frontpage .esn-tiktok::before {

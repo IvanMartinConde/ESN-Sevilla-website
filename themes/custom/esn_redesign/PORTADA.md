@@ -14,12 +14,12 @@ conviene actualizar también ese archivo para que no se pierda la referencia.
 2. Pack ESNcard
 3. Viajes con ESN
 4. Acabas de llegar
-5. Cabecera (la tarjeta «ESN Sevilla»)
+5. Cabecera («ESN Sevilla»)
 
 El fondo es el cielo de Sevilla de la mañana (pack ESNcard) a la noche («Dónde
 estamos»), con un dibujo en cada sección: Silvio corriendo por el puente de
-Triana, la Giralda repicando junto a la Catedral, la Plaza de España y dos flamencas bailando
-una sevillana delante del sol. Está en `css/fondos.css`, los dibujos en `images/cielo/` y la entrada
+Triana, la Giralda repicando junto a la Catedral, la Plaza de España con su
+fuente y dos barcas remando, y dos flamencas bailando una sevillana delante del sol. Está en `css/fondos.css`, los dibujos en `images/cielo/` y la entrada
 suave en `initEntradas()` de `js/custom.js`. Se aplica solo, sin tocar nada en
 Drupal, pero depende de este orden: cada sección empieza con el color en el que
 acaba la anterior.
@@ -126,22 +126,23 @@ Archivo: `bloques/acabas-de-llegar.html`
 Los enlaces del bloque son relativos (`esncard`, `buddy-program`,
 `eventos_esn`), así que funcionan igual en local y en producción.
 
-## Tarjeta «ESN Sevilla»: texto más corto
+## «ESN Sevilla»: título y texto
 
 No es un bloque nuevo: es el contenido **Cabecera** (nodo 1, tipo *Página
-básica*) que muestra la vista `cabecera`. El arreglo de diseño (tablet, botones
-de redes en móvil y flechas del destacado) va en `css/hero.css` y se despliega
-con el código.
+básica*) que muestra la vista `cabecera`. El diseño (sin tarjeta, con la foto al
+lado) va en `css/hero.css`, y la foto es `images/esn-torre-del-oro.webp`: se
+despliegan con el código.
 
 1. Contenido → buscar **Cabecera** → Editar.
-2. En el cuerpo (modo *Código fuente*), sustituir el párrafo que empieza por
+2. En el cuerpo (modo *Código fuente*), cambiar `<h2>ESN SEVILLA</h2>` por
+   `<h2>ESN Sevilla</h2>`, y sustituir el párrafo que empieza por
    «Erasmus Student Network Sevilla nace en el año 1992…» por:
 
    ```html
    <p>Somos la asociación de estudiantes internacionales de Sevilla. Desde 1992 acompañamos a los más de 2000 Erasmus que llegan cada año a la ciudad.</p>
    ```
 
-   No tocar el resto (título, botón «¿Quiénes somos?» y redes).
+   No tocar el resto (botón «¿Quiénes somos?» y redes).
 3. Marcar «Crear nueva revisión» (así se puede volver al texto anterior) y
    guardar.
 
