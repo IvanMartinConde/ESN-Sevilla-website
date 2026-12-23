@@ -471,3 +471,12 @@
   margin-top: 15px !important;
 }
 
+/* En móvil el horario del pie se quedaba en 32px de ancho y salía cortado. */
+@media (max-width: 768px) {
+  .region-footer-fourth .view-horarios-de-oficina .field-content {
+    display: block;
+    width: auto;
+    margin-right: 0;
+    overflow: visible;
+  }
+}

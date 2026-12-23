@@ -198,6 +198,23 @@ cambie, se sigue viendo el modelo 3D. Después se pueden borrar del tema
 `images/Silvio3D.glb`, los estilos `.esn-mascot-model` de `css/widget.css` y
 `updateMascot()` de `js/custom.js`.
 
+## Selector de idioma y colaboradores (todas las páginas)
+
+No hay que crear nada en Drupal: se despliega con el código. Después de
+desplegar, **vaciar la caché**.
+
+- **Idiomas:** en vez de las banderas de GTranslate salen botones con texto.
+  Con la web en español se destaca «English»; con la web traducida, «Español»
+  para volver. Los idiomas son los activados en la configuración de GTranslate
+  (hay nombres para español, inglés, francés, alemán, italiano, portugués,
+  neerlandés y polaco; para otro, añadirlo en
+  `esn_redesign_preprocess_gtranslate()`). La traducción sigue siendo la de
+  Google.
+- **Logos de colaboradores:** el nombre que oye quien usa lector de pantalla es
+  el título de la ficha. Si un colaborador tiene dos fichas con el mismo
+  título (caso de Lobster), en el carrusel sale solo la más reciente; las dos
+  páginas siguen publicadas.
+
 ## Destacado automático (próximos eventos)
 
 No hay que crear nada en Drupal: se despliega con el código

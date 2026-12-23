@@ -167,3 +167,76 @@ function esn_redesign_preprocess_block(array &$variables) {
   $variables['#cache']['tags'][] = 'node_list';
   $variables['#cache']['max-age'] = max(60, (clone $hoy)->modify('+1 day')->getTimestamp() - time());
 }
+
+/**
+ * Implements hook_preprocess_HOOK() for image_formatter.
+ *
+ * Logos de los colaboradores (vista «partner_footer»): son enlaces que solo
+ * llevan una imagen, y muchas no tienen texto alternativo o tienen el nombre
+ * del archivo («logo_lyra»). Se usa el título del colaborador, que es lo que
+ * lee un lector de pantalla. Al añadir uno nuevo no hay que rellenar nada.
+ */
+function esn_redesign_preprocess_image_formatter(array &$variables) {
+  if (($variables['image_style'] ?? '') !== 'footer' || empty($variables['item'])) {
+    return;
+  }
+  $entidad = $variables['item']->getEntity();
+  if ($entidad && $entidad->label()) {
+    $variables['image']['#alt'] = trim($entidad->label());
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views_view_list.
+ *
+ * Carrusel de colaboradores (vista «partner_footer»): si un colaborador tiene
+ * dos fichas con el mismo título, sale una sola vez, con la más reciente (la
+ * vista ya las ordena así). Las fichas y sus páginas no se tocan.
+ */
+function esn_redesign_preprocess_views_view_list(array &$variables) {
+  if ($variables['view']->id() !== 'partner_footer') {
+    return;
+  }
+  $vistos = [];
+  foreach ($variables['rows'] as $i => $fila) {
+    $entidad = $fila['content']['#row']->_entity ?? NULL;
+    $nombre = $entidad ? mb_strtolower(trim($entidad->label())) : '';
+    if ($nombre !== '' && isset($vistos[$nombre])) {
+      unset($variables['rows'][$i]);
+    }
+    $vistos[$nombre] = TRUE;
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for gtranslate.
+ *
+ * Selector de idioma de la cabecera: botones con texto en vez de banderas.
+ * Los idiomas son los que estén activados en la configuración de GTranslate.
+ * Plantilla: templates/misc/gtranslate.html.twig; funciona con js/idiomas.js.
+ */
+function esn_redesign_preprocess_gtranslate(array &$variables) {
+  // El módulo mezcla en un mismo HTML el traductor y las banderas: se quitan
+  // solo las banderas y su CSS.
+  $variables['gtranslate_html'] = preg_replace([
+    '#<a\b[^>]*class="gtflag"[^>]*>.*?</a>#s',
+    '#<style>\s*a\.gtflag.*?</style>#s',
+  ], '', (string) $variables['gtranslate_html']);
+
+  $nombres = [
+    'es' => 'Español',
+    'en' => 'English',
+    'fr' => 'Français',
+    'de' => 'Deutsch',
+    'it' => 'Italiano',
+    'pt' => 'Português',
+    'nl' => 'Nederlands',
+    'pl' => 'Polski',
+  ];
+  $config = \Drupal::config('gtranslate.settings');
+  $variables['idiomas'] = array_filter($nombres, function ($codigo) use ($config) {
+    return (bool) $config->get('gtranslate_' . $codigo);
+  }, ARRAY_FILTER_USE_KEY);
+  $variables['idioma_web'] = $config->get('gtranslate_main_lang');
+  $variables['#cache']['tags'][] = 'config:gtranslate.settings';
+}

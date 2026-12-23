@@ -536,3 +536,102 @@ header#header,
     opacity: 0;
   }
 }
+
+/* ==========================================================================
+   SELECTOR DE IDIOMA
+   Botones con texto en vez de banderas. El principal lleva el nombre entero
+   («English» o «Español»); los demás, el código. Ver js/idiomas.js.
+   ========================================================================== */
+.esn-idiomas {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.esn-idiomas__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0 6px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--esn-dark-blue);
+  font: 600 0.875rem/1 var(--font-base);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.esn-idiomas__boton[hidden],
+.esn-idiomas__globo,
+.esn-idiomas__nombre,
+.esn-idiomas__boton--principal .esn-idiomas__codigo {
+  display: none;
+}
+
+.esn-idiomas__boton--principal {
+  order: -1;
+  min-width: 100px;
+  margin-right: 4px;
+  padding: 0 14px;
+  border-color: var(--esn-dark-blue);
+}
+
+.esn-idiomas__boton--principal .esn-idiomas__globo,
+.esn-idiomas__boton--principal .esn-idiomas__nombre {
+  display: block;
+}
+
+.esn-idiomas__globo {
+  flex: none;
+  margin-right: 6px;
+}
+
+.esn-idiomas__boton:focus-visible {
+  outline: 3px solid var(--esn-cyan-dark);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .esn-idiomas__boton:hover {
+    background: #e8eaf6;
+  }
+
+  .esn-idiomas__boton--principal:hover {
+    background: var(--esn-dark-blue);
+    color: var(--white);
+  }
+}
+
+/* En táctil, más alto para acertar con el dedo. */
+@media (max-width: 768px) {
+  .esn-idiomas__boton {
+    height: 44px;
+    min-width: 38px;
+  }
+
+  .esn-idiomas__boton--principal {
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 359px) {
+  .esn-idiomas__boton {
+    min-width: 28px;
+    padding: 0 3px;
+  }
+
+  .esn-idiomas__boton--principal {
+    min-width: 76px;
+    margin-right: 0;
+    padding: 0 10px;
+  }
+
+  .esn-idiomas__boton--principal .esn-idiomas__globo {
+    display: none;
+  }
+}

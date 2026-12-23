@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Selector de idioma de la cabecera (módulo GTranslate).
+ *
+ * El español y el inglés llevan el nombre entero y se turnan: con la web en
+ * español se ve «English»; con la web traducida, «Español» para volver. El
+ * idioma en el que ya se está no se muestra. Lo gestiona js/idiomas.js.
+ *
+ * Variables disponibles:
+ * - gtranslate_html: el traductor de Google, sin las banderas.
+ * - idiomas: idiomas activados, código => nombre.
+ * - idioma_web: idioma original de la web.
+ */
+#}
+<div class="gtranslate">
+  {{ gtranslate_html|raw }}
+  <div class="esn-idiomas notranslate" translate="no" role="group" aria-label="Idioma / Language" data-original="{{ idioma_web }}" data-actual="{{ idioma_web }}">
+    {% for codigo, nombre in idiomas %}
+      <button type="button" class="esn-idiomas__boton{{ (idioma_web != 'en' and codigo == 'en') ? ' esn-idiomas__boton--principal' }}" data-idioma="{{ codigo }}" lang="{{ codigo }}" aria-label="{{ nombre }}"{{ codigo == idioma_web ? ' hidden' }}>
+        <svg class="esn-idiomas__globo" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <span class="esn-idiomas__nombre">{{ nombre }}</span>
+        <span class="esn-idiomas__codigo">{{ codigo|upper }}</span>
+      </button>
+    {% endfor %}
+  </div>
+</div>
