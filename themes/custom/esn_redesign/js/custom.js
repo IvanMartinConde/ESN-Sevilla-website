@@ -61,6 +61,9 @@
       '#show_bg_2',
       '.esn-insta-header',
       '.esn-carousel-container',
+      '.esn-tiktok__cabecera',
+      '.esn-tiktok__lista',
+      '.esn-tiktok__pie',
       '.esn-donde > *'
     ].join(','));
 

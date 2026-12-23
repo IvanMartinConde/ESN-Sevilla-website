@@ -72,6 +72,34 @@ El ancho de las fotos está calculado para **nueve** viajes: si cambia el
 número, cambiar los `8` de `--abierta` en `css/viajes.css` (son los viajes
 menos uno).
 
+## «Descubre nuestras experiencias» (vídeos de TikTok)
+
+Archivo: `bloques/tiktok.html`
+
+Sustituye al carrusel de Instagram. El diseño (`css/tiktok.css`), el
+funcionamiento (`js/tiktok.js`) y las portadas (`images/tiktok/`) se despliegan
+con el código. En Drupal **no se crea un bloque**, se cambia el que ya hay:
+
+1. Desplegar el código y vaciar la caché.
+2. Biblioteca de bloques personalizados → **Feed Carrusel Instagram** → Editar.
+3. Marcar «Crear nueva revisión» (así se puede volver al carrusel anterior).
+4. Cuerpo en **HTML completo**, modo *Código fuente*: sustituirlo todo por
+   `bloques/tiktok.html`. Guardar.
+
+**En `localhost` los vídeos no se reproducen**: TikTok lo rechaza y sale el
+aviso «Verlo en TikTok». En esnsevilla.org sí funcionan.
+
+**En ordenador el vídeo arranca solo** y sin sonido al llegar a la sección, si
+el visitante ha aceptado las cookies. En móvil, o si no las ha aceptado, hay
+que pulsarlo. Conviene dar de alta TikTok en el aviso de cookies (grupo
+*Videos*, con el nombre de máquina `tiktok`): el código ya lo tiene en cuenta.
+
+**Cambiar un vídeo.** Copiar o editar un `<li>` del bloque: el número del final
+de la dirección del vídeo va en `data-video` y en el enlace; después, el nombre
+y la portada (vertical, 506×900, `.webp`, mejor un momento con gente). El
+primero de la lista es el que sale en el centro. Hacen falta al menos tres; con
+cinco queda mejor. No se necesita ninguna clave de TikTok.
+
 ## «¿Acabas de llegar a Sevilla?»
 
 Archivo: `bloques/acabas-de-llegar.html`

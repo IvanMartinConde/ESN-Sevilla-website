@@ -14,11 +14,13 @@ global-styling:
       css/movimiento.css: {}
       css/portada.css: {}
       css/viajes.css: {}
+      css/tiktok.css: {}
       css/fondos.css: {}
 
   js:
     js/custom.js: {}
     js/viajes.js: {}
+    js/tiktok.js: {}
 
 # CSS que antes estaba guardado en la base de datos con el módulo Asset Injector.
 # Se carga después de global-styling y en el mismo orden que antes,
