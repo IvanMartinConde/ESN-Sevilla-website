@@ -143,6 +143,10 @@ Archivo: `bloques/acabas-de-llegar.html`
 4. Ordenar la región **Highlighted** como arriba y guardar.
 5. Comprobar la portada en escritorio y en móvil.
 
+El diseño va aparte y se despliega con el código: los pasos, sin tarjeta, en
+`css/portada.css`; la Catedral y el suelo en el que se apoya (`--suelo`), en
+`css/fondos.css`; el azulejo de los números es `images/azulejo-numero.svg`.
+
 Los enlaces del bloque son relativos (`esncard`, `buddy-program`,
 `eventos_esn`), así que funcionan igual en local y en producción.
 

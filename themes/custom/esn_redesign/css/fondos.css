@@ -104,8 +104,12 @@
 .path-frontpage .region-highlighted > .block:has(.esn-pasos) {
   position: relative;
   isolation: isolate;
-  padding: 195px 0 2.5rem;
-  background: linear-gradient(var(--cielo-siesta), var(--cielo-tarde));
+  --suelo: 284px; /* donde se apoya la Catedral: el albero empieza ahí */
+  padding: 195px 0 var(--franja-aire);
+  background:
+    linear-gradient(#e9b574, #e9b574) 0 var(--suelo) / 100% 3px no-repeat,
+    linear-gradient(transparent var(--suelo), #f9d199 var(--suelo), var(--cielo-tarde)),
+    linear-gradient(var(--cielo-siesta), #ffecce var(--suelo));
 }
 
 /* El edificio va en ::before. Encima, en ::after, la campana, que repica 8 de
@@ -281,7 +285,8 @@
   }
 
   .path-frontpage .region-highlighted > .block:has(.esn-pasos) {
-    padding: 160px 0 1.5rem;
+    --suelo: 158px;
+    padding: 186px 0 var(--franja-aire);
   }
 
   .path-frontpage .region-highlighted > .block:has(.esn-pasos)::before,
