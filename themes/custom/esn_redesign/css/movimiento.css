@@ -39,9 +39,8 @@
     animation: none !important;
   }
 
-  .esn-carousel-container,
-  .region-featured-bottom-first .view-partner-footer .item-list,
-  [id*="partnersfooter"] .item-list {
+  /* El de los logos, en footer.css. */
+  .esn-carousel-container {
     overflow-x: auto !important;
   }
 }

@@ -327,6 +327,78 @@
   }
 }
 
+/* Pantallas táctiles, móvil y «reducir movimiento»: los logos no se mueven
+   solos (sin ratón no había forma de pararlos); la fila se pasa con el dedo.
+   Se ven tres y un trozo del siguiente, para que se note que hay más. */
+@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
+  .region-featured-bottom-first .view-partner-footer .todopartners {
+    --a-la-vista: 3.4;
+    --hueco: 24px;
+    container-type: inline-size;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    scrollbar-width: thin;
+  }
+
+  .region-featured-bottom-first .view-partner-footer ul {
+    gap: var(--hueco) !important;
+    padding: 0 20px !important;
+    animation: none !important;
+  }
+
+  .region-featured-bottom-first .view-partner-footer ul li {
+    width: calc((100cqw - 20px - 3 * var(--hueco)) / var(--a-la-vista)) !important;
+    scroll-snap-align: start;
+  }
+
+  .region-featured-bottom-first .view-partner-footer .views-field-field-image img {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Con el dedo no hace falta la barra de desplazamiento. */
+@media (hover: none) {
+  .region-featured-bottom-first .view-partner-footer .todopartners {
+    scrollbar-width: none;
+  }
+}
+
+/* Tableta y pantallas anchas: caben más. */
+@media (min-width: 600px) and (max-width: 768px), (min-width: 600px) and (hover: none), (min-width: 600px) and (prefers-reduced-motion: reduce) {
+  .region-featured-bottom-first .view-partner-footer .todopartners {
+    --a-la-vista: 6.4;
+    --hueco: 32px;
+  }
+
+  .region-featured-bottom-first .view-partner-footer ul li {
+    width: calc((100cqw - 20px - 6 * var(--hueco)) / var(--a-la-vista)) !important;
+  }
+}
+
+@media (min-width: 1100px) and (hover: none), (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+  .region-featured-bottom-first .view-partner-footer .todopartners {
+    --a-la-vista: 9.4;
+  }
+
+  .region-featured-bottom-first .view-partner-footer ul li {
+    width: calc((100cqw - 20px - 9 * var(--hueco)) / var(--a-la-vista)) !important;
+  }
+}
+
+/* Móviles muy estrechos: dos logos y medio, para que no queden diminutos. */
+@media (max-width: 359px) {
+  .region-featured-bottom-first .view-partner-footer .todopartners {
+    --a-la-vista: 2.4;
+  }
+
+  .region-featured-bottom-first .view-partner-footer ul li {
+    width: calc((100cqw - 20px - 2 * var(--hueco)) / var(--a-la-vista)) !important;
+  }
+}
+
 /* Animación continua de desplazamiento */
 @keyframes partnersScroll {
   0% {
