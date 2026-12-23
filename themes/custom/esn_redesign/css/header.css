@@ -342,24 +342,47 @@ header#header,
 }
 
 /* ==========================================================================
-   MÓVIL (≤ 768 px): MENÚ EN VARIAS LÍNEAS
-   Antes era una tira con scroll lateral y sin pista: "Buddy Programme" y
-   "Contacto" quedaban escondidos a la derecha. Ahora las pastillas bajan de
-   línea y se ven todas. (Las reglas de la tira están en variables.css; estas
-   van después y las sustituyen.)
+   MÓVIL (≤ 768 px): MENÚ DESPLEGABLE
+   Una sola fila con el logo, el idioma y el botón «Menú», que abre la lista
+   encima de la página. Antes las pastillas ocupaban tres filas, un tercio de
+   la primera pantalla. El botón está en
+   templates/block/block--supperfishesn.html.twig y lo maneja js/custom.js.
+   (variables.css todavía tiene las reglas de la tira antigua; estas van
+   después y las sustituyen.)
    ========================================================================== */
+.esn-menu-boton,
+.esn-menu-idiomas,
+.esn-menu-velo {
+  display: none;
+}
+
 @media (max-width: 768px) {
-  /* Logo y banderas en la misma fila (antes una encima de otra) para
-     compensar la altura que ocupan las pastillas en varias líneas. */
-  header#header .region-header,
-  .region-header {
+  body header#header.header {
+    position: relative !important; /* la lista se coloca debajo */
+    z-index: 1000 !important;
+    padding: 5px 0 0 !important; /* la franja de colores */
+  }
+
+  body #header .section.layout-container {
     display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    position: static !important; /* la lista se coloca respecto a #header */
+    padding: 8px 16px !important;
+  }
+
+  #header .section .region-header {
+    display: flex !important;
+    flex: 1 1 auto !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 12px !important;
-    padding: 0 12px !important;
-    margin: 0 auto !important;
+    gap: 10px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   #block-esn-redesign-branding,
@@ -379,94 +402,172 @@ header#header,
     margin: 0 !important;
   }
 
-  #block-supperfishesn ul.clearfix.menu,
-  #block-supperfishesn .content > ul.menu,
-  .region-primary-menu ul.menu {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    overflow: visible !important;
-    gap: 6px !important;
-    width: 100% !important;
-    max-width: 100% !important;
+  #header .section .region-primary-menu,
+  #header #block-supperfishesn {
+    flex: none !important;
+    position: static !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Botón «Menú» / «Cerrar» */
+  .esn-menu-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 106px; /* que no cambie de ancho entre «Menú» y «Cerrar» */
+    height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--esn-dark-blue);
+    color: var(--white);
+    font: 700 1rem/1 var(--font-base);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease-out;
+  }
+
+  .esn-menu-boton:active {
+    transform: scale(0.97);
+  }
+
+  .esn-menu-boton:focus-visible {
+    outline: 3px solid var(--esn-dark-blue);
+    outline-offset: 2px;
+  }
+
+  .esn-menu-boton svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  .esn-menu-boton[aria-expanded="false"] .esn-menu-boton__cerrar,
+  .esn-menu-boton[aria-expanded="true"] .esn-menu-boton__abrir {
+    display: none;
+  }
+
+  /* La lista, encima de la página */
+  #header #block-supperfishesn .content {
+    display: block !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 6px 20px 18px !important;
+    background: var(--white);
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.22);
+    visibility: hidden !important;
+    opacity: 0 !important;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0s 0.2s;
+  }
+
+  #header #block-supperfishesn.menu-abierto .content {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  #header #block-supperfishesn .content > ul.menu {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
     min-height: 0 !important;
-    margin: 4px auto 12px !important;
-    padding: 0 12px !important;
-    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    visibility: inherit !important;
+    background: none !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
   }
 
-  /* Pastillas con zona táctil de 44 px de alto. */
-  #block-supperfishesn ul.clearfix.menu > li.menu-item > a,
-  .region-primary-menu ul.menu > li.menu-item > a {
-    display: inline-flex !important;
+  #header #block-supperfishesn ul.menu li.menu-item {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    float: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    visibility: inherit !important;
+    background: none !important;
+  }
+
+  #header #block-supperfishesn .content > ul.menu > li.menu-item {
+    border-bottom: 1px solid #e8edf3 !important;
+  }
+
+  #header #block-supperfishesn ul.menu li.menu-item > a {
+    display: flex !important;
+    flex: 1 1 0 !important;
     align-items: center !important;
-    min-height: 44px !important;
-    padding: 0 10px !important;
-    border-radius: 22px !important;
+    min-width: 0 !important;
+    min-height: 54px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    visibility: inherit !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: none !important;
+    font-family: var(--font-base) !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    text-shadow: none !important;
+    white-space: normal !important;
   }
 
-  /* Submenús: el nombre lleva a su página y la flecha (un botón que añade
-     js/custom.js) abre la lista debajo del menú. Cerrados por defecto. */
-  #header ul.menu li ul.menu,
-  #block-supperfishesn ul.menu li ul.menu {
-    display: none !important;
-  }
-
-  /* La lista se coloca respecto al menú entero, no a su pastilla. */
-  #header #block-supperfishesn .content > ul.menu > li.menu-item--expanded {
-    position: static !important;
-  }
-
-  #header #block-supperfishesn li.tiene-boton {
-    display: inline-flex !important;
-    align-items: center !important;
-    background: transparent !important;
-  }
-
-  #header #block-supperfishesn li.tiene-boton > a {
-    padding-right: 4px !important;
-    border-radius: 22px 0 0 22px !important;
-  }
-
-  #header #block-supperfishesn li.tiene-boton > a::after {
+  #header #block-supperfishesn ul.menu li.menu-item > a::after {
     content: none !important;
   }
 
+  #header #block-supperfishesn ul.menu li.menu-item > a.is-active,
+  #header #block-supperfishesn ul.menu li.menu-item > a:active {
+    color: var(--esn-cyan-dark) !important;
+  }
+
+  #header #block-supperfishesn ul.menu a:focus-visible,
+  .esn-submenu-boton:focus-visible {
+    outline: 3px solid var(--esn-dark-blue) !important;
+    outline-offset: -3px;
+  }
+
+  /* Submenús: el nombre lleva a su página y la flecha (un botón que añade
+     js/custom.js) abre las demás debajo. Cerrados por defecto. */
   .esn-submenu-boton {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin: 0;
-    padding: 0 4px 0 0;
+    width: 54px;
+    height: 54px;
+    margin: 0 -14px 0 0;
+    padding: 0;
     border: 0;
-    border-radius: 0 22px 22px 0;
-    background: #f1f5f9;
-    color: #1e293b;
+    border-radius: 8px;
+    background: none;
+    color: var(--esn-dark-blue);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
 
-  a.is-active + .esn-submenu-boton {
-    background: var(--esn-cyan-dark);
-    color: #ffffff;
-  }
-
-  .esn-submenu-boton:active {
-    opacity: 0.8;
-  }
-
-  .esn-submenu-boton:focus-visible {
-    outline: 3px solid var(--esn-dark-blue);
-    outline-offset: 2px;
-  }
-
   .esn-submenu-boton svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     transition: transform 0.2s ease-out;
   }
 
@@ -474,53 +575,159 @@ header#header,
     transform: rotate(180deg);
   }
 
-  #header #block-supperfishesn li.submenu-abierto > ul.menu {
-    display: flex !important;
-    visibility: visible !important;
+  #header #block-supperfishesn ul.menu li ul.menu {
+    display: none !important;
+  }
+
+  #header #block-supperfishesn .content > ul.menu > li.submenu-abierto > ul.menu {
+    display: block !important;
+    position: static !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 0 8px 14px !important;
+    visibility: inherit !important;
     opacity: 1 !important;
     transform: none !important;
     pointer-events: auto !important;
-    top: 100% !important;
-    left: 12px !important;
-    right: 12px !important;
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 8px !important;
-    gap: 0 !important;
-    flex-wrap: nowrap !important;
-    background: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 16px !important;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18) !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     animation: esnSubmenu 0.18s ease-out;
   }
 
-  #header #block-supperfishesn li.submenu-abierto > ul.menu > li.menu-item {
-    display: block !important;
-    height: auto !important; /* Bartik los deja a altura 0 en móvil */
-    overflow: visible !important;
-    background: transparent !important;
-  }
-
-  #header #block-supperfishesn li.submenu-abierto > ul.menu > li.menu-item > a {
-    display: flex !important;
-    align-items: center !important;
+  #header #block-supperfishesn ul.menu ul.menu li.menu-item > a {
     min-height: 44px !important;
-    padding: 0 14px !important;
-    border-radius: 10px !important;
-    background: transparent !important;
-    color: #1e293b !important;
     font-size: 1rem !important;
-    font-weight: 600 !important;
-    text-align: left !important;
-    white-space: normal !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
   }
 
-  #header #block-supperfishesn li.submenu-abierto > ul.menu > li.menu-item > a.is-active,
-  #header #block-supperfishesn li.submenu-abierto > ul.menu > li.menu-item > a:active {
-    background: #eef6fc !important;
-    color: var(--esn-dark-blue) !important;
+  /* Los demás idiomas, al final de la lista (js/idiomas.js). */
+  .esn-idiomas__boton:not(.esn-idiomas__boton--principal) {
+    display: none;
+  }
+
+  .esn-menu-idiomas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+  }
+
+  .esn-menu-idiomas__boton {
+    height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9999px;
+    background: var(--white);
+    color: var(--esn-dark-blue);
+    font: 600 0.95rem/1 var(--font-base);
+    cursor: pointer;
+  }
+
+  .esn-menu-idiomas__boton[hidden] {
+    display: none;
+  }
+
+  .esn-menu-idiomas__boton:focus-visible {
+    outline: 3px solid var(--esn-dark-blue);
+    outline-offset: 2px;
+  }
+
+  /* Oscurece la página detrás de la lista; al tocarlo se cierra. */
+  .esn-menu-velo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(15, 23, 42, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease-out, visibility 0s 0.2s;
+  }
+
+  .esn-menu-velo.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+@media (max-width: 359px) {
+  body #header .section.layout-container {
+    gap: 8px !important;
+    padding-right: 10px !important;
+    padding-left: 10px !important;
+  }
+
+  #header .section .region-header {
+    gap: 6px !important;
+  }
+
+  #block-esn-redesign-branding img {
+    max-height: 46px !important;
+  }
+
+  .esn-menu-boton {
+    gap: 6px;
+    min-width: 96px;
+    padding: 0 12px;
+  }
+
+  .esn-menu-idiomas__boton {
+    padding: 0 12px;
+  }
+}
+
+/* Traducida, «Cerrar» puede ser muy larga («Schließen») y no cabe en los
+   móviles estrechos: se ve solo el aspa y el texto queda para los lectores de
+   pantalla. */
+@media (max-width: 419px) {
+  .translated-ltr .esn-menu-boton[aria-expanded="true"] span.esn-menu-boton__cerrar {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Sin JavaScript no hay botón que valga: la lista se queda abierta. */
+@media (max-width: 768px) and (scripting: none) {
+  .esn-menu-boton {
+    display: none;
+  }
+
+  body #header .section.layout-container {
+    flex-wrap: wrap !important;
+  }
+
+  #header .section .region-primary-menu {
+    flex: 1 1 100% !important;
+  }
+
+  #header #block-supperfishesn .content {
+    position: static !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  #header #block-supperfishesn .content,
+  #header #block-supperfishesn .content > ul.menu > li.submenu-abierto > ul.menu,
+  .esn-menu-velo,
+  .esn-menu-boton,
+  .esn-submenu-boton svg {
+    transition: none;
+    animation: none;
   }
 }
 

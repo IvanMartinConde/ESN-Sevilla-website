@@ -193,6 +193,72 @@
   }
 
   /**
+   * Menú en móvil: el botón «Menú» abre la lista encima de la página. Se
+   * cierra con el mismo botón, al tocar fuera, con Escape, al salir con el
+   * tabulador o al elegir idioma. En pantallas grandes el botón no se ve.
+   */
+  function initMenuMovil() {
+    var menu = document.querySelector('#block-supperfishesn');
+    var boton = menu && menu.querySelector('.esn-menu-boton');
+    if (!boton) {
+      return;
+    }
+    var velo = document.createElement('div');
+    velo.className = 'esn-menu-velo';
+    document.body.appendChild(velo);
+
+    function abierto() {
+      return boton.getAttribute('aria-expanded') === 'true';
+    }
+
+    function abrir(si) {
+      boton.setAttribute('aria-expanded', String(si));
+      menu.classList.toggle('menu-abierto', si);
+      velo.classList.toggle('is-visible', si);
+    }
+
+    function cerrar() {
+      if (abierto()) {
+        abrir(false);
+      }
+    }
+
+    boton.addEventListener('click', function () {
+      abrir(!abierto());
+    });
+    velo.addEventListener('click', cerrar);
+    menu.addEventListener('click', function (evento) {
+      if (evento.target.closest('[data-idioma]')) {
+        cerrar();
+        boton.focus({preventScroll: true});
+      }
+    });
+    menu.addEventListener('focusout', function (evento) {
+      if (evento.relatedTarget && !menu.contains(evento.relatedTarget)) {
+        cerrar();
+      }
+    });
+    // En la fase de captura: si hay un submenú abierto, Escape cierra primero
+    // ese (initSubmenus) y el menú se queda.
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape' && abierto() && !menu.querySelector('.esn-submenu-boton[aria-expanded="true"]')) {
+        cerrar();
+        boton.focus();
+      }
+    }, true);
+    window.matchMedia('(max-width: 768px)').addEventListener('change', cerrar);
+    // Al volver atrás, el navegador puede recuperar la página tal como estaba.
+    window.addEventListener('pagehide', cerrar);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMenuMovil);
+  }
+  else {
+    initMenuMovil();
+  }
+
+  /**
    * Submenús en móvil: junto a cada opción con submenú se añade un botón con
    * la flecha que abre su lista. El nombre sigue llevando a su página. Se
    * cierra con la misma flecha, al tocar fuera o con Escape.

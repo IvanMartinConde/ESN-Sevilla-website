@@ -1,0 +1,22 @@
+{% extends "@bartik/block--system-menu-block.html.twig" %}
+{#
+/**
+ * @file
+ * Menú principal.
+ *
+ * Igual que el de Bartik, pero en móvil la lista se abre con el botón «Menú»
+ * (js/custom.js, initMenuMovil; diseño en css/header.css). En pantallas
+ * grandes el botón no se ve y el menú sigue en la barra.
+ */
+#}
+{% block content %}
+  <button class="esn-menu-boton" type="button" aria-expanded="false" aria-controls="esn-menu-movil">
+    <svg class="esn-menu-boton__abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="esn-menu-boton__cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <span class="esn-menu-boton__abrir">Menú</span>
+    <span class="esn-menu-boton__cerrar">Cerrar</span>
+  </button>
+  <div{{ content_attributes.addClass('content').setAttribute('id', 'esn-menu-movil') }}>
+    {{ content }}
+  </div>
+{% endblock %}
