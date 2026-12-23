@@ -45,6 +45,13 @@ html, body {
   padding: 0 !important;
 }
 
+/* Solo se desplaza la página (html). Con overflow-x en los dos, el body tenía
+   su propio desplazamiento de 1 px y se tragaba el gesto al cambiar de
+   sentido: la página se quedaba pillada. */
+body {
+  overflow-y: hidden !important;
+}
+
 *, *::before, *::after {
   box-sizing: border-box !important;
 }
