@@ -3,7 +3,8 @@
  * «Viaja con ESN Sevilla» (portada): acordeón de fotos y galería de cada viaje.
  *
  * El acordeón es el bloque bloques/viajes.html. Las fotos de cada galería,
- * agrupadas por fecha, salen de images/viajes/galeria/galeria.json.
+ * agrupadas por fecha, salen de images/viajes/galeria/galeria.json. La misma
+ * galería la usa js/sitios.js para los botones escondidos en los dibujos.
  */
 
 (function () {
@@ -35,9 +36,25 @@
     return boton;
   }
 
+  function enlace(url, texto) {
+    var a = crear('a', '', texto);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  }
+
+  // Autor y licencia de una foto que no es de ESN, con sus enlaces.
+  function ponerCredito(donde, credito) {
+    donde.append(enlace(credito.fuente, credito.autor), ', ', enlace(credito.urlLicencia, credito.licencia));
+  }
+
+  var galerias = 0;
+
   /**
    * La galería a pantalla completa. Se crea una vez y se rellena con el viaje
-   * que se abre.
+   * que se abre. En galeria.json cada foto es [archivo, ancho, alto] y, si hace
+   * falta, un cuarto dato con {alt, autor, licencia, fuente, urlLicencia}.
    */
   function crearGaleria(base) {
     var dialogo = crear('dialog', 'esn-galeria');
@@ -51,22 +68,24 @@
     var volver = control('anterior', 'Todas las fotos');
     var cuenta = crear('p', 'esn-galeria__cuenta');
     var tira = crear('div', 'esn-galeria__tira');
+    var credito = crear('p', 'esn-galeria__credito');
     var anterior = control('anterior', 'Foto anterior', 'esn-galeria__control--lado esn-galeria__control--anterior');
     var siguiente = control('siguiente', 'Foto siguiente', 'esn-galeria__control--lado esn-galeria__control--siguiente');
     var datos = null;
     var miniaturas = [];
     var laminas = [];
+    var creditos = [];
     var actual = 0;
     var pedido = 0;
 
-    titulo.id = 'esn-galeria-titulo';
+    titulo.id = 'esn-galeria-titulo-' + (++galerias);
     dialogo.setAttribute('aria-labelledby', titulo.id);
     cuenta.setAttribute('aria-live', 'polite');
     visor.hidden = true;
     cabecera.append(titulo, cerrar);
     fotos.append(cabecera, contenido);
     barra.append(volver, cuenta);
-    visor.append(barra, tira, anterior, siguiente);
+    visor.append(barra, tira, credito, anterior, siguiente);
     dialogo.append(fotos, visor);
     document.body.appendChild(dialogo);
 
@@ -83,6 +102,11 @@
       cuenta.textContent = (i + 1) + ' de ' + laminas.length;
       anterior.disabled = i === 0;
       siguiente.disabled = i === laminas.length - 1;
+      credito.textContent = '';
+      if (creditos[i]) {
+        credito.append('Foto reducida de ');
+        ponerCredito(credito, creditos[i]);
+      }
     }
 
     function irA(i, deGolpe) {
@@ -119,10 +143,12 @@
         var seccion = crear('section', 'esn-galeria__grupo');
         var rejilla = crear('div', 'esn-galeria__rejilla');
         seccion.append(crear('h3', 'esn-galeria__fecha', grupo.fecha), rejilla);
+        var ajenas = [];
         grupo.fotos.forEach(function (foto) {
+          var extra = foto[3] || {};
           var i = miniaturas.length;
           var ruta = base + clave + '/' + foto[0];
-          var alt = viaje.nombre + ', ' + grupo.fecha.toLowerCase() + ', foto ' + (i + 1) + ' de ' + total;
+          var alt = extra.alt || viaje.nombre + ', ' + grupo.fecha.toLowerCase() + ', foto ' + (i + 1) + ' de ' + total;
           var boton = crear('button', 'esn-galeria__foto');
           var mini = crear('img');
           var lamina = crear('div', 'esn-galeria__lamina');
@@ -147,9 +173,23 @@
           tira.appendChild(lamina);
           miniaturas.push(boton);
           laminas.push(lamina);
+          creditos.push(extra.autor ? extra : null);
+          if (extra.autor) {
+            ajenas.push(extra);
+          }
         });
+        if (ajenas.length) {
+          var autores = crear('p', 'esn-galeria__autores', 'Fotos de Wikimedia Commons, por orden: ');
+          ajenas.forEach(function (extra, n) {
+            autores.append(n ? '; ' : '');
+            ponerCredito(autores, extra);
+          });
+          autores.append('.');
+          seccion.appendChild(autores);
+        }
         contenido.appendChild(seccion);
       });
+      credito.hidden = !creditos.some(Boolean);
     }
 
     function abrir(clave, nombre) {
@@ -158,6 +198,7 @@
       tira.textContent = '';
       miniaturas = [];
       laminas = [];
+      creditos = [];
       titulo.textContent = nombre;
       visor.hidden = true;
       fotos.inert = false;
@@ -241,6 +282,8 @@
 
     return abrir;
   }
+
+  window.esnCrearGaleria = crearGaleria;
 
   function initViajes() {
     var seccion = document.querySelector('.esn-viajes');

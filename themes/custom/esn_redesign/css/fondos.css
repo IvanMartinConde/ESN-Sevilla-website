@@ -36,6 +36,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip; /* con hidden, al enfocar el botón del aro se desplaza por dentro */
   padding: var(--franja-aire) 0 calc(var(--franja-aire) + 160px);
   background:
     url('../images/cielo/triana.svg') center bottom -1px / var(--dibujo) repeat-x,
@@ -331,6 +332,234 @@
 
   .path-frontpage .esn-tiktok::before {
     background-image: url('../images/cielo/flamencas-quietas.svg');
+  }
+}
+
+/* ---------- Fotos escondidas en los dibujos (js/sitios.js) ----------
+   Un botón encima de cada dibujo: un aro del puente, la campana, la fuente y
+   un abanico en el suelo. Lo señalan una flecha y una cámara pequeñas. --x y
+   --y llevan el centro del botón al dibujo: si se mueve el dibujo, cambiarlos. */
+.path-frontpage .esn-sitio {
+  position: absolute;
+  z-index: 1;
+  top: var(--y);
+  left: calc(50% + var(--x));
+  width: var(--anchura);
+  height: var(--altura, var(--anchura));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-family: var(--font-base);
+  color: var(--tinta);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.path-frontpage .esn-sitio:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 4px;
+}
+
+.esn-sitio svg {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.esn-sitio .esn-sitio__zona {
+  fill: transparent;
+  stroke: none;
+}
+
+.esn-sitio__texto {
+  position: absolute;
+  bottom: var(--texto-abajo, auto);
+  left: 50%;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: var(--white);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--esn-dark-blue);
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.esn-sitio:focus-visible .esn-sitio__texto {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-sitio:hover .esn-sitio__texto {
+    opacity: 1;
+  }
+}
+
+.path-frontpage .esn-sitio--triana {
+  --x: 122px;
+  --y: calc(100% - 66px);
+  --anchura: 58px;
+  --tinta: #4a8bb2;
+  --texto-abajo: -36px;
+  border-radius: 50%;
+}
+
+.esn-sitio--triana::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  background: rgba(140, 196, 226, 0.75);
+}
+
+.esn-sitio--triana svg {
+  bottom: calc(100% - 9px);
+  left: calc(50% + 5px);
+  width: 78px;
+}
+
+.path-frontpage .esn-sitio--giralda {
+  --x: 42px;
+  --y: 98px;
+  --anchura: 60px;
+  --tinta: #a8652c;
+  --texto-abajo: -42px;
+}
+
+.esn-sitio--giralda svg {
+  bottom: 38px;
+  left: calc(50% + 32px);
+  width: 66px;
+}
+
+.path-frontpage .esn-sitio--plaza {
+  --x: 0px;
+  --y: 295px;
+  --anchura: 256px;
+  --altura: 130px;
+  --tinta: #b0502f;
+  --texto-abajo: calc(100% - 8px);
+}
+
+.esn-sitio--plaza svg {
+  bottom: -4px;
+  left: calc(100% + 4px);
+  width: 76px;
+}
+
+.path-frontpage .esn-tiktok {
+  position: relative;
+}
+
+.path-frontpage .esn-sitio--flamencas {
+  --x: 210px;
+  --y: 300px;
+  --anchura: 46px;
+  --tinta: #6b2f63;
+  --texto-abajo: calc(100% + 58px);
+}
+
+.esn-sitio--flamencas .esn-sitio__abanico {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+
+.esn-sitio--flamencas .esn-sitio__pista {
+  bottom: calc(100% - 8px);
+  left: calc(50% + 12px);
+  width: 72px;
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .path-frontpage .esn-sitio--giralda {
+    --x: 82px;
+  }
+}
+
+@media (max-width: 768px) {
+  .path-frontpage .esn-sitio--triana {
+    --x: 73px;
+    --y: calc(100% - 39px);
+    --anchura: 44px;
+    --texto-abajo: calc(100% + 54px);
+  }
+
+  /* El aro mide lo que el del dibujo; el botón, lo que pide un dedo. */
+  .esn-sitio--triana::before {
+    inset: 4px;
+    border-width: 2px;
+  }
+
+  .esn-sitio--triana svg {
+    bottom: calc(100% - 7px);
+    width: 62px;
+  }
+
+  .path-frontpage .esn-sitio--giralda {
+    --x: -17px;
+    --y: 56px;
+    --anchura: 48px;
+  }
+
+  .esn-sitio--giralda svg {
+    bottom: 28px;
+    left: calc(50% + 20px);
+    width: 54px;
+  }
+
+  .path-frontpage .esn-sitio--plaza {
+    --y: 185px;
+    --anchura: 154px;
+    --altura: 80px;
+  }
+
+  .esn-sitio--plaza svg {
+    width: 62px;
+  }
+
+  .path-frontpage .esn-sitio--flamencas {
+    --x: 134px;
+    --y: 195px;
+    --anchura: 44px;
+  }
+
+  .esn-sitio--flamencas .esn-sitio__abanico {
+    inset: 6px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .esn-sitio--flamencas .esn-sitio__pista {
+    right: 14px;
+    left: auto;
+    width: 56px;
+    transform: scaleX(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esn-sitio__texto {
+    transition: none;
+  }
+}
+
+@media print {
+  .esn-sitio {
+    display: none;
   }
 }
 

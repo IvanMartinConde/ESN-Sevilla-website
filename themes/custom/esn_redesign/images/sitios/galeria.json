@@ -1,0 +1,66 @@
+{
+  "triana": {"nombre": "Triana y su puente", "fechas": [
+    {"fecha": "ESN Sevilla en Triana", "fotos": [
+      ["01", 1280, 720, {"alt": "Grupo grande de estudiantes con la bandera de ESN Sevilla junto al río"}],
+      ["02", 1280, 960, {"alt": "Estudiantes en corro junto al río, vistos desde arriba, durante la visita a Triana"}],
+      ["03", 1280, 720, {"alt": "Estudiantes escuchando la visita a la orilla del Guadalquivir"}],
+      ["04", 960, 1280, {"alt": "El grupo en el paseo junto al río al atardecer"}],
+      ["05", 960, 1280, {"alt": "El grupo a lo lejos junto al río, con el cielo del atardecer"}],
+      ["06", 960, 1280, {"alt": "La iglesia de Santa Ana al sol de la tarde"}]
+    ]},
+    {"fecha": "El puente", "fotos": [
+      ["07", 1280, 854, {"alt": "El puente de Triana de día, con sus aros de hierro", "autor": "Alberto-g-rovi", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Puente_de_Triana_(1).jpg", "urlLicencia": "https://creativecommons.org/licenses/by/4.0"}],
+      ["08", 1280, 744, {"alt": "El puente de Triana al atardecer con las casas del barrio detrás", "autor": "David Sánchez Núñez", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Puente_de_Triana_-_panoramio.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0"}],
+      ["09", 1280, 719, {"alt": "El puente iluminado al anochecer, visto desde el paseo del río", "autor": "Nadia noviello", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Il_ponte_di_Triana.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0"}],
+      ["10", 1280, 853, {"alt": "El puente de Triana de noche con las luces reflejadas en el agua", "autor": "Anual", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Puente_de_triana_2019An002.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}]
+    ]}
+  ]},
+  "giralda": {"nombre": "La Giralda y la Catedral", "fechas": [
+    {"fecha": "ESN Sevilla en el centro", "fotos": [
+      ["01", 1280, 960, {"alt": "Grupo con la bandera de ESN en el Patio de Banderas, con la Giralda detrás"}],
+      ["02", 1280, 960, {"alt": "Grupo con la bandera de ESN delante de la Giralda"}],
+      ["03", 1280, 960, {"alt": "Grupo con la bandera de ESN de noche, con la Giralda iluminada"}],
+      ["04", 1280, 960, {"alt": "Grupo con la bandera de ESN en invierno, con la Giralda detrás"}],
+      ["05", 1280, 960, {"alt": "Selfi de estudiantes con la Giralda durante la gymkhana"}],
+      ["06", 1280, 960, {"alt": "Selfi de estudiantes delante de una puerta de la Catedral"}]
+    ]},
+    {"fecha": "El monumento", "fotos": [
+      ["07", 1280, 834, {"alt": "La Catedral con la luz dorada de la tarde", "autor": "Jynus", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Panorama_Catedral_de_Sevilla.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}],
+      ["08", 853, 1280, {"alt": "La Giralda y una farola vistas desde abajo", "autor": "Fedoce1 (Fernando Domínguez Cerejido)", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Catedral_de_Santa_Mar%C3%ADa_de_la_Sede_y_de_la_Asunci%C3%B3n_de_Sevilla_--_03.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}],
+      ["09", 1280, 853, {"alt": "El Patio de los Naranjos visto desde la Giralda", "autor": "FlyingCrimsonPig", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Catedral_de_Sevilla,_Sevilla_(40958344180).jpg", "urlLicencia": "https://creativecommons.org/licenses/by/2.0"}],
+      ["10", 960, 1280, {"alt": "La Giralda iluminada al fondo de la calle Mateos Gago", "autor": "Oliver Pitzke", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Calle_Mateos_Gago,_Seville.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}]
+    ]}
+  ]},
+  "plaza": {"nombre": "La Plaza de España", "fechas": [
+    {"fecha": "ESN Sevilla en la plaza y el parque", "fotos": [
+      ["01", 1058, 1237, {"alt": "Estudiantes sentados en la plaza junto a la bandera de ESN"}],
+      ["02", 960, 1280, {"alt": "La Plaza de España vista desde un balcón de Capitanía"}],
+      ["03", 960, 1280, {"alt": "Galería de arcos y columnas dentro de Capitanía"}],
+      ["04", 720, 1280, {"alt": "Estudiantes en la visita a Capitanía, junto al león de la entrada"}],
+      ["05", 960, 1280, {"alt": "Estudiantes al pie de la escalera de Capitanía"}],
+      ["06", 1280, 960, {"alt": "Estudiantes charlando en el tándem del Parque de María Luisa"}]
+    ]},
+    {"fecha": "La plaza", "fotos": [
+      ["07", 1280, 854, {"alt": "Una barca en el canal de la plaza, con uno de los puentes y una de las torres", "autor": "Holger Uwe Schmitt", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:9._Mai_1929,_an_diesem_Tag_wurde_die_Iberoamerikanische_Ausstellung_in_Sevilla_er%C3%B6ffnet._06.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}],
+      ["08", 1280, 857, {"alt": "La fuente de la plaza con un coche de caballos", "autor": "Andrei Dimofte", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Andalucia-01-0051_(8086367571).jpg", "urlLicencia": "https://creativecommons.org/licenses/by/2.0"}],
+      ["09", 1280, 857, {"alt": "El canal y la plaza al atardecer", "autor": "Andrei Dimofte", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Andalucia-01-0058_(8086362576).jpg", "urlLicencia": "https://creativecommons.org/licenses/by/2.0"}],
+      ["10", 1280, 648, {"alt": "El edificio y el canal de la Plaza de España", "autor": "Holger Uwe Schmitt", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:9._Mai_1929,_an_diesem_Tag_wurde_die_Iberoamerikanische_Ausstellung_in_Sevilla_er%C3%B6ffnet._02.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}]
+    ]}
+  ]},
+  "flamencas": {"nombre": "Sevillanas y Feria", "fechas": [
+    {"fecha": "Clases de sevillanas con ESN", "fotos": [
+      ["01", 1280, 853, {"alt": "Estudiantes con los brazos en alto aprendiendo sevillanas en el parque"}],
+      ["02", 853, 1280, {"alt": "Estudiantes bailando sevillanas sobre el césped"}],
+      ["03", 1280, 853, {"alt": "La profesora explica los pasos al grupo"}],
+      ["04", 853, 1280, {"alt": "Tres chicas practican los pasos de sevillanas"}],
+      ["05", 853, 1280, {"alt": "Una pareja practica sevillanas en el parque"}],
+      ["06", 960, 1280, {"alt": "Clase de sevillanas con los brazos en alto"}]
+    ]},
+    {"fecha": "La Feria y sus trajes", "fotos": [
+      ["07", 1280, 853, {"alt": "Mujeres vestidas de flamenca bailando en la Feria", "autor": "Anual", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Anferia_2024-5.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}],
+      ["08", 1280, 1280, {"alt": "Dos mujeres bailan sevillanas en una caseta", "autor": "Anual", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Baile_sevillanas_en_Sevilla_2019.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}],
+      ["09", 960, 1280, {"alt": "Tres mujeres con flores y mantones en la Plaza de España", "autor": "KoniKaz", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Trajes_de_Flamenca.jpg", "urlLicencia": "https://creativecommons.org/licenses/by/4.0"}],
+      ["10", 1280, 960, {"alt": "Mujeres vestidas de flamenca de camino a la Feria", "autor": "Itto Ogami", "licencia": "CC BY 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:La_Feria_de_Abril_2010_-_panoramio_-_Itto_Ogami.jpg", "urlLicencia": "https://creativecommons.org/licenses/by/3.0"}]
+    ]}
+  ]}
+}

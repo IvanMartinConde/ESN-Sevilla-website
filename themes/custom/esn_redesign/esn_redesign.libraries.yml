@@ -20,6 +20,7 @@ global-styling:
   js:
     js/custom.js: {}
     js/viajes.js: {}
+    js/sitios.js: {}
     js/tiktok.js: {}
     js/idiomas.js: {}
 

@@ -75,6 +75,25 @@ El ancho de las fotos está calculado para **nueve** viajes: si cambia el
 número, cambiar los `8` de `--abierta` en `css/viajes.css` (son los viajes
 menos uno).
 
+## Fotos escondidas en los dibujos
+
+Cada dibujo del fondo guarda un botón discreto, señalado con una flecha y una
+cámara: un aro del puente de Triana, la campana de la Giralda, la fuente de la
+Plaza de España y un abanico junto a las flamencas. Abren la misma galería que
+los viajes, con fotos de ese sitio. Se despliega con el código (vaciar la
+caché); en Drupal **no hay que crear nada**.
+
+- Botones: `js/sitios.js`. Su sitio sobre cada dibujo (`--x`, `--y`):
+  `css/fondos.css`, «Fotos escondidas en los dibujos». Si se mueve o se cambia
+  un dibujo, hay que mover su botón.
+- Fotos: `images/sitios/<sitio>/`, en los mismos dos tamaños y sin metadatos
+  que las de los viajes, apuntadas en `images/sitios/galeria.json` como
+  `["NN", ancho, alto, {"alt": "qué se ve"}]`.
+- Las que **no son de ESN** vienen de Wikimedia Commons con licencia libre. Es
+  obligatorio poner el autor: añadir `autor`, `licencia`, `fuente` y
+  `urlLicencia`, y la galería lo muestra sola. No usar fotos de Google Imágenes:
+  casi todas tienen dueño.
+
 ## «Descubre nuestras experiencias» (vídeos de TikTok)
 
 Archivo: `bloques/tiktok.html`

@@ -441,6 +441,45 @@ html.esn-galeria-abierta body {
   object-fit: contain;
 }
 
+/* Autor y licencia de las fotos que no son de ESN. */
+.esn-galeria .esn-galeria__autores {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.esn-galeria .esn-galeria__autores a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.esn-galeria .esn-galeria__credito {
+  flex: none;
+  min-height: 2.4rem; /* el mismo hueco tenga autor o no: la foto no salta */
+  margin: 0;
+  padding: 0 1rem 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.5rem;
+  text-align: center;
+  color: #cbd5e1;
+}
+
+.esn-galeria .esn-galeria__credito[hidden] {
+  display: none;
+}
+
+.esn-galeria .esn-galeria__credito a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.esn-galeria .esn-galeria__autores a:focus-visible,
+.esn-galeria .esn-galeria__credito a:focus-visible {
+  outline: 2px solid var(--esn-orange);
+  outline-offset: 2px;
+}
+
 .esn-galeria .esn-galeria__control {
   display: inline-flex;
   align-items: center;
@@ -504,8 +543,8 @@ html.esn-galeria-abierta body {
   }
 
   /* En el móvil se pasa con el dedo; las flechas van abajo, a mano. */
-  .esn-galeria__tira {
-    margin-bottom: 72px;
+  .esn-galeria__visor {
+    padding-bottom: 72px;
   }
 
   .esn-galeria__lamina {
