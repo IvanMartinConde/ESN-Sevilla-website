@@ -498,3 +498,9 @@
     line-height: 1.4;
   }
 }
+
+/* «Login» era solo para nosotros: se entra por /user. El bloque sigue en
+   Drupal; aquí solo se oculta. */
+#block-esn-redesign-login {
+  display: none;
+}

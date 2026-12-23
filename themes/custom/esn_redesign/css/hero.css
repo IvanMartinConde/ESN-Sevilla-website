@@ -345,22 +345,42 @@
 }
 
 .destacado-btn {
-  display: inline-block !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  min-height: 48px !important;
   background-color: #2e3192 !important;
   color: #ffffff !important;
   font-size: 1.05rem !important;
   font-weight: 700 !important;
-  padding: 12px 34px !important;
-  border-radius: 8px !important;
+  padding: 0 1.75rem !important;
+  border-radius: 9999px !important;
   text-decoration: none !important;
-  transition: all 0.25s ease !important;
+  transition: transform 0.15s ease-out, background-color 0.2s ease !important;
   box-shadow: 0 4px 15px rgba(25, 27, 85, 0.6) !important;
   border: none !important;
 }
 
 .destacado-btn:hover {
   background-color: #1f216a !important;
-  transform: translateY(-2px) !important;
+}
+
+.destacado-btn::after {
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+.destacado-btn:hover::after {
+  transform: translateX(3px);
+}
+
+.destacado-btn:active {
+  transform: scale(0.97) !important;
+}
+
+.destacado-btn:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 3px !important;
 }
 
 /* Limpieza: la etiqueta pequeña sobre el título («EVENTOS») sobraba, el título

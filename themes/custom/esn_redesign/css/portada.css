@@ -565,3 +565,9 @@
     transform: none;
   }
 }
+
+/* Que ningún párrafo acabe con una palabra sola en la última línea. */
+.esn-pack p,
+.esn-pasos p {
+  text-wrap: pretty;
+}

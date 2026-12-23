@@ -15,8 +15,56 @@
   font-family: var(--font-base);
 }
 
-.esn-viajes .esn-viajes__titulo {
+/* Título y, a la derecha, el botón a la página de Eventos. */
+.esn-viajes .esn-viajes__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin: 0 0 1.5rem;
+}
+
+.esn-viajes .esn-viajes__proximos {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border-radius: 9999px;
+  background: var(--esn-dark-blue);
+  font-family: var(--font-base);
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  transition: transform 0.15s ease-out, background-color 0.2s ease;
+}
+
+.esn-viajes .esn-viajes__proximos::after {
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+.esn-viajes .esn-viajes__proximos:hover {
+  background: #3d41b0;
+  color: var(--white);
+}
+
+.esn-viajes .esn-viajes__proximos:hover::after {
+  transform: translateX(3px);
+}
+
+.esn-viajes .esn-viajes__proximos:active {
+  transform: scale(0.97);
+}
+
+.esn-viajes .esn-viajes__proximos:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+.esn-viajes .esn-viajes__titulo {
+  margin: 0;
   font-family: var(--font-base);
   font-size: clamp(1.75rem, 3vw, 2.3rem);
   font-weight: 800;
@@ -146,10 +194,43 @@
   }
 }
 
+/* Nombre en vertical de las fotos cerradas: se va al abrirse la foto, cuando
+   aparece el nombre grande. Lo crea js/viajes.js a partir del título. */
+.esn-viajes .esn-viajes__lomo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.5rem;
+  background: linear-gradient(transparent 40%, rgba(15, 23, 42, 0.5) 62%, rgba(15, 23, 42, 0.75));
+  pointer-events: none;
+  transition: opacity 0.3s ease-out 0.2s;
+}
+
+.esn-viajes .is-abierto .esn-viajes__lomo {
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+.esn-viajes .esn-viajes__lomo span {
+  font-family: var(--font-base);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--white);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
 /* Tablet y móvil: las fotos se apilan y se abren hacia abajo al tocarlas.
-   Aquí las cerradas sí llevan el nombre: sin ratón no hay otra forma de
-   saber qué hay en cada una. */
+   Aquí las cerradas llevan el nombre en horizontal. */
 @media (max-width: 1023px) {
+  .esn-viajes .esn-viajes__lomo {
+    display: none;
+  }
+
   .esn-viajes .esn-viajes__lista {
     flex-direction: column;
     height: 960px;
@@ -567,6 +648,10 @@ html.esn-galeria-abierta body {
   .esn-viajes .esn-viajes__viaje::after,
   .esn-viajes .esn-viajes__pie,
   .esn-viajes .is-abierto .esn-viajes__pie,
+  .esn-viajes .esn-viajes__lomo,
+  .esn-viajes .is-abierto .esn-viajes__lomo,
+  .esn-viajes .esn-viajes__proximos,
+  .esn-viajes .esn-viajes__proximos::after,
   .esn-viajes .esn-viajes__boton,
   .esn-galeria__foto img {
     transition: none;

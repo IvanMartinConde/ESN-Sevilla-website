@@ -300,6 +300,21 @@
     }
 
     viajes.forEach(function (viaje) {
+      // Nombre en vertical de las fotos cerradas (ordenador). Se copia del
+      // título para no escribirlo dos veces en el bloque; los lectores de
+      // pantalla ya leen el título.
+      var nombre = viaje.querySelector('.esn-viajes__nombre');
+      // Los nombres de los sitios no se traducen: Google convertía «Tarifa» en
+      // «Fee» y «Granada» en «Grenade».
+      nombre.classList.add('notranslate');
+      var lomo = document.createElement('div');
+      lomo.className = 'esn-viajes__lomo notranslate';
+      lomo.setAttribute('aria-hidden', 'true');
+      var texto = document.createElement('span');
+      texto.textContent = nombre.firstChild.textContent.trim();
+      lomo.appendChild(texto);
+      viaje.appendChild(lomo);
+
       // Con ratón se abre al pasar; con el dedo, al tocar; con el teclado, al
       // llegar a su botón.
       viaje.addEventListener('pointerenter', function (evento) {

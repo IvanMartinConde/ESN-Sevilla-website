@@ -61,6 +61,9 @@ hay que crear el bloque:
    bloque → `Viajes con ESN`. Sin título, visible solo en `<front>`.
 4. Ordenar la región como arriba y guardar.
 
+El botón «Ver próximos viajes» lleva a la página de Eventos. Los nombres en
+vertical de las fotos cerradas salen solos del nombre de cada viaje.
+
 **Añadir fotos a un viaje.** Cada foto son dos archivos en la carpeta del
 viaje: `NN.webp` (1280 px de lado mayor) y `NN-m.webp` (480 px). Después se
 apunta en `images/viajes/galeria/galeria.json`, dentro de su fecha, como

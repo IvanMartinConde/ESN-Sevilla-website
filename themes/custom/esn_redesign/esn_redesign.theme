@@ -119,6 +119,13 @@ function _esn_redesign_resumen_horario(array $tramos) {
  * celebrarse. Plantilla: templates/block/block--destacadodelmes.html.twig.
  */
 function esn_redesign_preprocess_block(array &$variables) {
+  // Menú principal: el título (oculto, solo para lectores de pantalla) era el
+  // nombre interno del menú, «Supperfish (ESN)».
+  if (($variables['plugin_id'] ?? '') === 'system_menu_block:supperfish') {
+    $variables['label'] = $variables['configuration']['label'] = 'Menú principal';
+    return;
+  }
+
   if (($variables['elements']['#id'] ?? '') !== 'destacadodelmes') {
     return;
   }
@@ -279,5 +286,22 @@ function esn_redesign_preprocess_social_media_links_platforms(array &$variables)
       $atributos->setAttribute('aria-label', (string) $red['name']);
     }
     $red['attributes'] = $atributos;
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for office_hours.
+ *
+ * Horarios del pie: «10:00–14:00», como en «Dónde estamos», en vez de
+ * «10:00 am-02:00 pm». Las horas se siguen editando desde Drupal.
+ */
+function esn_redesign_preprocess_office_hours(array &$variables) {
+  foreach ($variables['items'] as &$item) {
+    $texto = (string) ($item['slots']['#markup'] ?? '');
+    $texto = preg_replace_callback('/(\d{1,2}):(\d{2})\s*([ap])\.?m\.?/i', function ($h) {
+      $hora = (int) $h[1] % 12 + (strtolower($h[3]) === 'p' ? 12 : 0);
+      return $hora . ':' . $h[2];
+    }, $texto);
+    $item['slots']['#markup'] = preg_replace('/(\d{1,2}:\d{2})\s*-\s*(?=\d)/', '$1–', $texto);
   }
 }
