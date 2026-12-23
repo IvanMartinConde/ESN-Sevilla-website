@@ -10,11 +10,12 @@ conviene actualizar también ese archivo para que no se pierda la referencia.
 
 ## Orden de la región Highlighted
 
-1. Destacado del mes
-2. Pack ESNcard
-3. Viajes con ESN
-4. Acabas de llegar
-5. Cabecera («ESN Sevilla»)
+1. Vídeo de la portada
+2. Destacado del mes
+3. Pack ESNcard
+4. Viajes con ESN
+5. Acabas de llegar
+6. Cabecera («ESN Sevilla»)
 
 El fondo es el cielo de Sevilla de la mañana (pack ESNcard) a la noche («Dónde
 estamos»), con un dibujo en cada sección: Silvio corriendo por el puente de
@@ -23,6 +24,39 @@ fuente y dos barcas remando, y dos flamencas bailando una sevillana delante del 
 suave en `initEntradas()` de `js/custom.js`. Se aplica solo, sin tocar nada en
 Drupal, pero depende de este orden: cada sección empieza con el color en el que
 acaba la anterior.
+
+## Vídeo de la portada y barra transparente
+
+Es lo primero que se ve. El estilo está en `css/video.css` y el funcionamiento
+en `js/video.js`; el contenido es un bloque.
+
+**En producción:**
+
+1. Subir el código (con el vídeo y las fotos de `images/video/`).
+2. Biblioteca de bloques personalizados → Añadir bloque básico → descripción
+   «Vídeo de la portada», formato *Full HTML*, abrir *Código fuente* y pegar
+   `bloques/video-portada.html`.
+3. Colocarlo en la región **Highlighted**, el primero, con el título oculto y
+   visible solo en `<front>`.
+4. Vaciar la caché.
+
+Hasta que no se crea el bloque, la portada y la barra se ven como antes.
+
+**El vídeo** es un MP4 propio, no el de YouTube (saldrían encima sus botones y
+habría que esperar a que se acepten las cookies). Se indica en la primera línea
+del bloque: `<section class="esn-video" data-video="themes/custom/…/ancona-50s.mp4"
+data-video-movil="…/ancona-50s-movil.mp4">`. Sin esos datos se ve solo la foto, sin
+botones. Arranca en silencio, que es lo único que permiten los navegadores; con
+«reducir movimiento» o el ahorro de datos espera a que se pulse el botón, y se
+para al bajar. Son 50 segundos del aftermovie de Ancona, del 17 al 67 (la fiesta
+en la calle), a 1080p y, para el móvil, a 720p; las dos fotos son su primer
+fotograma. Para cambiarlo: los dos vídeos, las dos fotos, el título, el texto y
+el enlace.
+
+**La barra** solo es transparente en la portada y solo si está ese bloque. Al
+bajar cambia entre blanco y oscuro según la sección que tiene debajo: las
+oscuras están en `initBarra()` de `js/video.js`. Si se añade una sección oscura,
+hay que ponerla ahí.
 
 ## Pack ESNcard
 

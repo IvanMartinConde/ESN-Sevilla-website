@@ -1,0 +1,407 @@
+/* ===================================================
+   PORTADA: VÍDEO DE ENTRADA Y BARRA TRANSPARENTE
+   El bloque está en bloques/video-portada.html y lo maneja js/video.js.
+   La barra solo cambia si la página tiene ese bloque: sin él, y en las demás
+   páginas, sigue la blanca de header.css.
+   =================================================== */
+
+/* ---------- El vídeo ---------- */
+.esn-video {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  min-height: 100vh; /* crece si el texto no cabe */
+  min-height: 100svh;
+  padding: 140px 46px 46px; /* arriba, la barra */
+  overflow: hidden;
+  overflow: clip;
+  background: #0b1024;
+  color: var(--white);
+}
+
+.esn-video__foto,
+.esn-video__pelicula {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* La película aparece encima de la foto cuando ya se está viendo. */
+.esn-video__pelicula {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.esn-video__pelicula.is-visible {
+  opacity: 1;
+}
+
+/* Sombra abajo para que el título se lea con cualquier imagen. */
+.esn-video::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, rgba(6, 10, 30, 0.85));
+  pointer-events: none;
+}
+
+.esn-video__pie {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  min-width: 0;
+}
+
+.esn-video__textos {
+  flex: 0 1 800px;
+  min-width: 0;
+}
+
+.esn-video h2 {
+  margin: 0;
+  font: 900 min(clamp(1.8rem, 3.4vw, 3rem), 10.5vw)/1.05 var(--font-base);
+  letter-spacing: -0.02em;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.esn-video h2 a {
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+}
+
+/* La flecha del final, pegada a la última palabra. */
+.esn-video h2 a::after {
+  content: '\00a0→';
+  position: relative;
+  left: 0;
+  color: var(--esn-orange);
+  transition: left 0.25s ease-out;
+}
+
+.esn-video p {
+  margin: 0.5rem 0 0;
+  font: 700 1.05rem/1.35 var(--font-base);
+  color: inherit;
+}
+
+.esn-video__linea {
+  max-width: 690px;
+  height: 3px;
+  margin-top: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.esn-video__linea span {
+  display: block;
+  height: 100%;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.esn-video__mandos {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.esn-video__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-width: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(6, 10, 30, 0.45);
+  color: var(--white);
+  font: 700 0.95rem/1 var(--font-base);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.esn-video__boton--sonido {
+  min-width: 178px; /* que no cambie de ancho entre «Activar» y «Quitar» */
+  padding: 4px 20px;
+}
+
+.esn-video__boton svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.esn-video__boton [hidden] {
+  display: none;
+}
+
+.esn-video a:focus-visible,
+.esn-video__boton:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.esn-video__boton:focus-visible {
+  border-radius: 999px;
+}
+
+@media (hover: hover) {
+  .esn-video h2 a:hover::after {
+    left: 6px;
+  }
+
+  .esn-video__boton:hover {
+    background: var(--white);
+    color: var(--esn-dark-blue);
+  }
+}
+
+/* Móvil tumbado */
+@media (max-height: 480px) {
+  .esn-video {
+    padding-bottom: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .esn-video {
+    padding: 140px 20px 28px;
+  }
+
+  .esn-video__pie {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .esn-video__textos {
+    flex: none;
+  }
+
+  .esn-video__linea {
+    max-width: none;
+  }
+}
+
+/* ---------- La barra ----------
+   Acompaña al bajar. js/video.js le pone el tono según lo que tiene debajo:
+   sin clase, encima del vídeo; is-oscura, sobre un fondo oscuro; is-clara,
+   sobre uno claro. */
+.path-frontpage:has(.esn-video) header#header.header {
+  --barra-tinta: var(--white);
+  --barra-suave: rgba(255, 255, 255, 0.6);
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 99999 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 16px 46px !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--barra-tinta);
+}
+
+.path-frontpage:has(.esn-video) header#header.is-clara,
+.path-frontpage:has(.esn-video) header#header:has(.menu-abierto) {
+  --barra-tinta: #0f172a;
+  --barra-suave: rgba(15, 23, 42, 0.5);
+}
+
+/* Lo que hay detrás de la barra: tres capas que se funden al cambiar. */
+.path-frontpage:has(.esn-video) header#header::before,
+.path-frontpage:has(.esn-video) header#header::after,
+.path-frontpage:has(.esn-video) #header .section::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0 0 -20px;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+}
+
+/* 1. Sobre el vídeo, una sombra que baja. */
+.path-frontpage:has(.esn-video) header#header::before {
+  inset: 0 0 -40px;
+  background: linear-gradient(rgba(6, 10, 30, 0.74), rgba(6, 10, 30, 0.52) 55%, transparent);
+  opacity: 1;
+}
+
+/* 2. Sobre lo demás, cristal esmerilado: oscuro... */
+.path-frontpage:has(.esn-video) header#header::after,
+.path-frontpage:has(.esn-video) #header .section::before {
+  background: rgba(12, 13, 42, 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask: linear-gradient(#000 calc(100% - 26px), transparent);
+  mask: linear-gradient(#000 calc(100% - 26px), transparent);
+}
+
+/* 3. ...o claro. */
+.path-frontpage:has(.esn-video) #header .section::before {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.path-frontpage:has(.esn-video) header#header.is-oscura::before,
+.path-frontpage:has(.esn-video) header#header.is-clara::before {
+  opacity: 0;
+}
+
+.path-frontpage:has(.esn-video) header#header.is-oscura::after,
+.path-frontpage:has(.esn-video) header#header.is-clara .section::before {
+  opacity: 1;
+}
+
+.path-frontpage:has(.esn-video) #header .section {
+  position: static !important;
+}
+
+/* Logo: blanco sobre oscuro, con sus colores sobre claro. */
+.path-frontpage:has(.esn-video) #header .site-branding__logo img {
+  max-height: 58px !important;
+  filter: brightness(0) invert(1);
+  transition: transform 0.2s ease, filter 0.25s ease-out;
+}
+
+.path-frontpage:has(.esn-video) #header.is-clara .site-branding__logo img,
+.path-frontpage:has(.esn-video) #header:has(.menu-abierto) .site-branding__logo img {
+  filter: none;
+}
+
+/* Idiomas */
+.path-frontpage:has(.esn-video) #header .esn-idiomas__boton {
+  color: var(--barra-tinta);
+  transition: background-color 0.2s ease, color 0.25s ease-out, border-color 0.25s ease-out;
+}
+
+.path-frontpage:has(.esn-video) #header .esn-idiomas__boton--principal {
+  border-color: var(--barra-suave);
+}
+
+.path-frontpage:has(.esn-video) #header a:focus-visible,
+.path-frontpage:has(.esn-video) #header button:focus-visible {
+  outline: 3px solid var(--barra-tinta) !important;
+}
+
+@media (hover: hover) {
+  .path-frontpage:has(.esn-video) #header .esn-idiomas__boton:hover {
+    background: var(--barra-tinta);
+    color: var(--esn-dark-blue);
+  }
+
+  .path-frontpage:has(.esn-video) #header.is-clara .esn-idiomas__boton:hover {
+    color: var(--white);
+  }
+}
+
+/* Menú de escritorio: una línea debajo en vez de cambiar de color, que no se
+   vería igual sobre todos los fondos. */
+@media (min-width: 769px) {
+  .path-frontpage:has(.esn-video) #header .content > ul.menu > li > a {
+    color: var(--barra-tinta) !important;
+    background: linear-gradient(currentColor, currentColor) 50% 100% / 0 2px no-repeat !important;
+    text-shadow: none !important;
+    transition: color 0.25s ease-out, background-size 0.25s ease-out !important;
+  }
+
+  .path-frontpage:has(.esn-video) #header .content > ul.menu > li:hover > a,
+  .path-frontpage:has(.esn-video) #header .content > ul.menu > li > a.is-active {
+    background-size: calc(100% - 0.8rem) 2px !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1239px) {
+  .path-frontpage:has(.esn-video) header#header.header {
+    padding: 12px 24px 8px !important;
+  }
+
+  .path-frontpage:has(.esn-video) #header .site-branding__logo img {
+    max-height: 52px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .path-frontpage:has(.esn-video) header#header.header {
+    padding: 4px 0 0 !important;
+  }
+
+  .path-frontpage:has(.esn-video) #header .site-branding__logo img {
+    max-height: 48px !important;
+  }
+
+  /* El botón es azul: un borde lo separa de los fondos oscuros. */
+  .path-frontpage:has(.esn-video) #header .esn-menu-boton {
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.4);
+  }
+
+  /* Con la lista abierta, la barra es la de siempre: blanca. */
+  .path-frontpage:has(.esn-video) header#header:has(.menu-abierto) {
+    background: var(--white) !important;
+  }
+
+  .path-frontpage:has(.esn-video) header#header:has(.menu-abierto)::before,
+  .path-frontpage:has(.esn-video) header#header:has(.menu-abierto)::after,
+  .path-frontpage:has(.esn-video) header#header:has(.menu-abierto) .section::before {
+    display: none;
+  }
+
+  /* La barra ya no se va al bajar: si la lista no cabe, se desplaza dentro. */
+  .path-frontpage:has(.esn-video) #header #block-supperfishesn .content {
+    max-height: calc(100vh - 68px) !important;
+    max-height: calc(100dvh - 68px) !important;
+    box-sizing: border-box;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Con la barra de administración de Drupal, justo debajo de ella. */
+.path-frontpage.toolbar-fixed:has(.esn-video) header#header.header {
+  top: 39px !important;
+}
+
+.path-frontpage.toolbar-fixed.toolbar-tray-open.toolbar-horizontal:has(.esn-video) header#header.header {
+  top: 79px !important;
+}
+
+/* Sin JavaScript no hay quien cambie el tono: siempre oscura. */
+@media (scripting: none) {
+  .path-frontpage:has(.esn-video) header#header::before {
+    opacity: 0;
+  }
+
+  .path-frontpage:has(.esn-video) header#header::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esn-video__pelicula,
+  .esn-video h2 a::after,
+  .path-frontpage:has(.esn-video) #header .content > ul.menu > li > a {
+    transition: none !important;
+  }
+}

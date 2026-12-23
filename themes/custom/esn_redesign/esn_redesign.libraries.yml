@@ -16,6 +16,7 @@ global-styling:
       css/viajes.css: {}
       css/tiktok.css: {}
       css/fondos.css: {}
+      css/video.css: {}
 
   js:
     js/custom.js: {}
@@ -23,6 +24,7 @@ global-styling:
     js/sitios.js: {}
     js/tiktok.js: {}
     js/idiomas.js: {}
+    js/video.js: {}
 
 # CSS que antes estaba guardado en la base de datos con el módulo Asset Injector.
 # Se carga después de global-styling y en el mismo orden que antes,
