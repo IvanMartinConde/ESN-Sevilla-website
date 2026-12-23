@@ -99,12 +99,38 @@
   margin-top: 0;
 }
 
-/* ---------- Siesta: «¿Acabas de llegar?» con las Setas detrás ---------- */
+/* ---------- Siesta: «¿Acabas de llegar?» con la Giralda y la Catedral ---------- */
 .path-frontpage .region-highlighted > .block:has(.esn-pasos) {
-  padding: 130px 0 2.5rem;
-  background:
-    url('../images/cielo/setas.svg') center top 30px / var(--dibujo) repeat-x,
-    linear-gradient(var(--cielo-siesta), var(--cielo-tarde));
+  position: relative;
+  isolation: isolate;
+  padding: 195px 0 2.5rem;
+  background: linear-gradient(var(--cielo-siesta), var(--cielo-tarde));
+}
+
+/* El edificio va en ::before. Encima, en ::after, la campana, que repica 8 de
+   cada 14 segundos, y los pájaros que salen volando (animados dentro de su
+   SVG): separados para no redibujar el edificio en cada paso. */
+.path-frontpage .region-highlighted > .block:has(.esn-pasos)::before,
+.path-frontpage .region-highlighted > .block:has(.esn-pasos)::after {
+  content: '';
+  position: absolute;
+  inset: 4px 0 auto;
+  z-index: -1;
+  height: 281px;
+  background: url('../images/cielo/giralda.svg') center top / 1632px auto no-repeat;
+  pointer-events: none;
+}
+
+.path-frontpage .region-highlighted > .block:has(.esn-pasos)::after {
+  background-image: url('../images/cielo/giralda-campana.svg');
+}
+
+/* En tableta, que la Giralda no toque el título. */
+@media (max-width: 1100px) {
+  .path-frontpage .region-highlighted > .block:has(.esn-pasos)::before,
+  .path-frontpage .region-highlighted > .block:has(.esn-pasos)::after {
+    background-position-x: calc(50% + 40px);
+  }
 }
 
 .path-frontpage .region-highlighted > .block:has(.esn-pasos) .esn-pasos {
@@ -125,9 +151,9 @@
 /* ---------- Atardecer: vídeos ---------- */
 .path-frontpage #main-wrapper {
   display: flow-root; /* que no asome el blanco por los márgenes de dentro */
-  margin: 0;
+  margin: -1px 0 0; /* sin raya clara en la unión con la sección anterior */
   background:
-    url('../images/cielo/sol.svg') center top 40px / var(--dibujo) no-repeat,
+    url('../images/cielo/sol.svg') center top / var(--dibujo) no-repeat,
     linear-gradient(var(--cielo-ocaso), #f79f97 45%, #b0709f 78%, var(--cielo-anochecer));
 }
 
@@ -137,6 +163,17 @@
 
 .path-frontpage .esn-insta-section {
   background: transparent;
+}
+
+/* Dos flamencas bailan una sevillana delante del sol. El baile (16 s, con dos
+   pasadas) va dentro del SVG; con «reducir movimiento» se usa otro sin baile. */
+.path-frontpage .esn-tiktok::before {
+  content: '';
+  display: block;
+  height: 290px;
+  margin: -40px auto 1.25rem;
+  background: url('../images/cielo/flamencas.svg') center bottom / contain no-repeat;
+  pointer-events: none;
 }
 
 .path-frontpage .esn-tiktok .esn-tiktok__cabecera p,
@@ -226,12 +263,23 @@
   }
 
   .path-frontpage .region-highlighted > .block:has(.esn-pasos) {
-    padding: 120px 0 1.5rem;
-    background-position: center top -8px, 0 0;
+    padding: 160px 0 1.5rem;
+  }
+
+  .path-frontpage .region-highlighted > .block:has(.esn-pasos)::before,
+  .path-frontpage .region-highlighted > .block:has(.esn-pasos)::after {
+    height: 155px;
+    background-position-x: calc(50% - 40px);
+    background-size: 900px auto;
   }
 
   .path-frontpage .region-highlighted > .block:has(#textocabecera) {
     padding-top: 150px;
+  }
+
+  .path-frontpage .esn-tiktok::before {
+    height: 200px;
+    margin-bottom: 1rem;
   }
 
   /* Que en el móvil se vean la Giralda y la Catedral. */
@@ -245,6 +293,18 @@
   .path-frontpage .region-highlighted > .block:has(.esn-pack)::after {
     animation: none;
     transform: translateX(56vw);
+  }
+
+  .path-frontpage .region-highlighted > .block:has(.esn-pasos)::before {
+    background-image: url('../images/cielo/giralda-quieta.svg');
+  }
+
+  .path-frontpage .region-highlighted > .block:has(.esn-pasos)::after {
+    display: none;
+  }
+
+  .path-frontpage .esn-tiktok::before {
+    background-image: url('../images/cielo/flamencas-quietas.svg');
   }
 }
 
