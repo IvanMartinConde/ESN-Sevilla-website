@@ -185,6 +185,19 @@ Los textos están en la base de datos, así que hay que cambiarlos a mano:
    y protección de datos» → Editar → título `Política de privacidad y
    protección de datos` → Crear nueva revisión → Guardar.
 
+## Silvio en la esquina (todas las páginas)
+
+Era un modelo 3D de 15 MB que bloqueaba la página al montarse. Ahora es una
+imagen animada de medio mega (`images/silvio-baile.webp`), grabada desde ese
+modelo; con «reducir movimiento» sale quieto (`images/silvio-quieto.webp`).
+
+**En producción:** editar el bloque **«SILVIO 3D»**, marcar *Crear nueva
+revisión*, abrir *Código fuente* y cambiar todo el contenido (también la línea
+`<script>` de Model Viewer) por el de `bloques/silvio.html`. Mientras no se
+cambie, se sigue viendo el modelo 3D. Después se pueden borrar del tema
+`images/Silvio3D.glb`, los estilos `.esn-mascot-model` de `css/widget.css` y
+`updateMascot()` de `js/custom.js`.
+
 ## Destacado automático (próximos eventos)
 
 No hay que crear nada en Drupal: se despliega con el código
