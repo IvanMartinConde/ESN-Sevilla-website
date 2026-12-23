@@ -2,7 +2,8 @@
  * @file
  * Fotos escondidas en los dibujos de la portada: un aro del puente de Triana,
  * la campana de la Giralda, la fuente de la Plaza de España y un abanico junto
- * a las flamencas abren una galería de ese sitio.
+ * a las flamencas abren una galería de ese sitio. La foto de «ESN Sevilla» abre
+ * la de la Torre del Oro.
  *
  * Los dibujos son fondos de css/fondos.css, así que los botones se crean aquí y
  * ese archivo los coloca encima. Las fotos salen de images/sitios/galeria.json
@@ -42,8 +43,16 @@
       dibujo: pista(76, 32, 63, 20, 'M48 22q-24 1 -43 -14M17 7l-13 0l5 12')
     },
     {
+      clave: 'oro',
+      dentro: '#show_bg_2',
+      suelto: true,
+      texto: 'Fotos de la Torre del Oro',
+      dibujo: pista(66, 40, 53, 27, 'M40 28q-24 1 -32 -22M2 14l6 -9l9 6')
+    },
+    {
       clave: 'flamencas',
       dentro: '.esn-tiktok',
+      suelto: true,
       texto: 'Fotos de sevillanas y Feria',
       dibujo: '<svg class="esn-sitio__abanico" viewBox="-26 -29 52 52" aria-hidden="true" focusable="false"><g transform="rotate(12)"><path d="M0 12L-24 -4A29 29 0 0 1 24 -4Z" fill="#c4204f"/><path d="M0 12L-16 -11M0 12L-8 -15M0 12L0 -17M0 12L8 -15M0 12L16 -11" stroke="#ffd9a0" stroke-width="1.2"/><circle cy="11" r="2.4" fill="#4b2354"/></g></svg>' +
         pista(72, 58, 58, 12, 'M45 20q-26 8 -38 34M9 41l-3 14l13 -4')
@@ -58,8 +67,8 @@
 
     SITIOS.forEach(function (sitio) {
       var pieza = document.querySelector('.path-frontpage ' + sitio.dentro);
-      // Las flamencas cuelgan de su sección; los demás dibujos, del bloque.
-      var fondo = pieza && (sitio.clave === 'flamencas' ? pieza : pieza.closest('.region-highlighted > .block'));
+      // Los sueltos cuelgan de su propia pieza; los demás dibujos, del bloque.
+      var fondo = pieza && (sitio.suelto ? pieza : pieza.closest('.region-highlighted > .block'));
       if (!fondo) {
         return;
       }
@@ -76,9 +85,9 @@
         abrirGaleria = abrirGaleria || window.esnCrearGaleria(BASE);
         abrirGaleria(sitio.clave, sitio.texto);
       });
-      // Al tabular, en el orden en que se ve: el puente está debajo del
-      // contenido y los demás dibujos, encima.
-      fondo[sitio.clave === 'triana' ? 'append' : 'prepend'](boton);
+      // Al tabular, en el orden en que se ve: el puente y la foto van después
+      // del contenido y los demás dibujos, antes.
+      fondo[sitio.clave === 'triana' || sitio.clave === 'oro' ? 'append' : 'prepend'](boton);
     });
   }
 

@@ -79,8 +79,9 @@ menos uno).
 
 Cada dibujo del fondo guarda un botón discreto, señalado con una flecha y una
 cámara: un aro del puente de Triana, la campana de la Giralda, la fuente de la
-Plaza de España y un abanico junto a las flamencas. Abren la misma galería que
-los viajes, con fotos de ese sitio. Se despliega con el código (vaciar la
+Plaza de España y un abanico junto a las flamencas. La foto de «ESN Sevilla» es
+otro botón, el de la Torre del Oro. Abren la misma galería que los viajes, con
+fotos de ese sitio, unas seis de ESN y cuatro del monumento. Se despliega con el código (vaciar la
 caché); en Drupal **no hay que crear nada**.
 
 - Botones: `js/sitios.js`. Su sitio sobre cada dibujo (`--x`, `--y`):

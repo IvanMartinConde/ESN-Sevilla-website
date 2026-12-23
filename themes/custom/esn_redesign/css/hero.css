@@ -46,9 +46,30 @@
   background: none;
 }
 
-/* La foto. Es decorativa: por eso va aquí y no en el contenido. */
+/* Drupal pinta el bloque como una lista: que no se levante al pasar el ratón
+   como las tarjetas de eventos (events.css) ni recorte la flecha de la foto. */
+.region-highlighted .view-cabecera .views-row {
+  overflow: visible !important;
+  border-radius: 0 !important;
+}
+
+.region-highlighted .view-cabecera .views-row:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* La foto. js/sitios.js la cambia por un botón igual que abre las fotos de la
+   Torre del Oro; sin JavaScript se queda como adorno. */
+.region-highlighted #show_bg_2:has(.esn-sitio--oro)::after {
+  display: none;
+}
+
 .region-highlighted #show_bg_2::after {
   content: '';
+}
+
+.region-highlighted #show_bg_2::after,
+.region-highlighted #show_bg_2 .esn-sitio--oro {
   box-sizing: border-box;
   aspect-ratio: 3 / 2;
   border: 10px solid var(--white);
@@ -138,7 +159,8 @@
   }
 
   /* En el móvil, la foto primero. */
-  .region-highlighted #show_bg_2::after {
+  .region-highlighted #show_bg_2::after,
+  .region-highlighted #show_bg_2 .esn-sitio--oro {
     order: -1;
     border-width: 7px;
     transform: rotate(1deg);

@@ -62,5 +62,21 @@
       ["09", 960, 1280, {"alt": "Tres mujeres con flores y mantones en la Plaza de España", "autor": "KoniKaz", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Trajes_de_Flamenca.jpg", "urlLicencia": "https://creativecommons.org/licenses/by/4.0"}],
       ["10", 1280, 960, {"alt": "Mujeres vestidas de flamenca de camino a la Feria", "autor": "Itto Ogami", "licencia": "CC BY 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:La_Feria_de_Abril_2010_-_panoramio_-_Itto_Ogami.jpg", "urlLicencia": "https://creativecommons.org/licenses/by/3.0"}]
     ]}
+  ]},
+  "oro": {"nombre": "La Torre del Oro", "fechas": [
+    {"fecha": "ESN Sevilla en la Torre del Oro", "fotos": [
+      ["01", 1280, 960, {"alt": "Grupo con la bandera de ESN en la terraza de la Torre del Oro"}],
+      ["02", 960, 1280, {"alt": "Grupo con la bandera de ESN en lo alto de la torre en un día de sol"}],
+      ["03", 1280, 960, {"alt": "Estudiantes entre las almenas de la torre, con el río y el puente detrás"}],
+      ["04", 1280, 853, {"alt": "Estudiantes saludando entre las almenas, vistos desde arriba"}],
+      ["05", 1280, 960, {"alt": "Estudiantes junto a la Torre del Oro durante la gymkhana"}],
+      ["06", 1280, 960, {"alt": "Grupo de la gymkhana en el paseo, con la Torre del Oro al fondo"}]
+    ]},
+    {"fecha": "La torre", "fotos": [
+      ["07", 1280, 853, {"alt": "La Torre del Oro y los barcos vistos desde el otro lado del río", "autor": "JaimePF55", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:Gold_Tower_Guadalquivir_Seville_Tower_Arabic.jpg", "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"}],
+      ["08", 1280, 853, {"alt": "Una barca de remo pasa por delante de la Torre del Oro", "autor": "Rafa Esteve", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Sevilla_-_Torre_del_Oro_03_2015-12-06.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}],
+      ["09", 1280, 1280, {"alt": "La Torre del Oro entre palmeras", "autor": "Jose Luis Filpo Cabana", "licencia": "CC BY 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:La_Torre_del_Oro,_Sevilla.jpg", "urlLicencia": "https://creativecommons.org/licenses/by/3.0"}],
+      ["10", 1280, 853, {"alt": "La Torre del Oro iluminada junto al río al anochecer", "autor": "Benjamin Smith", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Sevilla_-_Guadalquivir_at_dusk.jpg", "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"}]
+    ]}
   ]}
 }

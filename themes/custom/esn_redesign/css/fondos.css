@@ -337,8 +337,9 @@
 
 /* ---------- Fotos escondidas en los dibujos (js/sitios.js) ----------
    Un botón encima de cada dibujo: un aro del puente, la campana, la fuente y
-   un abanico en el suelo. Lo señalan una flecha y una cámara pequeñas. --x y
-   --y llevan el centro del botón al dibujo: si se mueve el dibujo, cambiarlos. */
+   un abanico en el suelo. La Torre del Oro no tiene dibujo: su botón es la
+   foto. Lo señalan una flecha y una cámara pequeñas. --x y --y llevan el centro
+   del botón al dibujo: si se mueve el dibujo, cambiarlos. */
 .path-frontpage .esn-sitio {
   position: absolute;
   z-index: 1;
@@ -484,6 +485,31 @@
   width: 72px;
 }
 
+/* Aquí el botón es la foto entera; su aspecto está en hero.css. */
+.region-highlighted #show_bg_2 .esn-sitio--oro {
+  --tinta: #b0502f;
+  --texto-abajo: 1rem;
+  position: relative;
+  top: auto;
+  left: auto;
+  width: auto;
+  height: auto;
+}
+
+.esn-sitio--oro svg {
+  top: calc(100% + 14px);
+  left: 9%;
+  width: 66px;
+}
+
+/* En el móvil el título va justo debajo de la foto: la flecha, al otro lado. */
+@media (max-width: 768px) {
+  .esn-sitio--oro svg {
+    top: calc(100% + 10px);
+    left: 68%;
+  }
+}
+
 @media (max-width: 1100px) and (min-width: 769px) {
   .path-frontpage .esn-sitio--giralda {
     --x: 82px;
@@ -558,7 +584,7 @@
 }
 
 @media print {
-  .esn-sitio {
+  .esn-sitio:not(.esn-sitio--oro) {
     display: none;
   }
 }
