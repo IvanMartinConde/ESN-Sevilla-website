@@ -1,14 +1,24 @@
 /* ===================================================
-   PORTADA: FRANJAS DE COLOR Y ENTRADA DE LAS SECCIONES
-   Cada sección lleva su fondo de lado a lado. Las franjas se buscan por el
+   PORTADA: EL CIELO DE SEVILLA Y LA ENTRADA DE LAS SECCIONES
+   Cada sección lleva su fondo de lado a lado. Las secciones se buscan por el
    contenido del bloque (:has), no por su id, que puede cambiar entre la web
    local y producción. Debe cargarse después de portada.css y viajes.css.
    =================================================== */
 
+/* El fondo de la portada es el cielo de Sevilla de la mañana a la noche: cada
+   sección empieza con el color en el que acaba la anterior (--cielo-*), así
+   que si se cambia uno no se rompe la unión. Dibujos en images/cielo/, de
+   1920px de ancho y centrados. */
 .path-frontpage {
-  --franja-celeste: #dcf0fb;
-  --franja-naranja: #fff0d6;
+  --cielo-manana: #c2e6fa;
+  --cielo-mediodia: #e6f4fb;
+  --cielo-siesta: #fff0d8;
+  --cielo-tarde: #ffdcae;
+  --cielo-ocaso: #ffbf9b;
+  --cielo-anochecer: #5a4292;
+  --cielo-noche: #1d1f5e;
   --franja-aire: 3.5rem; /* espacio por encima y por debajo del contenido */
+  --dibujo: 1920px auto;
 }
 
 .path-frontpage .region-highlighted {
@@ -21,10 +31,16 @@
   margin: 0;
 }
 
-/* ---------- Pack ESNcard: celeste ---------- */
+/* ---------- Mañana: pack ESNcard, puente de Triana y Silvio ---------- */
 .path-frontpage .region-highlighted > .block:has(.esn-pack) {
-  padding: var(--franja-aire) 0;
-  background: var(--franja-celeste);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--franja-aire) 0 calc(var(--franja-aire) + 160px);
+  background:
+    url('../images/cielo/triana.svg') center bottom -1px / var(--dibujo) repeat-x,
+    url('../images/cielo/nubes.svg') center top 20px / var(--dibujo) repeat-x,
+    linear-gradient(var(--cielo-manana), var(--cielo-mediodia));
 }
 
 .path-frontpage .region-highlighted > .block:has(.esn-pack) .esn-pack {
@@ -34,38 +50,52 @@
   background: transparent;
 }
 
-/* ---------- Viajes: azul ESN con azulejo ---------- */
-.path-frontpage .region-highlighted > .block:has(.esn-viajes) {
-  position: relative;
-  isolation: isolate;
-  padding: var(--franja-aire) 0 4rem;
-  background: var(--esn-dark-blue);
-}
-
-/* El azulejo se borra detrás del título para que se lea limpio. */
-.path-frontpage .region-highlighted > .block:has(.esn-viajes)::before {
+/* Silvio cruza el puente corriendo, por detrás del contenido. Las patas se
+   mueven dentro del propio SVG; aquí solo avanza. */
+.path-frontpage .region-highlighted > .block:has(.esn-pack)::after {
   content: '';
   position: absolute;
-  inset: 0;
+  bottom: 111px; /* la altura de la barandilla */
+  left: 0;
   z-index: -1;
-  background: url('../images/azulejo.svg') center top;
-  opacity: 0.13;
-  -webkit-mask-image: radial-gradient(ellipse 34rem 9rem at 24% 3rem, transparent 45%, #000 100%);
-  mask-image: radial-gradient(ellipse 34rem 9rem at 24% 3rem, transparent 45%, #000 100%);
+  display: block;
+  width: 80px;
+  aspect-ratio: 170 / 148;
+  background: url('../images/cielo/silvio.svg') center bottom / contain no-repeat;
+  transform: translateX(-110px);
+  animation: esn-silvio-cruza 16s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes esn-silvio-cruza {
+  0% {
+    transform: translateX(-110px);
+  }
+
+  62%,
+  100% {
+    transform: translateX(calc(100vw + 40px));
+  }
+}
+
+/* ---------- Mediodía: viajes ---------- */
+.path-frontpage .region-highlighted > .block:has(.esn-viajes) {
+  padding: var(--franja-aire) 0 4rem;
+  background:
+    url('../images/cielo/nubes-tarde.svg') center top / var(--dibujo) repeat-x,
+    linear-gradient(var(--cielo-mediodia), var(--cielo-siesta));
 }
 
 .path-frontpage .region-highlighted > .block:has(.esn-viajes) .esn-viajes {
   margin-top: 0;
 }
 
-.path-frontpage .region-highlighted > .block:has(.esn-viajes) .esn-viajes__titulo {
-  color: #ffffff;
-}
-
-/* ---------- Acabas de llegar y tarjeta «ESN Sevilla»: naranja suave ---------- */
+/* ---------- Siesta: «¿Acabas de llegar?» con las Setas detrás ---------- */
 .path-frontpage .region-highlighted > .block:has(.esn-pasos) {
-  padding: var(--franja-aire) 0 2.5rem;
-  background: var(--franja-naranja);
+  padding: 130px 0 2.5rem;
+  background:
+    url('../images/cielo/setas.svg') center top 30px / var(--dibujo) repeat-x,
+    linear-gradient(var(--cielo-siesta), var(--cielo-tarde));
 }
 
 .path-frontpage .region-highlighted > .block:has(.esn-pasos) .esn-pasos {
@@ -73,16 +103,23 @@
   margin-bottom: 0;
 }
 
+/* ---------- Tarde: tarjeta «ESN Sevilla» y Plaza de España ---------- */
 .path-frontpage .region-highlighted > .block:has(#textocabecera) {
   display: flow-root;
+  padding-top: 210px;
   padding-bottom: var(--franja-aire);
-  background: var(--franja-naranja);
+  background:
+    url('../images/cielo/plaza.svg') center top 20px / var(--dibujo) repeat-x,
+    linear-gradient(var(--cielo-tarde), var(--cielo-ocaso));
 }
 
-/* ---------- Instagram: celeste. Dónde estamos: blanco ---------- */
+/* ---------- Atardecer: vídeos ---------- */
 .path-frontpage #main-wrapper {
   display: flow-root; /* que no asome el blanco por los márgenes de dentro */
-  background: var(--franja-celeste);
+  margin: 0;
+  background:
+    url('../images/cielo/sol.svg') center top 40px / var(--dibujo) no-repeat,
+    linear-gradient(var(--cielo-ocaso), #f79f97 45%, #b0709f 78%, var(--cielo-anochecer));
 }
 
 .path-frontpage #main {
@@ -93,34 +130,108 @@
   background: transparent;
 }
 
+.path-frontpage .esn-tiktok .esn-tiktok__cabecera p,
 .path-frontpage .esn-insta-header p {
-  color: #475569; /* el gris de antes se quedaba corto de contraste */
+  color: #3b2b3a;
 }
 
 .path-frontpage .esn-insta-header p a {
-  color: #00629b !important; /* más oscuro: el fondo ya no es blanco */
+  color: var(--esn-dark-blue) !important;
 }
 
+/* ---------- Noche: «Dónde estamos», logos y la silueta de Sevilla ---------- */
 .path-frontpage .featured-bottom {
+  margin: -1px 0; /* sin rendijas claras con lo de encima y con el pie */
+  padding: 1px 0 370px;
+  border: 0;
+  background:
+    url('../images/cielo/sevilla.svg') center bottom -1px / var(--dibujo) repeat-x,
+    url('../images/cielo/noche.svg') center top / var(--dibujo) no-repeat,
+    linear-gradient(var(--cielo-anochecer), var(--esn-dark-blue) 40%, var(--cielo-noche)) !important; /* footer.css lo deja transparente */
+}
+
+.path-frontpage .featured-bottom .layout-container {
+  padding-top: 3.5rem;
+}
+
+/* Bartik pone una raya debajo de cada bloque. */
+.path-frontpage .featured-bottom .region .block {
+  border-bottom: 0;
+}
+
+.path-frontpage .esn-donde h2,
+.path-frontpage .esn-donde .esn-donde__nota,
+.path-frontpage .esn-donde .esn-donde__nota a {
+  color: #ffffff;
+}
+
+.path-frontpage .esn-donde .esn-donde__nota a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Los logos van en una tarjeta blanca, como las demás. footer.css los pone de
+   lado a lado con !important. */
+.path-frontpage .featured-bottom .block:has(.view-partner-footer) {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.path-frontpage .featured-bottom .view-partner-footer {
+  width: 85% !important;
+  max-width: 1224px !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  border-radius: 20px;
+}
+
+.path-frontpage .site-footer {
+  position: relative;
+  margin-top: 0;
   border-top: 0;
 }
 
 @media (max-width: 768px) {
   .path-frontpage {
     --franja-aire: 2.5rem;
+    --dibujo: 1150px auto;
+  }
+
+  .path-frontpage .region-highlighted > .block:has(.esn-pack) {
+    padding-bottom: calc(var(--franja-aire) + 80px);
+    background-position: center bottom -1px, calc(50% + 230px) 0, 0 0;
+  }
+
+  .path-frontpage .region-highlighted > .block:has(.esn-pack)::after {
+    bottom: 66px;
+    width: 50px;
+    animation-duration: 12s;
   }
 
   .path-frontpage .region-highlighted > .block:has(.esn-viajes) {
     padding-bottom: 3rem;
   }
 
-  .path-frontpage .region-highlighted > .block:has(.esn-viajes)::before {
-    -webkit-mask-image: linear-gradient(transparent 5rem, #000 9rem);
-    mask-image: linear-gradient(transparent 5rem, #000 9rem);
+  .path-frontpage .region-highlighted > .block:has(.esn-pasos) {
+    padding: 120px 0 1.5rem;
+    background-position: center top -8px, 0 0;
   }
 
-  .path-frontpage .region-highlighted > .block:has(.esn-pasos) {
-    padding-bottom: 1.5rem;
+  .path-frontpage .region-highlighted > .block:has(#textocabecera) {
+    padding-top: 150px;
+  }
+
+  /* Que en el móvil se vean la Giralda y la Catedral. */
+  .path-frontpage .featured-bottom {
+    padding-bottom: 230px;
+    background-position: left calc(50vw - 440px) bottom -1px, center top, 0 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-frontpage .region-highlighted > .block:has(.esn-pack)::after {
+    animation: none;
+    transform: translateX(56vw);
   }
 }
 

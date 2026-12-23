@@ -16,10 +16,12 @@ conviene actualizar también ese archivo para que no se pierda la referencia.
 4. Acabas de llegar
 5. Cabecera (la tarjeta «ESN Sevilla»)
 
-Los colores de fondo de cada sección y su entrada suave están en
-`css/fondos.css` y en `initEntradas()` de `js/custom.js`. Se aplican solos, sin
-tocar nada en Drupal; si se cambia el orden de los bloques, cada uno conserva
-su color.
+El fondo es el cielo de Sevilla de la mañana (pack ESNcard) a la noche («Dónde
+estamos»), con un dibujo en cada sección y Silvio corriendo por el puente de
+Triana. Está en `css/fondos.css`, los dibujos en `images/cielo/` y la entrada
+suave en `initEntradas()` de `js/custom.js`. Se aplica solo, sin tocar nada en
+Drupal, pero depende de este orden: cada sección empieza con el color en el que
+acaba la anterior.
 
 ## Pack ESNcard
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -18 170 148" fill="#a2d2ec"><style>
+.p,.c,.h,.t,.k,.o{animation:0.52s linear infinite}
+.p{animation-name:pata;animation-timing-function:ease-in-out}
+.d2{animation-delay:-.07s}.a1,.a2{animation-name:trasera}.a1{animation-delay:-.03s}.a2{animation-delay:-.1s}
+.c{animation-name:cuerpo;animation-timing-function:ease-in-out;transform-origin:78px 80px}
+.h{animation-name:cabeza;animation-timing-function:ease-in-out;transform-origin:104px 66px}
+.t{animation-name:cola;animation-timing-function:ease-in-out;transform-origin:44px 66px}
+.k{animation-name:cinta;animation-timing-function:ease-in-out;transform-origin:98px 66px}
+.o{animation-name:oreja;animation-timing-function:ease-in-out;transform-origin:104px 24px}
+@keyframes pata{0%,100%{transform:rotate(-46deg)}50%{transform:rotate(20deg)}}
+@keyframes trasera{0%,100%{transform:rotate(46deg)}50%{transform:rotate(-16deg)}}
+@keyframes cuerpo{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-5px) rotate(-4deg)}}
+@keyframes cabeza{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-4deg)}}
+@keyframes cola{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(12deg)}}
+@keyframes cinta{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes oreja{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}
+</style><g class="c">
+<g class="p d1" style="transform-origin:95px 84px"><path d="M87 78h16l1.5 35h-19z"/><rect x="84" y="108" width="23" height="17" rx="8"/></g><g class="p d2" style="transform-origin:86px 84px"><path d="M78 78h16l1.5 35h-19z"/><rect x="75" y="108" width="23" height="17" rx="8"/></g><g class="p a1" style="transform-origin:56px 84px"><path d="M48 78h16l1.5 35h-19z"/><rect x="45" y="108" width="23" height="17" rx="8"/></g><g class="p a2" style="transform-origin:48px 84px"><path d="M40 78h16l1.5 35h-19z"/><rect x="37" y="108" width="23" height="17" rx="8"/></g>
+<path d="M40 74C38 58 52 53 68 54C80 54 86 50 92 44L116 62C114 82 108 97 92 97C80 97 72 94 60 96C46 98 41 88 40 74Z"/>
+<g class="t"><path d="M46 62C34 64 28 54 20 52C8 49 2 58 6 66C10 74 22 72 30 73C38 74 44 74 48 72Z"/></g>
+<g class="k"><path d="M96 60C82 50 76 40 62 44C54 46 50 40 44 38C50 46 54 52 63 50C76 47 82 58 94 66Z"/><path d="M96 64C84 58 74 50 64 56C58 60 52 56 47 55C52 62 58 66 66 62C75 58 84 64 94 69Z"/></g>
+<g class="h"><g class="o"><ellipse cx="96" cy="11" rx="8" ry="18" transform="rotate(-24 97 14)"/></g>
+<path fill-rule="evenodd" d="M88 44C86 26 98 18 112 19C126 20 132 28 138 35C146 38 158 42 158 54C158 66 146 69 136 67C128 72 116 76 104 71C94 67 89 56 88 44ZM125 35a3.6 3.6 0 1 0 .01 0Z"/>
+<ellipse cx="112" cy="9" rx="8" ry="18" transform="rotate(6 112 12)"/>
+<path d="M100 24C98 14 102 10 101 3C107 7 109 11 110 15C112 10 117 8 121 8C119 12 120 15 121 17C125 15 129 16 132 18C127 20 126 24 122 27Z"/></g>
+<circle cx="112" cy="78" r="8"/></g></svg>
