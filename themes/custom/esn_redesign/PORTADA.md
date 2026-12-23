@@ -248,6 +248,13 @@ desplegar, **vaciar la caché**.
   el título de la ficha. Si un colaborador tiene dos fichas con el mismo
   título (caso de Lobster), en el carrusel sale solo la más reciente; las dos
   páginas siguen publicadas.
+- **Iconos de redes del pie:** son dibujos del propio tema (en
+  `esn_redesign_preprocess_social_media_links_platforms()`), ya no se descarga
+  la librería Font Awesome de otra web. Hay dibujo para Instagram, correo,
+  Facebook, Twitter y LinkedIn; si se añade otra red en el bloque, sale su
+  nombre escrito hasta que se añada su dibujo ahí.
+- **Enlaces que abren otra pestaña:** el aviso «Se abre en otra pestaña» se
+  pone solo (`js/custom.js`), no hay que escribirlo.
 
 ## Aviso de cookies en español (todas las páginas)
 

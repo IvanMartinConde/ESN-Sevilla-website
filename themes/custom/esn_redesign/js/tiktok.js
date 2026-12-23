@@ -145,6 +145,9 @@
       enlace.target = '_blank';
       enlace.rel = 'noopener noreferrer';
       enlace.textContent = 'Verlo en TikTok';
+      if (window.esnAvisarPestana) {
+        window.esnAvisarPestana(enlace);
+      }
       aviso.setAttribute('role', 'status');
       aviso.append(texto, enlace);
       pantalla.classList.remove('is-cargando');

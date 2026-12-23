@@ -41,6 +41,9 @@
     a.href = url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
+    if (window.esnAvisarPestana) {
+      window.esnAvisarPestana(a);
+    }
     return a;
   }
 

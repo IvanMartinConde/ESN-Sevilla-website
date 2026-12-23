@@ -8,6 +8,11 @@ libraries:
   - esn_redesign/global-styling
   - esn_redesign/legacy
 
+# Los iconos de redes del pie se dibujan en esn_redesign.theme: no hace falta
+# descargar Font Awesome.
+libraries-override:
+  social_media_links/fontawesome.component: false
+
 regions:
   header: Header
   primary_menu: 'Primary menu'

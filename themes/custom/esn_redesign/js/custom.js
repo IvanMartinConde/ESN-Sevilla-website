@@ -555,4 +555,65 @@
   else {
     initDestacado();
   }
+
+  /**
+   * Logos de colaboradores: al recorrerlos con el teclado, el elegido siempre
+   * queda a la vista. Al salir, la fila vuelve al principio y sigue sola.
+   */
+  function initLogos() {
+    var fila = document.querySelector('.view-partner-footer');
+    if (!fila) {
+      return;
+    }
+    fila.addEventListener('focusin', function (evento) {
+      if (evento.target.matches(':focus-visible')) {
+        evento.target.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
+    });
+    fila.addEventListener('focusout', function (evento) {
+      if (!fila.contains(evento.relatedTarget)) {
+        fila.scrollLeft = 0;
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLogos);
+  }
+  else {
+    initLogos();
+  }
+
+  /**
+   * Enlaces que abren otra pestaña: avisan al dejar el ratón encima y a los
+   * lectores de pantalla. Los vídeos de TikTok se quedan fuera porque se ven
+   * en la propia página. js/viajes.js usa el mismo aviso en sus enlaces.
+   */
+  window.esnAvisarPestana = function (enlace) {
+    var aviso = document.getElementById('esn-aviso-pestana');
+    if (!aviso) {
+      aviso = document.createElement('span');
+      aviso.id = 'esn-aviso-pestana';
+      aviso.hidden = true;
+      aviso.textContent = 'Se abre en otra pestaña';
+      document.body.appendChild(aviso);
+    }
+    if (!enlace.title) {
+      enlace.title = aviso.textContent;
+    }
+    if (!enlace.hasAttribute('aria-describedby')) {
+      enlace.setAttribute('aria-describedby', aviso.id);
+    }
+  };
+
+  function initAvisos() {
+    document.querySelectorAll('a[target="_blank"]:not(.esn-tiktok__enlace)').forEach(window.esnAvisarPestana);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAvisos);
+  }
+  else {
+    initAvisos();
+  }
 })();

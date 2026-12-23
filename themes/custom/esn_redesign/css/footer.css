@@ -255,9 +255,26 @@
 }
 
 /* Pausar animación al pasar el ratón */
-.region-featured-bottom-first .view-partner-footer ul:hover,
-[id*="partnersfooter"] ul:hover {
+.region-featured-bottom-first .view-partner-footer ul:hover {
   animation-play-state: paused !important;
+}
+
+/* Con el teclado la fila se queda quieta y se desplaza hasta el logo elegido
+   (js/custom.js). */
+.region-featured-bottom-first .view-partner-footer ul:has(a:focus-visible) {
+  animation: none !important;
+}
+
+/* En bloque: si no, el navegador no dibuja el recuadro de abajo. */
+.region-featured-bottom-first .view-partner-footer ul a {
+  display: block;
+  border-bottom: 0; /* Bartik subraya los enlaces con puntos */
+}
+
+.region-featured-bottom-first .view-partner-footer ul a:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Cada elemento <li> de la lista de logos */
@@ -334,6 +351,9 @@
   .region-featured-bottom-first .view-partner-footer .todopartners {
     --a-la-vista: 3.4;
     --hueco: 24px;
+    /* Sitio para el recuadro del teclado, que si no sale cortado. */
+    margin-block: -7px;
+    padding-block: 7px;
     container-type: inline-size;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -510,10 +530,20 @@
   margin-bottom: 25px !important;
 }
 
-.region-footer-first svg,
-.region-footer-first img {
-  font-size: 1.3rem !important;
-  color: #00bdf2 !important;
+/* El dibujo lo pone esn_redesign.theme. */
+.esn-red {
+  display: inline-block;
+  font-size: 2em;
+  line-height: 1;
+}
+
+.esn-red svg {
+  display: inline-block;
+  height: 1em;
+  margin-right: 0.5px;
+  vertical-align: top;
+  position: relative;
+  top: -1px;
 }
 
 /* --- BLOQUE DE HORARIOS (ELIMINAR FONDO BLANCO) --- */
