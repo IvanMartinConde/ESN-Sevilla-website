@@ -15,7 +15,10 @@
       {% for evento in eventos %}
         <div class="destacado-slide{{ loop.first ? ' active' }}" data-fin="{{ evento.fin }}" aria-roledescription="diapositiva" aria-label="{{ loop.index }} de {{ eventos|length }}"{{ not loop.first ? ' aria-hidden="true"' }}>
           {% if evento.imagen %}
-            <img class="destacado-bg" src="{{ evento.imagen }}" alt="" {{ loop.first ? 'fetchpriority="high"' : 'loading="lazy"' }}>
+            <picture>
+              <source media="(max-width: 600px)" srcset="{{ evento.imagen_movil }}">
+              <img class="destacado-bg" src="{{ evento.imagen }}" alt="" {{ loop.first ? 'fetchpriority="high"' : 'loading="lazy"' }}>
+            </picture>
           {% endif %}
           <div class="destacado-overlay"></div>
           <div class="destacado-content">

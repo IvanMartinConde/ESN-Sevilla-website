@@ -231,14 +231,29 @@
     display: none;
   }
 
+  /* Las alturas son mínimas: con la letra ampliada en el móvil, cada fila
+     crece con su nombre en vez de cortarlo. */
   .esn-viajes .esn-viajes__lista {
+    --alto: 960px;
+    --cerrada: calc((var(--alto) - 8 * var(--hueco)) / (var(--crece) + 8));
     flex-direction: column;
-    height: 960px;
+    height: auto;
+    container-type: normal;
   }
 
   .esn-viajes .esn-viajes__viaje {
-    --abierta: calc((100cqh - 8 * var(--hueco)) * var(--crece) / (var(--crece) + 8));
+    --abierta: calc(var(--cerrada) * var(--crece));
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: var(--cerrada);
     border-radius: 16px;
+    transition: min-height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .esn-viajes .esn-viajes__viaje.is-abierto {
+    min-height: var(--abierta);
   }
 
   .esn-viajes .esn-viajes__viaje img {
@@ -251,6 +266,7 @@
 
   .esn-viajes .esn-viajes__pie,
   .esn-viajes .is-abierto .esn-viajes__pie {
+    position: relative;
     align-items: center;
     padding: 0.6rem 1rem;
     background: none;
@@ -273,7 +289,7 @@
 
   .esn-viajes .esn-viajes__viaje::after {
     top: auto;
-    height: 150px;
+    height: max(150px, 9rem);
     background: linear-gradient(transparent, rgba(15, 23, 42, 0.8) 65%);
     opacity: 0;
   }
@@ -288,11 +304,26 @@
 
   .esn-viajes .esn-viajes__pie {
     z-index: 2;
-    min-height: 60px;
+    box-sizing: border-box;
+    min-height: var(--cerrada);
+  }
+
+  /* Si el botón no cabe junto al nombre, debajo. */
+  .esn-viajes .is-abierto .esn-viajes__pie {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
   }
 
   .esn-viajes .esn-viajes__nombre {
     font-size: 1.2rem;
+    white-space: normal;
+  }
+
+  /* En las cerradas el botón no se ve: que no ocupe sitio. */
+  .esn-viajes .esn-viajes__viaje:not(.is-abierto) .esn-viajes__boton {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.6rem;
   }
 
   .esn-viajes .esn-viajes__nombre span {
@@ -318,11 +349,7 @@
   }
 
   .esn-viajes .esn-viajes__lista {
-    height: 850px;
-  }
-
-  .esn-viajes .esn-viajes__pie {
-    min-height: 56px;
+    --alto: 850px;
   }
 
   .esn-viajes .esn-viajes__nombre {

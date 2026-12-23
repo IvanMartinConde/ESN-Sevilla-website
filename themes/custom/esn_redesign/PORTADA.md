@@ -241,7 +241,9 @@ desplegar, **vaciar la caché**.
   (hay nombres para español, inglés, francés, alemán, italiano, portugués,
   neerlandés y polaco; para otro, añadirlo en
   `esn_redesign_preprocess_gtranslate()`). La traducción sigue siendo la de
-  Google.
+  Google, pero su programa solo se descarga al ir a elegir un idioma o si la
+  web ya está traducida (`js/idiomas.js`): antes frenaba todas las páginas. Si
+  Google no responde en 15 segundos, los botones vuelven a como estaban.
 - **Logos de colaboradores:** el nombre que oye quien usa lector de pantalla es
   el título de la ficha. Si un colaborador tiene dos fichas con el mismo
   título (caso de Lobster), en el carrusel sale solo la más reciente; las dos
@@ -275,3 +277,15 @@ No hay que crear nada en Drupal: se despliega con el código
 - Para que la foto se vea bien a pantalla completa, la Imagen de fondo de
   cada evento debería ser horizontal y de al menos 1600 px de ancho (mejor
   16:9). Las muy alargadas (como la de Ibiza, 1600×400) se recortan mucho.
+- La foto original no se enseña tal cual: la primera vez que sale un evento se
+  crean dos copias ligeras, una para ordenador y otra para móvil, en la carpeta
+  de archivos públicos (`destacado/`). Si se cambia la foto del evento, se
+  crean otras. Se puede vaciar esa carpeta (y después la caché) sin perder
+  nada.
+
+## Enlace «Pasar al contenido principal»
+
+Se despliega con el código; después, **vaciar la caché**. Sale al pulsar el
+tabulador al entrar en cualquier página. En la portada, la plantilla
+`templates/layout/page--front.html.twig` mete todos los bloques en el contenido
+principal; en las demás páginas se usa la de Bartik.

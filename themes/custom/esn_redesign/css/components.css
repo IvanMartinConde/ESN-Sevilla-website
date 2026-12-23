@@ -167,3 +167,32 @@
     padding-bottom: 2.5rem;
   }
 }
+
+/* «Pasar al contenido principal»: solo se ve al llegar con el teclado. Salía
+   detrás de la cabecera fija. */
+body .skip-link.visually-hidden.focusable:focus {
+  position: fixed !important;
+  z-index: 100001; /* la cabecera tiene 99999 */
+  top: 14px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 9999px;
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+  background: var(--esn-dark-blue);
+  box-shadow: 0 0 0 3px var(--white), 0 8px 20px rgba(15, 23, 42, 0.3);
+  font: 700 1rem/1.2 var(--font-base);
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* Al saltar, que la cabecera fija no tape el principio. */
+@media (min-width: 769px) {
+  #main-content {
+    scroll-margin-top: 130px;
+  }
+}

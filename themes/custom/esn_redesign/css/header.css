@@ -365,7 +365,9 @@ header#header,
 
   body #header .section.layout-container {
     display: flex !important;
-    flex-flow: row nowrap !important;
+    /* Con la letra ampliada no cabe todo en una fila: «Menú» baja a otra en
+       vez de tapar el idioma. */
+    flex-flow: row wrap !important;
     align-items: center !important;
     gap: 10px !important;
     position: static !important; /* la lista se coloca respecto a #header */
@@ -375,7 +377,7 @@ header#header,
   #header .section .region-header {
     display: flex !important;
     flex: 1 1 auto !important;
-    flex-direction: row !important;
+    flex-flow: row wrap !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 10px !important;
@@ -412,6 +414,10 @@ header#header,
     padding: 0 !important;
   }
 
+  #header .section .region-primary-menu {
+    margin-left: auto !important;
+  }
+
   /* Botón «Menú» / «Cerrar» */
   .esn-menu-boton {
     display: inline-flex;
@@ -419,7 +425,7 @@ header#header,
     justify-content: center;
     gap: 8px;
     min-width: 106px; /* que no cambie de ancho entre «Menú» y «Cerrar» */
-    height: 44px;
+    min-height: 44px;
     margin: 0;
     padding: 0 16px;
     border: 0;
@@ -618,7 +624,7 @@ header#header,
   }
 
   .esn-menu-idiomas__boton {
-    height: 44px;
+    min-height: 44px;
     margin: 0;
     padding: 0 16px;
     border: 1.5px solid #cbd5e1;
@@ -817,7 +823,8 @@ header#header,
 /* En táctil, más alto para acertar con el dedo. */
 @media (max-width: 768px) {
   .esn-idiomas__boton {
-    height: 44px;
+    height: auto;
+    min-height: 44px;
     min-width: 38px;
   }
 

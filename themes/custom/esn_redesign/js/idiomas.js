@@ -4,6 +4,9 @@
  * Traduce con GTranslate (Google), que recuerda el idioma elegido en la cookie
  * «googtrans» («/es/en»). Aquí solo se decide qué botones se ven: todos menos
  * el del idioma en el que ya está la página.
+ *
+ * El traductor de Google se descarga solo si la web está traducida o al ir a
+ * elegir un idioma: antes frenaba todas las páginas, también en español.
  */
 (function () {
   'use strict';
@@ -58,13 +61,74 @@
     });
   }
 
+  var GOOGLE = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit2';
+  var ESPERA = 15000;
+  var guion = null;
+  var pedido = null; // idioma elegido que aún no se ha podido poner
+  var espera = null;
+
+  function cargarTraductor() {
+    if (guion) {
+      return;
+    }
+    guion = document.createElement('script');
+    guion.async = true;
+    guion.src = GOOGLE;
+    guion.addEventListener('error', desistir);
+    document.head.appendChild(guion);
+  }
+
+  // Google no responde: los botones vuelven a como estaban y se puede
+  // intentar otra vez.
+  function desistir() {
+    clearInterval(espera);
+    espera = null;
+    pedido = null;
+    if (guion) {
+      guion.remove();
+      guion = null;
+    }
+    caja.removeAttribute('aria-busy');
+    pintar(idiomaActual());
+  }
+
+  function traductorListo() {
+    var lista = document.querySelector('#google_translate_element2 select.goog-te-combo');
+    return lista && lista.options.length > 1;
+  }
+
+  function traducir() {
+    window.doGTranslate(original + '|' + pedido);
+    pedido = null;
+    caja.removeAttribute('aria-busy');
+  }
+
   function elegir(evento) {
     var boton = evento.target.closest('[data-idioma]');
     if (!boton || typeof window.doGTranslate !== 'function') {
       return false;
     }
-    window.doGTranslate(original + '|' + boton.dataset.idioma);
-    pintar(boton.dataset.idioma);
+    pedido = boton.dataset.idioma;
+    pintar(pedido);
+    if (traductorListo()) {
+      traducir();
+      return true;
+    }
+    caja.setAttribute('aria-busy', 'true');
+    cargarTraductor();
+    if (!espera) {
+      var limite = Date.now() + ESPERA;
+      espera = setInterval(function () {
+        if (traductorListo()) {
+          clearInterval(espera);
+          espera = null;
+          traducir();
+        }
+        else if (Date.now() > limite) {
+          desistir();
+        }
+      }, 100);
+    }
     return true;
   }
 
@@ -79,5 +143,23 @@
     caja.querySelector('.esn-idiomas__boton--principal').focus({ preventScroll: true });
   });
 
+  // Con el ratón encima o al llegar con el teclado se va descargando: al pulsar
+  // ya está casi listo.
+  [caja, lista].forEach(function (zona) {
+    if (!zona) {
+      return;
+    }
+    ['pointerover', 'focusin'].forEach(function (tipo) {
+      zona.addEventListener(tipo, function (evento) {
+        if (evento.target.closest('[data-idioma]')) {
+          cargarTraductor();
+        }
+      }, { passive: true });
+    });
+  });
+
   pintar(idiomaActual());
+  if (idiomaActual() !== original) {
+    cargarTraductor();
+  }
 })();
