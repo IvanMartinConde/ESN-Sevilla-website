@@ -1,0 +1,18 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_donde
+    - node.type.partner_nacional
+id: node.partner_nacional.field_descuento_donde
+field_name: field_descuento_donde
+entity_type: node
+bundle: partner_nacional
+label: 'Cómo se consigue'
+description: 'Solo si no hay código: «En su web», «En nuestra oficina».'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

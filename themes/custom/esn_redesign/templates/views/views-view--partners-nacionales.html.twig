@@ -1,0 +1,81 @@
+{#
+/**
+ * @file
+ * Descuentos nacionales (/descuentosnacionales): el mapa de España, con un
+ * objeto por descuento, y debajo la lista completa por grupos. Los datos salen
+ * de _esn_redesign_descuentos_nacionales() (esn_redesign.theme). Comparte el
+ * estilo y el JavaScript con los locales: css/locales.css y js/locales.js.
+ */
+#}
+{% import '@esn_redesign/views/views-view--partners-locales.html.twig' as pieza %}
+{% macro icono() %}
+  <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"/><path d="M10.5 3.6V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.1"/></g><path d="m2.8 8.6 3.4 3.4 7-7.6"/></svg>
+{% endmacro %}
+{% import _self as copia %}
+
+<div class="esn-locales esn-locales--espana">
+  <div class="esn-locales__cabecera">
+    <h1 class="esn-locales__titulo">Descuentos en toda España</h1>
+    <p>Toca un objeto del mapa para ver su descuento, o búscalo en <a href="#lista-descuentos">la lista</a>.</p>
+  </div>
+
+  {% if puntos %}
+    <div class="esn-locales__mapa" id="mapa-descuentos">
+      <div class="esn-locales__maqueta">
+        <picture>
+          <source media="(max-width: 980px)" srcset="{{ carpeta }}/espana-movil.webp" width="1300" height="964">
+          <img src="{{ carpeta }}/espana.webp" width="2400" height="1419" alt="Maqueta de España con un autobús, un tren, un avión y otros objetos, uno por descuento" fetchpriority="high">
+        </picture>
+        {% for d in puntos %}
+          <a class="esn-locales__punto{{ d.id == elegido ? ' is-elegido' }}" href="{{ d.url }}" data-ficha="ficha-{{ d.id }}" aria-label="{{ d.nombre }}: {{ d.corto }}" style="--x:{{ d.x }}%;--y:{{ d.y }}%;--xm:{{ d.xm }}%;--ym:{{ d.ym }}%">
+            <span class="esn-locales__globo">{{ d.corto }}<span class="esn-locales__nombre"> {{ d.nombre }}</span></span>
+          </a>
+        {% endfor %}
+      </div>
+      <div class="esn-locales__fichas" aria-live="polite">
+        {% for d in puntos %}
+          <article class="esn-locales__ficha" id="ficha-{{ d.id }}"{{ d.id == elegido ? '' : ' hidden' }}>
+            <h2>{{ d.nombre }}</h2>
+            <p class="esn-locales__resumen">{{ pieza.cifra(d) }}<span>{{ d.en }}</span></p>
+            {% if d.codigo %}
+              <p class="esn-locales__codigo">
+                <span>Código <b translate="no">{{ d.codigo }}</b></span>
+                <button type="button" class="esn-locales__copiar" data-codigo="{{ d.codigo }}">{{ copia.icono() }}<span>Copiar</span><span class="visually-hidden"> el código de {{ d.nombre }}</span></button>
+              </p>
+            {% elseif d.donde and d.donde != 'En su web' %}{# eso ya lo dice el botón #}
+              <p class="esn-locales__direccion">{{ d.donde }}</p>
+            {% endif %}
+            <p class="esn-locales__acciones">
+              {% if d.enlace %}
+                <a class="esn-locales__boton" href="{{ d.enlace }}" target="_blank" rel="noopener noreferrer">Ir a su web<span class="visually-hidden">: {{ d.nombre }}</span></a>
+              {% endif %}
+              <a class="esn-locales__enlace" href="{{ d.url }}">Ver condiciones<span class="visually-hidden"> de {{ d.nombre }}</span></a>
+            </p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="esn-locales__lista" id="lista-descuentos">
+    {% for grupo in grupos %}
+      <section>
+        <h2>{{ grupo.nombre }}</h2>
+        <ul>
+          {% for d in grupo.descuentos %}
+            <li>
+              {{ pieza.cifra(d) }}
+              <span class="esn-locales__quien"><a href="{{ d.url }}">{{ d.nombre }}</a> {{ d.en }}</span>
+              {% if d.codigo %}
+                <button type="button" class="esn-locales__copiar esn-locales__copiar--lista" data-codigo="{{ d.codigo }}"><span class="visually-hidden">Copiar el código de {{ d.nombre }}: </span><span translate="no">{{ d.codigo }}</span>{{ copia.icono() }}</button>
+              {% elseif d.donde %}
+                <span class="esn-locales__sitio">{{ d.donde }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </div>
+  <p class="visually-hidden" role="status" data-copiado></p>
+</div>

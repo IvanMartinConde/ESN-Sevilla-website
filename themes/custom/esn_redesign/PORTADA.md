@@ -479,6 +479,23 @@ completa por grupos. Sale de la vista «partners_locales».
 - En producción, si no se importa la base de datos local, pasar
   `/update.php` (crea las casillas nuevas y rellena los locales).
 
+### Descuentos nacionales (`/descuentosnacionales`)
+
+El mapa de España con un objeto por descuento (el autobús, el avión…), la ficha
+del elegido y la lista por grupos. Sale de la vista «partners_nacionales».
+
+- Plantilla `templates/views/views-view--partners-nacionales.html.twig` y datos
+  en `_esn_redesign_descuentos_nacionales()`. El estilo y el JavaScript son los
+  de los locales (`css/locales.css`, `js/locales.js`).
+- En cada descuento nacional, además de las tres casillas de siempre: «Grupo»,
+  «Código» (sale con un botón para copiarlo), «Cómo se consigue» (si no hay
+  código), «Su web» y «Objeto del mapa».
+- Al entrar sale elegido el primer destacado de la lista.
+- Los objetos van dentro de la imagen (`images/mapa/espana*.webp`), y su sitio no
+  significa nada. Si un objeto se queda sin descuento, sigue en el dibujo, pero
+  sin globo. Para añadir o quitar uno: `herramientas/maqueta/espana.html`, copiar
+  los sitios a `images/mapa/espana.json` y poner el objeto en la casilla.
+
 ## Página ESNcard (`/esncard`)
 
 Archivo: `bloques/pagina-esncard.html`. No es un bloque: es el cuerpo de la

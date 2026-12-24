@@ -25,6 +25,10 @@ function esn_redesign_preprocess_views_view(array &$variables) {
     _esn_redesign_descuentos_locales($variables);
     return;
   }
+  if ($variables['view']->id() === 'partners_nacionales') {
+    _esn_redesign_descuentos_nacionales($variables);
+    return;
+  }
   if ($variables['view']->id() !== 'mapa') {
     return;
   }
@@ -314,17 +318,69 @@ function _esn_redesign_descuentos_locales(array &$variables) {
   $lejos = array_column($variables['puntos'], 'lejos', 'id');
   $variables['elegido'] = $lejos ? array_search(min($lejos), $lejos) : NULL;
 
-  // Los grupos, en el orden de la casilla; dentro, primero los del mapa.
-  $nombres = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_descuento_grupo');
+  $variables['grupos'] = _esn_redesign_descuentos_grupos($grupos, 'field_descuento_grupo');
+  $variables['#cache']['tags'][] = 'node_list:partners';
+}
+
+/**
+ * Descuentos nacionales (vista «partners_nacionales»): los objetos del mapa de
+ * España y la lista por grupos. Plantilla:
+ * views-view--partners-nacionales.html.twig.
+ *
+ * Cada descuento es un objeto del mapa (casilla «Objeto del mapa»);
+ * images/mapa/espana.json dice dónde va el globo de cada uno.
+ */
+function _esn_redesign_descuentos_nacionales(array &$variables) {
+  $carpeta = \Drupal::service('extension.list.theme')->getPath('esn_redesign') . '/images/mapa';
+  $sitios = json_decode(file_get_contents(DRUPAL_ROOT . "/$carpeta/espana.json"), TRUE);
+  $variables['carpeta'] = base_path() . $carpeta;
+  $grupos = [];
+
+  foreach ($variables['view']->result as $fila) {
+    $nodo = $fila->_entity;
+    // Sin el módulo esn_descuentos no hay casillas ni nada que enseñar.
+    if (!$nodo instanceof Node || !$nodo->hasField('field_descuento_objeto')) {
+      continue;
+    }
+    $descuento = _esn_redesign_descuento($nodo);
+    $descuento['destacado'] = (bool) $nodo->get('field_descuento_destacado')->value;
+    $descuento['codigo'] = trim($nodo->get('field_descuento_codigo')->value ?? '');
+    $descuento['donde'] = $nodo->get('field_descuento_donde')->value;
+    $descuento['enlace'] = $nodo->get('field_descuento_enlace')->isEmpty() ? '' : $nodo->get('field_descuento_enlace')->first()->getUrl()->toString();
+
+    // Cada objeto es de uno solo: si se repite, el segundo sale en la lista.
+    $objeto = $nodo->get('field_descuento_objeto')->value;
+    if ($descuento['corto'] !== '' && isset($sitios[$objeto])) {
+      $descuento += $sitios[$objeto];
+      unset($sitios[$objeto]);
+    }
+    $grupos[$nodo->get('field_descuento_tema')->value ?: 'otros'][] = $descuento;
+  }
+
+  $variables['grupos'] = _esn_redesign_descuentos_grupos($grupos, 'field_descuento_tema');
+  // En el orden de la lista, para quien va con el teclado.
+  $variables['puntos'] = array_values(array_filter(array_merge([], ...array_column($variables['grupos'], 'descuentos')), fn($d) => isset($d['x'])));
+  // Al entrar sale el primer destacado.
+  $destacados = array_filter($variables['puntos'], fn($d) => $d['destacado']) ?: $variables['puntos'];
+  $variables['elegido'] = reset($destacados)['id'] ?? NULL;
+  $variables['#cache']['tags'][] = 'node_list:partner_nacional';
+}
+
+/**
+ * Los grupos de la lista, en el orden de su casilla; dentro, primero los que
+ * salen en el mapa. Los que no tienen grupo van al final.
+ */
+function _esn_redesign_descuentos_grupos(array $grupos, $casilla) {
+  $nombres = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', $casilla);
   $nombres = ($nombres ? $nombres->getSetting('allowed_values') : []) + ['otros' => 'Otros descuentos'];
-  $variables['grupos'] = [];
+  $lista = [];
   foreach ($nombres as $clave => $nombre) {
     if (!empty($grupos[$clave])) {
       usort($grupos[$clave], fn($a, $b) => [!isset($a['x']), mb_strtolower($a['nombre'])] <=> [!isset($b['x']), mb_strtolower($b['nombre'])]);
-      $variables['grupos'][] = ['nombre' => $nombre, 'descuentos' => $grupos[$clave]];
+      $lista[] = ['nombre' => $nombre, 'descuentos' => $grupos[$clave]];
     }
   }
-  $variables['#cache']['tags'][] = 'node_list:partners';
+  return $lista;
 }
 
 /**

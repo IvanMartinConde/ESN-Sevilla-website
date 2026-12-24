@@ -1,0 +1,22 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_enlace
+    - node.type.partner_nacional
+  module:
+    - link
+id: node.partner_nacional.field_descuento_enlace
+field_name: field_descuento_enlace
+entity_type: node
+bundle: partner_nacional
+label: 'Su web'
+description: 'Adónde lleva el botón «Ir a su web». Si el descuento va con un enlace especial, ese.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

@@ -3,8 +3,8 @@
 /**
  * @file
  * Lo que se hace al activar el módulo: colocar las casillas en los formularios,
- * destacar los primeros descuentos, rellenar el mapa de los locales y apagar el
- * bloque de las banderas.
+ * destacar los primeros descuentos, rellenar los mapas de los locales y de los
+ * nacionales y apagar el bloque de las banderas.
  */
 
 use Drupal\Component\Serialization\Yaml;
@@ -33,7 +33,7 @@ function esn_descuentos_install($is_syncing) {
     ['partners', 'Acuario de Sevilla', '10 %', 'En la taquilla'],
     ['partners', 'Gitana Loca', '10 %', 'De domingo a miércoles'],
     ['partners', 'PANDORA', '15 %', 'En todas las entradas'],
-    ['partner_nacional', 'ALSA', '15 %', 'Viajes dentro de España'],
+    ['partner_nacional', 'ALSA', '15 %', 'Viajes en bus dentro de España'],
     ['partner_nacional', 'AVIS', '15 %', 'Alquiler de coches'],
     ['partner_nacional', 'DHL', '30 %', 'En todos los envíos'],
     ['partner_internacional', 'FlixBus', '10 %', 'Con tu código personal'],
@@ -62,28 +62,44 @@ function esn_descuentos_install($is_syncing) {
   }
 
   _esn_descuentos_locales();
+  _esn_descuentos_nacionales();
 }
 
 /**
  * Añade el mapa y los grupos de los descuentos locales.
  */
 function esn_descuentos_update_9001() {
+  _esn_descuentos_crear('partners', ['grupo', 'donde', 'enlace', 'mapa']);
+  _esn_descuentos_locales();
+}
+
+/**
+ * Añade el código, el grupo y el objeto del mapa de los descuentos nacionales.
+ */
+function esn_descuentos_update_9002() {
+  _esn_descuentos_crear('partner_nacional', ['tema', 'codigo', 'donde', 'enlace', 'objeto']);
+  _esn_descuentos_nacionales();
+}
+
+/**
+ * Crea las casillas que falten en un tipo de descuento (config/install).
+ */
+function _esn_descuentos_crear($tipo, array $campos) {
   $carpeta = \Drupal::service('extension.list.module')->getPath('esn_descuentos') . '/config/install/';
   $almacen = \Drupal::entityTypeManager();
-  foreach (['grupo', 'donde', 'enlace', 'mapa'] as $campo) {
+  foreach ($campos as $campo) {
     $campo = 'field_descuento_' . $campo;
     if (!FieldStorageConfig::loadByName('node', $campo)) {
       $almacen->getStorage('field_storage_config')
         ->createFromStorageRecord(Yaml::decode(file_get_contents($carpeta . "field.storage.node.$campo.yml")))
         ->save();
     }
-    if (!FieldConfig::loadByName('node', 'partners', $campo)) {
+    if (!FieldConfig::loadByName('node', $tipo, $campo)) {
       $almacen->getStorage('field_config')
-        ->createFromStorageRecord(Yaml::decode(file_get_contents($carpeta . "field.field.node.partners.$campo.yml")))
+        ->createFromStorageRecord(Yaml::decode(file_get_contents($carpeta . "field.field.node.$tipo.$campo.yml")))
         ->save();
     }
   }
-  _esn_descuentos_locales();
 }
 
 /**
@@ -123,12 +139,49 @@ function _esn_descuentos_locales() {
     'Connectivity' => ['10 %', 'Tu eSIM para el móvil', 'compras', 'Por internet', NULL],
     'Lobster' => ['SIM', 'Tarifas de móvil y fibra', 'compras', 'En nuestra oficina', NULL],
   ];
-  foreach (\Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'partners']) as $nodo) {
-    $datos = $locales[trim($nodo->label())] ?? NULL;
+  _esn_descuentos_rellenar('partners', ['corto', 'en', 'grupo', 'donde', 'mapa', 'enlace'], $locales);
+}
+
+/**
+ * Coloca las casillas de los nacionales y rellena los que ya hay.
+ */
+function _esn_descuentos_nacionales() {
+  \Drupal::service('entity_display.repository')->getFormDisplay('node', 'partner_nacional')
+    ->setComponent('field_descuento_tema', ['type' => 'options_select', 'weight' => 16])
+    ->setComponent('field_descuento_codigo', ['type' => 'string_textfield', 'weight' => 17])
+    ->setComponent('field_descuento_donde', ['type' => 'string_textfield', 'weight' => 18])
+    ->setComponent('field_descuento_enlace', ['type' => 'link_default', 'weight' => 19])
+    ->setComponent('field_descuento_objeto', ['type' => 'options_select', 'weight' => 20])
+    ->save();
+
+  // Título => número, en qué, grupo, objeto, su web, código, cómo se consigue.
+  // Los códigos y los enlaces son los que ya ponía en la página de cada uno.
+  $nacionales = [
+    'AIRHELP' => ['Hasta 600 €', 'Si tu vuelo se retrasa o se cancela', 'viajar', 'avion', 'https://www.airhelp.com/es/?utm_medium=affiliate&utm_source=pap&utm_campaign=ESNSPAIN&a_aid=ESNSPAIN', NULL, 'En su web'],
+    'ALSA' => ['15 %', 'Viajes en bus dentro de España', 'viajar', 'autobus', 'https://www.alsa.es/', 'ESN26'],
+    'AVIS' => ['15 %', 'Alquiler de coches', 'viajar', 'coche', 'https://www.avis.es/ofertas-alquiler-coches/colaboradores/otros/ESN', NULL, 'En su web'],
+    'BUDGET' => ['15 %', 'Coches y furgonetas', 'viajar', 'furgoneta', 'http://www.budget.es/socios/ESN', NULL, 'En su web'],
+    'OMIO' => ['5 %', 'Trenes, buses y aviones', 'viajar', 'tren', 'https://omio.sjv.io/DmvMd', NULL, 'En ESNcard.org'],
+    'Erasmus Play' => ['Gratis', 'Ayuda para encontrar alojamiento', 'instalarte', 'casa', 'https://erasmusplay.com/en?utm_source=affiliate&utm_medium=esnspain&utm_campaign=2026', NULL, 'En su web'],
+    'Lobster' => ['SIM', 'Tarifas de móvil y fibra', 'instalarte', 'movil', 'https://www.lobster.es/es/tarifas-prepago/', NULL, 'En nuestra oficina'],
+    'N26' => ['20 €', 'Al abrir tu cuenta y hacer el primer pago', 'instalarte', 'tarjeta', 'https://n26.com/es-es/affiliate-esnspain', 'ESNESPAÑAN26'],
+    'DHL' => ['30 %', 'En todos los envíos', 'enviar', 'camion', 'https://enviar.es.parcel.dhl.com/shipping?utm_source=ESN&utm_medium=landing&utm_campaign=ESN', 'ESNSPAIN'],
+    'Eurosender' => ['10 %', 'Maletas, paquetes y mudanzas', 'enviar', 'maleta', 'https://www.eurosender.com', NULL, 'En su web'],
+    'Langoo' => ['10 %', 'Preparar el examen DELE', 'estudiar', 'libros', 'https://www.langoo.io/registro?utm_source=Affiliate+ESN&utm_medium=ESN+Platform&utm_campaign=ESN10', 'ESN10'],
+  ];
+  _esn_descuentos_rellenar('partner_nacional', ['corto', 'en', 'tema', 'objeto', 'enlace', 'codigo', 'donde'], $nacionales);
+}
+
+/**
+ * Rellena las casillas vacías de los descuentos de un tipo, por su título.
+ */
+function _esn_descuentos_rellenar($tipo, array $campos, array $descuentos) {
+  foreach (\Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => $tipo]) as $nodo) {
+    $datos = $descuentos[trim($nodo->label())] ?? NULL;
     if (!$datos) {
       continue;
     }
-    foreach (['corto', 'en', 'grupo', 'donde', 'mapa', 'enlace'] as $i => $campo) {
+    foreach ($campos as $i => $campo) {
       $campo = "field_descuento_$campo";
       if (isset($datos[$i]) && $nodo->get($campo)->isEmpty()) {
         $nodo->set($campo, $datos[$i]);

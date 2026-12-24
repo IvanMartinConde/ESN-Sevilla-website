@@ -1,11 +1,47 @@
 /**
  * @file
- * Descuentos locales (views-view--partners-locales.html.twig): al pulsar un
+ * Descuentos locales y nacionales (views-view--partners-*.html.twig): al pulsar un
  * punto de la maqueta, o «Ver en el mapa» en la lista, sale su ficha. Sin
  * JavaScript, cada punto lleva a la página de su descuento.
  */
 (function () {
   'use strict';
+
+  // Copiar el código de un descuento. Sin permiso para el portapapeles (o sin
+  // https) se copia a la antigua, con una caja de texto escondida.
+  var aviso = document.querySelector('[data-copiado]');
+  var reloj;
+
+  function copiarAntiguo(texto, boton) {
+    var caja = document.createElement('textarea');
+    caja.value = texto;
+    caja.readOnly = true;
+    caja.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(caja);
+    caja.select();
+    var bien = document.execCommand('copy');
+    caja.remove();
+    boton.focus({ preventScroll: true });
+    return bien ? Promise.resolve() : Promise.reject();
+  }
+
+  document.querySelectorAll('.esn-locales__copiar').forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      var codigo = boton.dataset.codigo;
+      var copia = navigator.clipboard ? navigator.clipboard.writeText(codigo) : Promise.reject();
+      copia.catch(function () { return copiarAntiguo(codigo, boton); }).then(function () {
+        document.querySelectorAll('.is-copiado').forEach(function (b) { b.classList.remove('is-copiado'); });
+        boton.classList.add('is-copiado');
+        aviso.textContent = 'Código ' + codigo + ' copiado';
+        clearTimeout(reloj);
+        reloj = setTimeout(function () {
+          boton.classList.remove('is-copiado');
+          aviso.textContent = '';
+        }, 2000);
+      }, function () {});
+    });
+  });
+
   var mapa = document.querySelector('.esn-locales__mapa');
   if (!mapa) { return; }
 
