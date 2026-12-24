@@ -1,0 +1,5 @@
+esn_viajes.listas:
+  title: 'Listas de espera'
+  route_name: esn_viajes.listas
+  base_route: system.admin_content
+  weight: 20

@@ -183,6 +183,11 @@
   transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease;
 }
 
+.esn-viaje .esn-viaje__boton--espera {
+  background: var(--white);
+  box-shadow: inset 0 0 0 2px var(--esn-dark-blue);
+}
+
 .esn-viaje .esn-viaje__fotos {
   min-height: 44px;
   margin: 0;
@@ -208,7 +213,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .esn-viaje .esn-viaje__boton:hover {
+  .esn-viaje .esn-viaje__boton--espera:hover {
+    background: #eef0fb;
+  }
+
+  .esn-viaje .esn-viaje__boton:not(.esn-viaje__boton--espera):hover {
     background: #ffa31a;
   }
 
@@ -383,5 +392,217 @@
   .esn-viaje__talon .esn-varios-dias,
   .esn-viaje--proximo .esn-viaje__talon .esn-varios-dias {
     font-size: 2.6rem;
+  }
+}
+
+/* ---------- Lista de espera ----------
+   Es una página (módulo esn_viajes) que js/eventos.js abre en una ventana. */
+.esn-lista-espera {
+  box-sizing: border-box;
+  max-width: 460px;
+  font-family: var(--font-base);
+  color: #0f172a;
+}
+
+/* La página suelta, sin JavaScript. */
+#content .esn-lista-espera {
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.esn-ventana {
+  box-sizing: border-box;
+  width: min(500px, 100% - 28px);
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 1.8rem 1.6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 20px;
+  background: var(--white);
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.18s ease, transform 0.18s ease, overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+}
+
+.esn-ventana[open] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.22s cubic-bezier(0.23, 1, 0.32, 1), transform 0.22s cubic-bezier(0.23, 1, 0.32, 1), overlay 0.22s allow-discrete, display 0.22s allow-discrete;
+}
+
+@starting-style {
+  .esn-ventana[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.esn-ventana::backdrop {
+  background: rgba(20, 22, 70, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esn-ventana,
+  .esn-ventana[open] {
+    transform: none;
+  }
+}
+
+.esn-ventana .esn-lista-espera {
+  max-width: none;
+}
+
+.esn-lista-espera .esn-lista-espera__titulo {
+  margin: 0;
+  font: 900 1.75rem/1.15 var(--font-base);
+  letter-spacing: -0.02em;
+  color: var(--esn-dark-blue);
+  text-align: left;
+  text-wrap: balance;
+}
+
+.esn-lista-espera .esn-lista-espera__titulo:focus {
+  outline: none; /* solo recibe el foco para que se lea */
+}
+
+.esn-lista-espera .esn-lista-espera__texto {
+  margin: 0.6rem 0 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.esn-lista-espera .form-item {
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.esn-lista-espera label {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font: 700 1rem/1.4 var(--font-base);
+  color: inherit;
+}
+
+.esn-lista-espera .form-text,
+.esn-lista-espera .form-email {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 48px;
+  margin: 0.35rem 0 0;
+  padding: 0 0.9rem;
+  border: 1.5px solid #6b7796;
+  border-radius: 12px;
+  background: var(--white);
+  font: 400 1.05rem var(--font-base);
+  color: #0f172a;
+}
+
+.esn-lista-espera .form-text:focus-visible,
+.esn-lista-espera .form-email:focus-visible,
+.esn-lista-espera .form-checkbox:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 1px;
+}
+
+.esn-lista-espera .form-text.error,
+.esn-lista-espera .form-email.error {
+  border-color: #b3261e;
+}
+
+.esn-lista-espera .form-type-checkbox {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+
+.esn-lista-espera .form-checkbox {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--esn-dark-blue);
+}
+
+.esn-lista-espera .form-type-checkbox label {
+  font-weight: 400;
+}
+
+.esn-lista-espera a {
+  color: var(--esn-dark-blue);
+  text-decoration: underline;
+  border: 0;
+}
+
+.esn-lista-espera__error {
+  margin: 0 0 1.1rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: #fdecea;
+  box-shadow: none;
+  font: 400 1rem/1.45 var(--font-base);
+  color: #8c1d18;
+}
+
+.esn-lista-espera__error p {
+  margin: 0;
+}
+
+.esn-lista-espera .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.3rem;
+  align-items: center;
+  margin: 1.3rem 0 0;
+}
+
+.esn-lista-espera .form-actions .form-submit {
+  min-height: 48px;
+  margin: 0 !important; /* el tema base le pone 10px a la derecha */
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--esn-orange);
+  box-shadow: none;
+  font: 700 1.05rem var(--font-base);
+  color: var(--esn-dark-blue);
+  text-shadow: none;
+  cursor: pointer;
+}
+
+.esn-lista-espera .form-submit:focus-visible,
+.esn-lista-espera a:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+.esn-lista-espera .form-submit[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.esn-lista-espera .esn-lista-espera__volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-lista-espera .form-submit:hover {
+    background: #ffa31a;
+  }
+}
+
+@media (max-width: 768px) {
+  .esn-lista-espera .form-actions .form-submit {
+    width: 100%;
   }
 }

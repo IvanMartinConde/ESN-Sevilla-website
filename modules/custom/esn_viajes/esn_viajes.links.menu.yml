@@ -1,0 +1,5 @@
+esn_viajes.listas:
+  title: 'Listas de espera'
+  description: 'Quién se ha apuntado a los viajes agotados.'
+  parent: system.admin_content
+  route_name: esn_viajes.listas

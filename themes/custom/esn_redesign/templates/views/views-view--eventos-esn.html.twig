@@ -29,10 +29,12 @@
           <p class="esn-viaje__estado esn-viaje__estado--venta">Entradas próximamente</p>
         {% endif %}
         {% set comprar = evento.enlace and not evento.agotado %}
-        {% if comprar or evento.galeria %}
+        {% if comprar or evento.espera or evento.galeria %}
           <div class="esn-viaje__acciones">
             {% if comprar %}
               <a class="esn-viaje__boton" href="{{ evento.enlace }}">Comprar entrada<span class="visually-hidden"> para {{ evento.titulo }}</span></a>
+            {% elseif evento.espera %}
+              <a class="esn-viaje__boton esn-viaje__boton--espera" href="{{ evento.espera }}" rel="nofollow">Lista de espera<span class="visually-hidden"> para {{ evento.titulo }}</span></a>
             {% endif %}
             {% if evento.galeria %}
               <button class="esn-viaje__fotos" type="button" aria-haspopup="dialog" data-galeria="{{ evento.galeria }}" data-nombre="{{ evento.titulo }}">Ver fotos<span class="visually-hidden"> de {{ evento.titulo }}</span></button>

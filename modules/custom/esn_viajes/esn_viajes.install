@@ -3,11 +3,47 @@
 /**
  * @file
  * Al activar el módulo: coloca las casillas nuevas en el formulario de los
- * eventos y crea los viajes del segundo cuatrimestre.
+ * eventos y crea los viajes del segundo cuatrimestre. También, la tabla de las
+ * listas de espera.
  */
 
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\node\Entity\Node;
+
+/**
+ * Implements hook_schema().
+ */
+function esn_viajes_schema() {
+  return [
+    'esn_viajes_espera' => [
+      'description' => 'Listas de espera de los viajes agotados.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'nid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'nombre' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE],
+        'correo' => ['type' => 'varchar_ascii', 'length' => 254, 'not null' => TRUE],
+        'apuntado' => ['type' => 'int', 'not null' => TRUE],
+        'avisado' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      // Una vez por correo y viaje.
+      'unique keys' => ['viaje_correo' => ['nid', 'correo']],
+    ],
+  ];
+}
+
+/**
+ * Listas de espera, donde el módulo ya estaba activado.
+ */
+function esn_viajes_update_9001() {
+  $esquema = \Drupal::database()->schema();
+  if (!$esquema->tableExists('esn_viajes_espera')) {
+    $esquema->createTable('esn_viajes_espera', esn_viajes_schema()['esn_viajes_espera']);
+  }
+  \Drupal::configFactory()->getEditable('field.field.node.evento.field_agotado')
+    ->set('description', 'Márcalo cuando no queden plazas: en lugar de «Comprar entrada» sale «Lista de espera».')
+    ->save();
+}
 
 /**
  * Implements hook_install().

@@ -2,13 +2,23 @@
 
 /**
  * @file
- * Viajes de ESN Sevilla: ayuda en el formulario de los eventos.
+ * Viajes de ESN Sevilla: ayuda en el formulario de los eventos y listas de
+ * espera de los viajes agotados.
  *
  * La página y los botones los pinta el tema (esn_redesign, plantilla
  * views-view--eventos-esn.html.twig).
  */
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Link;
+use Drupal\Core\Url;
+use Drupal\node\Entity\Node;
+use Drupal\node\NodeInterface;
+
+/**
+ * Días que se guarda una lista de espera después del viaje.
+ */
+const ESN_VIAJES_DIAS_LISTA = 30;
 
 /**
  * Implements hook_form_BASE_FORM_ID_alter() for node_form.
@@ -21,4 +31,80 @@ function esn_viajes_form_node_form_alter(array &$form, FormStateInterface $form_
     '#markup' => '<p><strong>Déjalo vacío hasta que salgan las entradas.</strong> Mientras tanto se verá «Entradas próximamente». Al pegar aquí el enlace, el botón cambia solo a «Comprar entrada».</p>',
     '#weight' => -10,
   ];
+
+  $node = $form_state->getFormObject()->getEntity();
+  $lista = Url::fromRoute('esn_viajes.listas');
+  if (isset($form['field_agotado']) && !$node->isNew() && $lista->access()) {
+    $lista = Link::createFromRoute('Ver la lista de espera (' . count(esn_viajes_apuntados($node->id())) . ')', 'esn_viajes.lista', ['node' => $node->id()]);
+    $form['field_agotado']['lista'] = ['#type' => 'item', 'enlace' => $lista->toRenderable(), '#weight' => 10];
+  }
+}
+
+/**
+ * El primer y el último día de un viaje, en hora de Sevilla.
+ *
+ * @return \DateTimeImmutable[]
+ *   Salida y vuelta, o vacío si no tiene fecha.
+ */
+function esn_viajes_dias(NodeInterface $node) {
+  if (!$node->hasField('field_fecha_del_evento') || $node->get('field_fecha_del_evento')->isEmpty()) {
+    return [];
+  }
+  $zona = new \DateTimeZone('Europe/Madrid');
+  $salida = (new \DateTimeImmutable($node->get('field_fecha_del_evento')->value, new \DateTimeZone('UTC')))
+    ->setTimezone($zona)
+    ->setTime(0, 0);
+  $vuelta = $node->hasField('field_fecha_fin') ? $node->get('field_fecha_fin')->value : NULL;
+  return [$salida, max($salida, $vuelta ? new \DateTimeImmutable($vuelta, $zona) : $salida)];
+}
+
+/**
+ * Quién está en la lista de espera de un viaje, por orden de llegada.
+ */
+function esn_viajes_apuntados($nid) {
+  return \Drupal::database()->select('esn_viajes_espera', 'e')
+    ->fields('e')
+    ->condition('nid', $nid)
+    ->orderBy('id')
+    ->execute()
+    ->fetchAllAssoc('id');
+}
+
+/**
+ * Implements hook_cron().
+ *
+ * Borra las listas de los viajes que acabaron hace más de 30 días.
+ */
+function esn_viajes_cron() {
+  $limite = new \DateTimeImmutable('today -' . ESN_VIAJES_DIAS_LISTA . ' days', new \DateTimeZone('Europe/Madrid'));
+  $nids = \Drupal::database()->query('SELECT DISTINCT nid FROM {esn_viajes_espera}')->fetchCol();
+  foreach ($nids as $nid) {
+    $node = Node::load($nid);
+    $dias = $node ? esn_viajes_dias($node) : [];
+    if (!$dias || $dias[1] < $limite) {
+      \Drupal::database()->delete('esn_viajes_espera')->condition('nid', $nid)->execute();
+    }
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_delete() for node.
+ */
+function esn_viajes_node_delete(NodeInterface $node) {
+  if ($node->bundle() === 'evento') {
+    \Drupal::database()->delete('esn_viajes_espera')->condition('nid', $node->id())->execute();
+  }
+}
+
+/**
+ * Implements hook_honeypot_form_protections_alter().
+ *
+ * En la lista de espera se queda solo la casilla trampa: la espera de unos
+ * segundos falla con quien rellena solo el formulario, y castiga a todos los
+ * que comparten conexión.
+ */
+function esn_viajes_honeypot_form_protections_alter(array &$options, array $form) {
+  if (($form['#form_id'] ?? '') === 'esn_viajes_espera') {
+    $options = array_diff($options, ['time_restriction']);
+  }
 }

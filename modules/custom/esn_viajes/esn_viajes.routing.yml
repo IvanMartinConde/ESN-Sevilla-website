@@ -1,0 +1,51 @@
+esn_viajes.espera:
+  path: '/evento/{node}/lista-de-espera'
+  defaults:
+    _form: '\Drupal\esn_viajes\Form\Espera'
+    _title_callback: '\Drupal\esn_viajes\Form\Espera::titulo'
+  requirements:
+    _custom_access: '\Drupal\esn_viajes\Form\Espera::acceso'
+    node: \d+
+  options: &evento
+    parameters:
+      node:
+        type: entity:node
+
+esn_viajes.listas:
+  path: '/admin/content/listas-de-espera'
+  defaults:
+    _controller: '\Drupal\esn_viajes\Controller\Listas::todas'
+    _title: 'Listas de espera'
+  requirements:
+    _permission: 'ver listas de espera'
+
+esn_viajes.lista:
+  path: '/admin/content/listas-de-espera/{node}'
+  defaults:
+    _form: '\Drupal\esn_viajes\Form\Lista'
+    _title: 'Lista de espera'
+  requirements:
+    _permission: 'ver listas de espera'
+    node: \d+
+  options: *evento
+
+esn_viajes.lista_csv:
+  path: '/admin/content/listas-de-espera/{node}/descargar'
+  defaults:
+    _controller: '\Drupal\esn_viajes\Controller\Listas::descargar'
+    _title: 'Descargar la lista de espera'
+  requirements:
+    _permission: 'ver listas de espera'
+    node: \d+
+  options: *evento
+
+esn_viajes.lista_quitar:
+  path: '/admin/content/listas-de-espera/{node}/quitar/{persona}'
+  defaults:
+    _form: '\Drupal\esn_viajes\Form\Quitar'
+    _title: 'Quitar de la lista de espera'
+  requirements:
+    _permission: 'ver listas de espera'
+    node: \d+
+    persona: \d+
+  options: *evento

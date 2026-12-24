@@ -9,7 +9,7 @@ field_name: field_agotado
 entity_type: node
 bundle: evento
 label: 'Agotado'
-description: 'Márcalo cuando no queden plazas: se quita el botón de compra.'
+description: 'Márcalo cuando no queden plazas: en lugar de «Comprar entrada» sale «Lista de espera».'
 required: false
 translatable: false
 default_value: 

@@ -377,7 +377,7 @@ Lo que se hace en Drupal con cada viaje:
 - **Cuando salgan las entradas**, pegar el enlace de compra en **Enlace
   EventUp**. Hasta entonces sale «Entradas próximamente»; al pegarlo, aparece
   el botón «Comprar entrada».
-- **Agotado**: quita el botón de compra.
+- **Agotado**: en lugar del botón de compra sale **Lista de espera**.
 - **Día de vuelta**: solo si dura más de un día («12–14»).
 - **Fecha por confirmar**: lo que se lee en lugar de la fecha («A finales de
   mayo»). La fecha del evento solo sirve entonces para ordenarlo. Al saber el
@@ -387,6 +387,22 @@ Lo que se hace en Drupal con cada viaje:
   `images/viajes/galeria/` y a la lista del campo `field_galeria`.
 
 Los viajes pasados desaparecen solos al día siguiente.
+
+### Lista de espera
+
+- El botón sale solo al marcar «Agotado» y se quita al desmarcarlo o cuando ya ha
+  salido el viaje. Pide nombre y correo, y cada correo se apunta una sola vez por
+  viaje.
+- Las listas están en **Contenido → Listas de espera** (y en el formulario de
+  cada viaje, junto a «Agotado»). Se puede marcar a quién se ha avisado, quitar a
+  alguien y descargarla para Excel. La web no escribe a nadie por su cuenta.
+- Las ven los administradores. Para que las vea otro rol: **Usuarios → Permisos →
+  «Ver las listas de espera de los viajes»**.
+- Cada lista se borra sola 30 días después del viaje (con el cron de Drupal).
+- **Antes de publicarlo**, comprobar que la política de privacidad menciona estos
+  datos: nombre y correo, para avisar de plazas libres, 30 días.
+- Si `esn_viajes` ya estaba activado de antes, ejecutar `/update.php` para crear
+  la tabla. Al activarlo por primera vez no hace falta.
 
 ## Página ESNcard (`/esncard`)
 
