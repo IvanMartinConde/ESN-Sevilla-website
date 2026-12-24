@@ -82,8 +82,9 @@
   var cara = hero.querySelector('.esn-tarjeta__cara');
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // El canto: láminas doradas apiladas, para que tenga grosor.
-  for (var i = 8; i > 0; i--) {
+  // El canto: láminas doradas apiladas, para que tenga grosor. Cada una cuesta
+  // al mover la tarjeta, y con cuatro no se ven huecos.
+  for (var i = 8; i > 0; i -= 2) {
     var canto = document.createElement('span');
     canto.className = 'esn-tarjeta__canto';
     canto.style.transform = 'translateZ(' + (-i) + 'px)';
@@ -99,7 +100,6 @@
   var nacar = lamina('nacar', dibujo);
   var estrellas = lamina('estrellas', dibujo).appendChild(document.createElement('i'));
   var luz = lamina('luz', cara);
-  var brillo = lamina('brillo', cara);
 
   // Postura de reposo, y muelle sin rebote hacia la que toque.
   var REPOSO = {x: 7, y: -17};
@@ -118,7 +118,6 @@
     nacar.style.transform = 'translateX(' + (paso * 0.45).toFixed(2) + '%)';
     estrellas.style.transform = 'translateX(' + (-paso * 0.8).toFixed(2) + '%)';
     luz.style.transform = 'translateX(' + (paso * 1.05).toFixed(2) + '%)';
-    brillo.style.transform = 'translateX(' + (paso * 1.05 + 6).toFixed(2) + '%)';
   }
   function cuadro(t) {
     var dt = Math.min(0.032, antes ? (t - antes) / 1000 : 0.016);

@@ -361,14 +361,12 @@ body:has(.esn-idiomas:not([data-actual="es"], [aria-busy])) .esn-tarjeta__idioma
   background: repeating-linear-gradient(115deg, #ff5fa2 0, #ffc34d 4%, #5fe08f 8%, #43c1ff 12%, #a884ff 16%, #ff5fa2 20%);
 }
 
+/* Sin mix-blend-mode: cada capa mezclada cuesta mucho en equipos sin buena
+   gráfica, y la luz se ve igual así. */
 .esn-tarjeta__foil--luz {
-  mix-blend-mode: soft-light;
-  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.95) 49%, #fff 50%, rgba(255, 255, 255, 0.95) 51%, transparent 60%);
-}
-
-.esn-tarjeta__foil--brillo {
-  mix-blend-mode: screen;
-  background: linear-gradient(115deg, transparent 44%, rgba(255, 226, 160, 0.5) 50%, transparent 56%);
+  background:
+    linear-gradient(115deg, transparent 48%, rgba(255, 232, 178, 0.3) 54%, transparent 60%),
+    linear-gradient(115deg, transparent 40%, rgba(255, 252, 244, 0.3) 50%, transparent 60%);
 }
 
 /* Formulario: el oro se va aclarando hasta el blanco del resto de la página. */
