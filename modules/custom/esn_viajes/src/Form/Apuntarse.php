@@ -80,7 +80,10 @@ abstract class Apuntarse extends FormBase {
       '#type' => 'html_tag',
       '#tag' => 'h1',
       '#value' => htmlspecialchars($hecho ? $textos['hecho_titulo'] : $textos['titulo']),
-      '#attributes' => ['class' => ['esn-lista-espera__titulo'], 'id' => 'esn-lista-espera-titulo'],
+      '#attributes' => [
+        'class' => $hecho ? ['esn-lista-espera__titulo', 'esn-lista-espera__titulo--hecho'] : ['esn-lista-espera__titulo'],
+        'id' => 'esn-lista-espera-titulo',
+      ],
     ];
     $form['texto'] = [
       '#type' => 'html_tag',

@@ -265,6 +265,36 @@
   font-size: 2.9rem;
 }
 
+/* ---------- Al llegar desde la portada (#evento-123) ----------
+   Un contorno señala cuál es y se va. */
+.esn-viaje:target {
+  position: relative;
+}
+
+.esn-viaje:target::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 3px solid var(--esn-dark-blue);
+  border-radius: 27px;
+  opacity: 0;
+  pointer-events: none;
+  animation: esn-viaje-senalado 1.4s linear;
+}
+
+@keyframes esn-viaje-senalado {
+  0% { opacity: 1; }
+  57% { opacity: 1; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  100% { opacity: 0; }
+}
+
+/* No se mueve nada, así que también con «reducir movimiento». */
+@media (prefers-reduced-motion: reduce) {
+  .esn-viaje:target::after {
+    animation-duration: 1.4s !important;
+  }
+}
+
 /* ---------- El próximo, en grande ---------- */
 
 .esn-viaje--proximo {
@@ -440,8 +470,26 @@
   }
 }
 
+/* Mientras cambia de altura (js/eventos.js), sin barra de desplazamiento. */
+.esn-ventana.is-cambiando {
+  overflow: hidden;
+}
+
 .esn-ventana::backdrop {
   background: rgba(20, 22, 70, 0.6);
+  opacity: 0;
+  transition: opacity 0.18s ease, overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+}
+
+.esn-ventana[open]::backdrop {
+  opacity: 1;
+  transition: opacity 0.22s cubic-bezier(0.23, 1, 0.32, 1), overlay 0.22s allow-discrete, display 0.22s allow-discrete;
+}
+
+@starting-style {
+  .esn-ventana[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -462,6 +510,24 @@
   color: var(--esn-dark-blue);
   text-align: left;
   text-wrap: balance;
+}
+
+/* Al apuntarse: una marca que se dibuja de izquierda a derecha. */
+.esn-lista-espera__titulo--hecho::before {
+  content: '';
+  display: inline-block;
+  width: 0.95em;
+  height: 0.8em;
+  margin-right: 0.35em;
+  background: var(--esn-cyan-dark);
+  -webkit-mask: url('../images/marca.svg') center / contain no-repeat;
+  mask: url('../images/marca.svg') center / contain no-repeat;
+  animation: esn-marca-dibuja 0.3s 0.12s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+@keyframes esn-marca-dibuja {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
 .esn-lista-espera .esn-lista-espera__titulo:focus {
@@ -574,6 +640,13 @@
   color: var(--esn-dark-blue);
   text-shadow: none;
   cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .esn-lista-espera .form-submit:not([aria-disabled='true']):active {
+    transform: scale(0.97);
+  }
 }
 
 .esn-lista-espera .form-submit:focus-visible,

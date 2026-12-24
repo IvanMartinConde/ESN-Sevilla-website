@@ -109,8 +109,39 @@
     });
   }
 
-  // foco: en el primer dato, en el primer error o en el mensaje final.
+  // Hace el cambio y lleva la ventana de la altura que tenía a la nueva, para
+  // que no salte. El cambio devuelve lo que aparece.
+  var CURVA = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  var estirar = null;
+
+  function cambiar(cambio) {
+    var antes = ventana.offsetHeight;
+    if (estirar) { estirar.cancel(); }
+    var nuevo = cambio();
+    if (!ventana.animate) { return; }
+    nuevo.animate({opacity: [0, 1]}, {duration: 180, easing: CURVA});
+    var despues = ventana.offsetHeight;
+    if (antes === despues || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+    ventana.classList.add('is-cambiando');
+    var esta = estirar = ventana.animate({height: [antes + 'px', despues + 'px']}, {duration: 320, easing: 'cubic-bezier(0.32, 0.72, 0, 1)'});
+    esta.onfinish = esta.oncancel = function () {
+      if (estirar === esta) {
+        estirar = null;
+        ventana.classList.remove('is-cambiando');
+      }
+    };
+  }
+
   function pintar(formulario) {
+    cambiar(function () {
+      colocar(formulario);
+      // Si hay un error, lo demás ya estaba: solo aparece el aviso.
+      return formulario.querySelector('.esn-lista-espera__error') || formulario;
+    });
+  }
+
+  // foco: en el primer dato, en el primer error o en el mensaje final.
+  function colocar(formulario) {
     ventana.replaceChildren(formulario);
     formulario.querySelector('.esn-lista-espera__volver').textContent = 'Cerrar';
     formulario.querySelectorAll('a[target="_blank"]').forEach(function (a) {
@@ -154,7 +185,10 @@
         error.className = 'esn-lista-espera__error';
         error.setAttribute('role', 'alert');
         error.textContent = 'No se ha podido enviar. Inténtalo otra vez.';
-        formulario.querySelector('.form-actions').before(error);
+        cambiar(function () {
+          formulario.querySelector('.form-actions').before(error);
+          return error;
+        });
         boton.removeAttribute('aria-disabled');
         boton.value = texto;
       });
