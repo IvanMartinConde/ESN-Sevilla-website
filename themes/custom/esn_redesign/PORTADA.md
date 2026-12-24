@@ -21,7 +21,7 @@ El fondo es el cielo de Sevilla del amanecer (próximos eventos) a la noche
 («Dónde estamos»), con un dibujo en cada sección: Silvio en avioneta con la
 bufanda al viento sobre los próximos eventos (`css/entrada.css`), Silvio
 corriendo por el puente de Triana, la Giralda repicando junto a la Catedral, la
-Plaza de España con su fuente y dos barcas remando, y dos flamencas bailando una
+Plaza de España con su fuente y dos barcas remando (en la blanca, Silvio), y dos flamencas bailando una
 sevillana delante del sol. Está en `css/fondos.css`, los dibujos en
 `images/cielo/` y la entrada suave en `initEntradas()` de `js/custom.js`. Se
 aplica solo, sin tocar nada en Drupal, pero depende de este orden: cada sección
