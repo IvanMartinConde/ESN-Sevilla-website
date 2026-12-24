@@ -1,0 +1,18 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_en
+    - node.type.partner_nacional
+id: node.partner_nacional.field_descuento_en
+field_name: field_descuento_en
+entity_type: node
+bundle: partner_nacional
+label: 'En qué'
+description: 'Dónde o cuándo vale, en una línea: «De domingo a miércoles», «En todas las entradas».'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {  }
+field_type: string

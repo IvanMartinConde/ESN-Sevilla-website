@@ -1,0 +1,7 @@
+name: 'ESN Sevilla: descuentos'
+type: module
+description: 'Casillas de los descuentos (el número, en qué y si se destaca) para la página de Descuentos.'
+package: 'ESN Sevilla'
+core_version_requirement: ^9.5 || ^10
+dependencies:
+  - drupal:node

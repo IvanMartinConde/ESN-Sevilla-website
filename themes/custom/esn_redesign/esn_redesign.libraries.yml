@@ -19,6 +19,7 @@ global-styling:
       css/fondos.css: {}
       css/entrada.css: {}
       css/eventos.css: {}
+      css/descuentos.css: {}
       css/video.css: {}
       css/nubes.css: {}
       css/tarjeta.css: {}

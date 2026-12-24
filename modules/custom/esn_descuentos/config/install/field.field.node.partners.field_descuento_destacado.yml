@@ -1,0 +1,22 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_destacado
+    - node.type.partners
+id: node.partners.field_descuento_destacado
+field_name: field_descuento_destacado
+entity_type: node
+bundle: partners
+label: 'Destacar en la página de Descuentos'
+description: 'Salen tres de cada tipo. Si marcas más, los tres primeros por orden alfabético. Tiene que tener relleno «Descuento en corto».'
+required: false
+translatable: false
+default_value: 
+  -
+    value: 0
+default_value_callback: ''
+settings: 
+  on_label: Sí
+  off_label: 'No'
+field_type: boolean

@@ -1,0 +1,354 @@
+/* ===================================================
+   PÁGINA DE DESCUENTOS (/menu_descuentos)
+   Una entrada con tres partes: Sevilla, España y Europa. El cielo y los dibujos
+   son los de la portada (css/fondos.css, images/cielo/).
+   Plantilla: templates/content/node--descuentos.html.twig.
+   =================================================== */
+
+/* El tema base deja márgenes y un ancho máximo alrededor del contenido. */
+body:has(.esn-descuentos) :is(#main-wrapper, #main, #content, #content > .section, .region-content),
+body:has(.esn-descuentos) #block-esn-redesign-content,
+body:has(.esn-descuentos) #block-esn-redesign-content > .content {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.esn-descuentos {
+  --dibujos: 230px; /* alto de la franja de arriba de la entrada */
+  box-sizing: border-box;
+  padding: 4.2rem max(7.5%, (100% - 1160px) / 2) 4.5rem;
+  background:
+    url('../images/cielo/nubes.svg') calc(50% + 330px) 10px / var(--dibujo) repeat-x,
+    linear-gradient(var(--cielo-amanecer), #f3eef0 45%, var(--cielo-manana) 88%, #fff);
+  font-family: var(--font-base);
+  color: #0f172a;
+}
+
+.esn-descuentos .esn-descuentos__titulo {
+  margin: 0;
+  font: 900 clamp(2.1rem, 4.6vw, 3.8rem)/1.05 var(--font-base);
+  letter-spacing: -0.03em;
+  color: var(--esn-dark-blue);
+  text-align: left;
+  text-wrap: balance;
+}
+
+.esn-descuentos .esn-descuentos__entradilla {
+  max-width: 46ch;
+  margin: 0.9rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+/* ---------- La entrada ---------- */
+
+/* Las muescas del corte son dos huecos en el fondo blanco, uno en cada línea de
+   puntos. Con una máscara habría que repintarlo todo mientras Silvio vuela. */
+.esn-descuentos__papel {
+  --muesca: #0000 12.5px, #fff 13px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: var(--dibujos) auto auto 1fr auto;
+  margin-top: 2.4rem;
+  border-radius: 22px;
+  background:
+    linear-gradient(90deg, #ffe9c6, #ffe0c4 36%, #f6e6e4 56%, #cfe9f9 76%, #b7e0f8) top / 100% var(--dibujos) no-repeat,
+    radial-gradient(circle at 66.667% 100%, var(--muesca)) left bottom / 50.1% calc(100% - var(--dibujos) + 1px) no-repeat,
+    radial-gradient(circle at 33.333% 100%, var(--muesca)) right bottom / 50% calc(100% - var(--dibujos) + 1px) no-repeat;
+  box-shadow: 0 14px 34px rgba(46, 49, 146, 0.16);
+}
+
+/* Las tres partes comparten filas: títulos, listas y botones quedan a la misma
+   altura aunque un texto ocupe más. */
+.esn-descuentos__tipo {
+  position: relative;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: var(--dibujos) auto auto 1fr auto;
+  grid-template-rows: subgrid;
+  justify-items: start;
+  padding: 0 2rem 2rem;
+}
+
+.esn-descuentos__tipo + .esn-descuentos__tipo::after {
+  content: '';
+  position: absolute;
+  inset: var(--dibujos) auto 12px -1px;
+  border-left: 2px dashed #b4bfdb;
+}
+
+/* El dibujo de cada parte. */
+.esn-descuentos__tipo::before {
+  content: '';
+  grid-row: 1;
+  justify-self: stretch;
+  margin: 0 -2rem;
+}
+
+/* En su archivo, la Giralda y la Catedral ocupan solo un cuarto del ancho y
+   están a la derecha: con estas medidas quedan enteras y centradas. */
+.esn-descuentos__tipo--locales::before {
+  background:
+    url('../images/cielo/giralda-quieta.svg') 70% 100% / 324% auto no-repeat,
+    url('../images/cielo/nubes-tarde.svg') calc(100% + 108px) 60% / 900px auto no-repeat;
+}
+
+.esn-descuentos__tipo--nacionales::before {
+  background: url('../images/cielo/plaza.svg') 50% 100% / 1080px auto no-repeat;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 20% 80%, #0000);
+  mask: linear-gradient(90deg, #0000, #000 20% 80%, #0000);
+}
+
+.esn-descuentos__tipo--internacionales::before {
+  border-top-right-radius: 22px;
+  background:
+    url('../images/cielo/avioneta.svg') 50% 45% / 270px auto no-repeat,
+    url('../images/cielo/nubes-tarde.svg') 78% 60% / 900px auto no-repeat;
+}
+
+.esn-descuentos .esn-descuentos__tipo h2 {
+  grid-row: 2;
+  margin: 1.7rem 0 0;
+  padding: 0;
+  font: 900 1.95rem/1.1 var(--font-base);
+  letter-spacing: -0.02em;
+  color: var(--esn-dark-blue);
+  text-align: left;
+}
+
+.esn-descuentos .esn-descuentos__tipo > p {
+  grid-row: 3;
+  margin: 0.45rem 0 1.1rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #334155;
+  text-wrap: balance;
+}
+
+/* ---------- Los ejemplos ---------- */
+.esn-descuentos .esn-descuentos__tipo ul {
+  grid-row: 4;
+  width: 100%;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.esn-descuentos .esn-descuentos__tipo li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.7rem 0;
+  border-top: 1px solid #dde3f1;
+  list-style: none;
+}
+
+.esn-descuentos__cifra {
+  font: 400 2.35rem/1 kelson, var(--font-base);
+  color: var(--esn-dark-blue);
+  white-space: nowrap;
+}
+
+.esn-descuentos__cifra small {
+  font-size: 0.55em;
+}
+
+.esn-descuentos__cifra--texto {
+  font: 900 1.15rem/1.15 var(--font-base);
+  white-space: normal;
+}
+
+.esn-descuentos__quien {
+  font-size: 0.98rem;
+  line-height: 1.35;
+  color: #475569;
+}
+
+.esn-descuentos .esn-descuentos__quien a {
+  display: block;
+  border: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+/* Se puede pulsar toda la fila, no solo el nombre. */
+.esn-descuentos__quien a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Botones y pie ---------- */
+.esn-descuentos .esn-descuentos__boton {
+  grid-row: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--esn-dark-blue);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.esn-descuentos .esn-descuentos__pie {
+  margin: 1.8rem 0 0;
+  font-size: 1.1rem;
+  color: #334155;
+}
+
+.esn-descuentos .esn-descuentos__pie a {
+  border: 0;
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.esn-descuentos a:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+.esn-descuentos .esn-descuentos__quien a:focus-visible {
+  outline: 0;
+}
+
+.esn-descuentos__quien a:focus-visible::after {
+  border-radius: 8px;
+  outline: 3px solid var(--esn-dark-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-descuentos .esn-descuentos__boton:hover {
+    background: #23266f;
+  }
+
+  .esn-descuentos .esn-descuentos__quien a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .esn-descuentos .esn-descuentos__boton:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esn-descuentos__tipo--internacionales::before {
+    background-image: url('../images/cielo/avioneta-quieta.svg'), url('../images/cielo/nubes-tarde.svg');
+  }
+}
+
+/* Con las columnas estrechas la nube no cabe junto a la Giralda. */
+@media (max-width: 1200px) and (min-width: 861px) {
+  .esn-descuentos__tipo--locales::before {
+    background-image: url('../images/cielo/giralda-quieta.svg');
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 861px) {
+  .esn-descuentos__tipo {
+    padding-inline: 1.3rem;
+  }
+
+  .esn-descuentos__tipo::before {
+    margin-inline: -1.3rem;
+  }
+
+  .esn-descuentos .esn-descuentos__tipo h2 {
+    font-size: 1.65rem;
+  }
+}
+
+/* Sin sitio para tres columnas, una debajo de otra, cada una con su dibujo. */
+@media (max-width: 860px) {
+  .esn-descuentos {
+    --dibujos: 135px;
+    padding: 2.6rem 14px 3rem;
+    background-position: calc(50% + 290px) 0, 0 0;
+  }
+
+  .esn-descuentos .esn-descuentos__entradilla {
+    font-size: 1.1rem;
+  }
+
+  .esn-descuentos__papel {
+    display: block;
+    margin-top: 1.5rem;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .esn-descuentos__tipo {
+    grid-template-rows: var(--dibujos) auto;
+    padding: 0 1.25rem 1.5rem;
+  }
+
+  .esn-descuentos__tipo::before {
+    margin: 0 -1.25rem;
+  }
+
+  .esn-descuentos__tipo + .esn-descuentos__tipo {
+    border-top: 2px dashed #b4bfdb;
+  }
+
+  .esn-descuentos__tipo + .esn-descuentos__tipo::after {
+    content: none;
+  }
+
+  .esn-descuentos__tipo--locales::before {
+    background:
+      url('../images/cielo/giralda-quieta.svg') calc(50% - 105px) 100% / 760px auto no-repeat,
+      url('../images/cielo/nubes-tarde.svg') 78% 60% / 700px auto no-repeat,
+      linear-gradient(#ffeccd, #ffe3bb);
+  }
+
+  .esn-descuentos__tipo--nacionales::before {
+    background:
+      url('../images/cielo/plaza.svg') 50% 100% / 800px auto no-repeat,
+      linear-gradient(#ffe9d6, #ffdcc0);
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .esn-descuentos__tipo--internacionales::before {
+    border-radius: 0;
+    background-color: #c8e7f9;
+    background-size: 185px auto, 700px auto;
+  }
+
+  .esn-descuentos .esn-descuentos__tipo h2 {
+    margin-top: 1.4rem;
+  }
+
+  .esn-descuentos .esn-descuentos__tipo > p {
+    margin-bottom: 0.9rem;
+  }
+
+  .esn-descuentos .esn-descuentos__boton {
+    width: 100%;
+  }
+}

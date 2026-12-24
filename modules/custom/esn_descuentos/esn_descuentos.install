@@ -1,0 +1,59 @@
+<?php
+
+/**
+ * @file
+ * Lo que se hace al activar el módulo: colocar las casillas en los formularios,
+ * destacar los primeros descuentos y apagar el bloque de las banderas.
+ */
+
+use Drupal\node\Entity\Node;
+
+/**
+ * Implements hook_install().
+ */
+function esn_descuentos_install($is_syncing) {
+  if ($is_syncing) {
+    return;
+  }
+
+  foreach (['partners', 'partner_nacional', 'partner_internacional'] as $tipo) {
+    \Drupal::service('entity_display.repository')->getFormDisplay('node', $tipo)
+      ->setComponent('field_descuento_corto', ['type' => 'string_textfield', 'weight' => 13])
+      ->setComponent('field_descuento_en', ['type' => 'string_textfield', 'weight' => 14])
+      ->setComponent('field_descuento_destacado', ['type' => 'boolean_checkbox', 'weight' => 15])
+      ->save();
+  }
+
+  // Los primeros destacados, con lo que ya ponía en la página de cada uno.
+  $descuentos = [
+    ['partners', 'Acuario de Sevilla', '10 %', 'En la taquilla'],
+    ['partners', 'Gitana Loca', '10 %', 'De domingo a miércoles'],
+    ['partners', 'PANDORA', '15 %', 'En todas las entradas'],
+    ['partner_nacional', 'ALSA', '15 %', 'Viajes dentro de España'],
+    ['partner_nacional', 'AVIS', '15 %', 'Alquiler de coches'],
+    ['partner_nacional', 'DHL', '30 %', 'En todos los envíos'],
+    ['partner_internacional', 'FlixBus', '10 %', 'Con tu código personal'],
+    ['partner_internacional', 'Ryanair', '15 %', 'Vuelos de su web'],
+    ['partner_internacional', 'Stasher', '10 %', 'Para guardar la maleta'],
+  ];
+  foreach ($descuentos as [$tipo, $titulo, $corto, $en]) {
+    $ids = \Drupal::entityQuery('node')->accessCheck(FALSE)
+      ->condition('type', $tipo)
+      ->condition('title', $titulo)
+      ->condition('status', 1)
+      ->range(0, 1)
+      ->execute();
+    foreach (Node::loadMultiple($ids) as $nodo) {
+      $nodo->set('field_descuento_corto', $corto)
+        ->set('field_descuento_en', $en)
+        ->set('field_descuento_destacado', 1)
+        ->save();
+    }
+  }
+
+  // Las tres banderas: el bloque se apaga, no se borra.
+  $bloque = \Drupal::entityTypeManager()->getStorage('block')->load('esn_redesign_descuentos');
+  if ($bloque) {
+    $bloque->disable()->save();
+  }
+}

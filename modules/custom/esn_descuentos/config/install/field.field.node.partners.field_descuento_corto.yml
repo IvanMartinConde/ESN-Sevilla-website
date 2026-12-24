@@ -1,0 +1,18 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_corto
+    - node.type.partners
+id: node.partners.field_descuento_corto
+field_name: field_descuento_corto
+entity_type: node
+bundle: partners
+label: 'Descuento en corto'
+description: 'El número o el regalo en pocas letras: «10 %», «25 €» o «Gratis».'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {  }
+field_type: string

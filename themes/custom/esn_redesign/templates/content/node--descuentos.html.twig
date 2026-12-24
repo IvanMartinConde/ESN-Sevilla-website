@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * Página de Descuentos (/menu_descuentos): una entrada con tres partes, una por
+ * tipo de descuento, y hasta tres ejemplos en cada una. Los ejemplos salen de
+ * _esn_redesign_pagina_descuentos() (esn_redesign.theme); el estilo está en
+ * css/descuentos.css.
+ */
+#}
+<div class="esn-descuentos">
+  <h1 class="esn-descuentos__titulo">Descuentos con tu ESNcard</h1>
+  <p class="esn-descuentos__entradilla">Elige dónde la vas a usar: en Sevilla, en España o de viaje por Europa.</p>
+  <div class="esn-descuentos__papel">
+    {% for tipo in tipos %}
+      <section class="esn-descuentos__tipo esn-descuentos__tipo--{{ tipo.clase }}" aria-labelledby="descuentos-{{ tipo.clase }}">
+        <h2 id="descuentos-{{ tipo.clase }}">{{ tipo.nombre }}</h2>
+        <p>{{ tipo.explicacion }}</p>
+        {% if tipo.ejemplos %}
+          <ul>
+            {% for ejemplo in tipo.ejemplos %}
+              <li>
+                {% if ejemplo.signo %}
+                  <span class="esn-descuentos__cifra">{{ ejemplo.cifra }}<small>&nbsp;{{ ejemplo.signo }}</small></span>
+                {% else %}
+                  <span class="esn-descuentos__cifra esn-descuentos__cifra--texto">{{ ejemplo.cifra }}</span>
+                {% endif %}
+                <span class="esn-descuentos__quien"><a href="{{ ejemplo.url }}">{{ ejemplo.nombre }}</a> {{ ejemplo.en }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <a class="esn-descuentos__boton" href="{{ tipo.url }}">{{ tipo.boton }}</a>
+      </section>
+    {% endfor %}
+  </div>
+  <p class="esn-descuentos__pie">¿Aún no la tienes? <a href="{{ url_esncard }}">Hacer mi ESNcard</a></p>
+</div>

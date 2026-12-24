@@ -442,6 +442,24 @@ activarlo los botones ya salen en la web:
    cuenta con la que se ha entrado. Mirar que los dos enlaces empiezan por
    `https://esnsevilla.org`.
 
+## Página de Descuentos (`/menu_descuentos`)
+
+Una entrada con tres partes (Locales, Nacionales e Internacionales) y hasta
+tres descuentos de ejemplo en cada una. Sustituye a las tres banderas.
+
+- Plantilla `templates/content/node--descuentos.html.twig`, estilo
+  `css/descuentos.css` y datos en `_esn_redesign_pagina_descuentos()`
+  (`esn_redesign.theme`), donde también están los textos de cada parte.
+- Los ejemplos se eligen en Drupal, en cada descuento, con tres casillas:
+  «Descuento en corto» («10 %», «Gratis»), «En qué» («De domingo a miércoles»)
+  y «Destacar en la página de Descuentos». Salen tres por tipo, por orden
+  alfabético; sin «Descuento en corto» no sale.
+- Las casillas las crea el módulo `modules/custom/esn_descuentos`. Al
+  activarlo se destacan nueve descuentos y se apaga (no se borra) el bloque
+  «Descuentos» de las banderas.
+- En producción: si se importa la base de datos local, ya va activado. Si no,
+  activar «ESN Sevilla: descuentos» en `/admin/modules` y vaciar la caché.
+
 ## Página ESNcard (`/esncard`)
 
 Archivo: `bloques/pagina-esncard.html`. No es un bloque: es el cuerpo de la
