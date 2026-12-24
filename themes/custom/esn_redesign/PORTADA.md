@@ -481,20 +481,14 @@ completa por grupos. Sale de la vista «partners_locales».
 
 ### Descuentos nacionales (`/descuentosnacionales`)
 
-El mapa de España con un objeto por descuento (el autobús, el avión…), la ficha
-del elegido y la lista por grupos. Sale de la vista «partners_nacionales».
+La lista por grupos, sobre papel blanco. Sale de la vista «partners_nacionales».
 
 - Plantilla `templates/views/views-view--partners-nacionales.html.twig` y datos
-  en `_esn_redesign_descuentos_nacionales()`. El estilo y el JavaScript son los
-  de los locales (`css/locales.css`, `js/locales.js`).
+  en `_esn_redesign_descuentos_nacionales()`. El estilo y el botón de copiar son
+  los de los locales (`css/locales.css`, `js/locales.js`).
 - En cada descuento nacional, además de las tres casillas de siempre: «Grupo»,
   «Código» (sale con un botón para copiarlo), «Cómo se consigue» (si no hay
-  código), «Su web» y «Objeto del mapa».
-- Al entrar sale elegido el primer destacado de la lista.
-- Los objetos van dentro de la imagen (`images/mapa/espana*.webp`), y su sitio no
-  significa nada. Si un objeto se queda sin descuento, sigue en el dibujo, pero
-  sin globo. Para añadir o quitar uno: `herramientas/maqueta/espana.html`, copiar
-  los sitios a `images/mapa/espana.json` y poner el objeto en la casilla.
+  código) y «Su web» (el enlace «Ir a su web»).
 
 ### Descuentos internacionales (`/descuentosinternacionales`)
 

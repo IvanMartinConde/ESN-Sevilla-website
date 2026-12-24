@@ -327,46 +327,34 @@ function _esn_redesign_descuentos_locales(array &$variables) {
 }
 
 /**
- * Descuentos nacionales (vista «partners_nacionales»): los objetos del mapa de
- * España y la lista por grupos. Plantilla:
- * views-view--partners-nacionales.html.twig.
- *
- * Cada descuento es un objeto del mapa (casilla «Objeto del mapa»);
- * images/mapa/espana.json dice dónde va el globo de cada uno.
+ * Descuentos nacionales (vista «partners_nacionales»): la lista por grupos.
+ * Plantilla: views-view--partners-nacionales.html.twig.
  */
 function _esn_redesign_descuentos_nacionales(array &$variables) {
-  $carpeta = \Drupal::service('extension.list.theme')->getPath('esn_redesign') . '/images/mapa';
-  $sitios = json_decode(file_get_contents(DRUPAL_ROOT . "/$carpeta/espana.json"), TRUE);
-  $variables['carpeta'] = base_path() . $carpeta;
   $grupos = [];
-
   foreach ($variables['view']->result as $fila) {
     $nodo = $fila->_entity;
     // Sin el módulo esn_descuentos no hay casillas ni nada que enseñar.
-    if (!$nodo instanceof Node || !$nodo->hasField('field_descuento_objeto')) {
+    if (!$nodo instanceof Node || !$nodo->hasField('field_descuento_tema')) {
       continue;
     }
     $descuento = _esn_redesign_descuento($nodo);
-    $descuento['destacado'] = (bool) $nodo->get('field_descuento_destacado')->value;
     $descuento['codigo'] = trim($nodo->get('field_descuento_codigo')->value ?? '');
     $descuento['donde'] = $nodo->get('field_descuento_donde')->value;
     $descuento['enlace'] = $nodo->get('field_descuento_enlace')->isEmpty() ? '' : $nodo->get('field_descuento_enlace')->first()->getUrl()->toString();
-
-    // Cada objeto es de uno solo: si se repite, el segundo sale en la lista.
-    $objeto = $nodo->get('field_descuento_objeto')->value;
-    if ($descuento['corto'] !== '' && isset($sitios[$objeto])) {
-      $descuento += $sitios[$objeto];
-      unset($sitios[$objeto]);
-    }
     $grupos[$nodo->get('field_descuento_tema')->value ?: 'otros'][] = $descuento;
   }
 
-  $variables['grupos'] = _esn_redesign_descuentos_grupos($grupos, 'field_descuento_tema');
-  // En el orden de la lista, para quien va con el teclado.
-  $variables['puntos'] = array_values(array_filter(array_merge([], ...array_column($variables['grupos'], 'descuentos')), fn($d) => isset($d['x'])));
-  // Al entrar sale el primer destacado.
-  $destacados = array_filter($variables['puntos'], fn($d) => $d['destacado']) ?: $variables['puntos'];
-  $variables['elegido'] = reset($destacados)['id'] ?? NULL;
+  // Cada grupo va a la columna que esté más corta, para que queden parejas. El
+  // título de un grupo ocupa más o menos como una fila y media.
+  $variables['columnas'] = [[], []];
+  $altos = [0, 0];
+  foreach (_esn_redesign_descuentos_grupos($grupos, 'field_descuento_tema') as $grupo) {
+    $columna = $altos[1] < $altos[0] ? 1 : 0;
+    $variables['columnas'][$columna][] = $grupo;
+    $altos[$columna] += count($grupo['descuentos']) + 1.5;
+  }
+  $variables['columnas'] = array_filter($variables['columnas']);
   $variables['#cache']['tags'][] = 'node_list:partner_nacional';
 }
 

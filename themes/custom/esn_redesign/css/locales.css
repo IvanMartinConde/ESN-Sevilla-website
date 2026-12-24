@@ -2,7 +2,7 @@
    DESCUENTOS LOCALES (/descuentos) Y NACIONALES (/descuentosnacionales)
    La maqueta de Sevilla con un punto por local, su ficha y la lista completa.
    La maqueta es una imagen (herramientas/maqueta/); los puntos van encima.
-   En los nacionales es España y cada descuento, un objeto (.esn-locales--espana).
+   Los nacionales son solo la lista, sobre papel blanco (al final).
    Plantillas: views-view--partners-*.html.twig. JS: js/locales.js.
    =================================================== */
 
@@ -585,41 +585,118 @@ body:has(.esn-locales) #block-esn-redesign-content > .content {
   }
 }
 
-/* ---------- El mapa de España ---------- */
-/* Más abajo donde es estrecho, para que la ficha no tape el avión. */
-@media (min-width: 981px) and (max-width: 1320px) {
-  .esn-locales--espana .esn-locales__mapa {
-    margin-top: 3.4rem;
+/* ---------- La lista de los nacionales, sobre papel ---------- */
+.esn-locales__cabecera--ancha p {
+  max-width: none;
+}
+
+/* La página es corta: el cielo se acaba donde acaba ella. */
+.esn-locales--papel {
+  background-image:
+    url('../images/cielo/nubes.svg'),
+    linear-gradient(var(--cielo-amanecer), #f3eef0 26%, var(--cielo-manana) 52%, var(--cielo-mediodia) 74%, #fff);
+}
+
+.esn-locales__lista--papel {
+  gap: 0;
+  margin-top: 2.4rem;
+  padding: 2.4rem 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(46, 49, 146, 0.16);
+}
+
+.esn-locales__lista--papel > div {
+  display: grid;
+  align-content: start;
+  gap: 2.2rem;
+  padding: 0 2.5rem;
+}
+
+.esn-locales__lista--papel > div + div {
+  border-left: 2px dashed #b4bfdb;
+}
+
+.esn-locales__como {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: end;
+}
+
+.esn-locales .esn-locales__web {
+  padding: 0.55rem 0 0.55rem 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.esn-locales .esn-locales__web:focus-visible {
+  border-radius: 6px;
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 0;
+}
+
+@media (max-width: 1100px) {
+  .esn-locales__lista--papel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.2rem;
+    padding: 1.8rem 0;
   }
 
-  .esn-locales--espana .esn-locales__fichas {
-    top: -12.2rem;
+  .esn-locales__lista--papel > div {
+    padding: 0 1.6rem;
+  }
+
+  .esn-locales__lista--papel > div + div {
+    border: 0;
   }
 }
 
-/* En móvil se sale un poco por los lados: solo se corta mar. */
 @media (max-width: 980px) {
-  .esn-locales--espana .esn-locales__maqueta {
-    width: 122%;
-    margin-left: -8%;
+  .esn-locales__lista--papel {
+    margin-top: 1.6rem;
   }
 
   .esn-locales .esn-locales__copiar--lista {
     padding: 0 0.6rem;
     font-size: 0.85rem;
   }
+
+  .esn-locales .esn-locales__web {
+    padding: 0.75rem 0 0.75rem 0.6rem;
+  }
 }
 
-/* Móviles muy estrechos: que quepa entero el globo del avión. */
+@media (max-width: 480px) {
+  .esn-locales__lista--papel > div {
+    padding: 0 1rem;
+  }
+}
+
+/* Móviles muy estrechos: el código y el enlace, debajo del nombre. */
 @media (max-width: 359px) {
-  .esn-locales--espana .esn-locales__maqueta {
-    width: 110%;
-    margin-left: -5%;
+  .esn-locales .esn-locales__lista--papel li {
+    grid-template-columns: 4.3rem minmax(0, 1fr);
+    row-gap: 0.2rem;
   }
 
-  .esn-locales--espana .esn-locales__globo {
-    padding: 0 5px;
-    font-size: 11px;
-    line-height: 20px;
+  .esn-locales__como {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 2;
+    align-items: center;
+    gap: 0 0.8rem;
+  }
+
+  .esn-locales__como .esn-locales__sitio {
+    max-width: none;
+    text-align: left;
+  }
+
+  .esn-locales .esn-locales__web {
+    padding-left: 0;
   }
 }

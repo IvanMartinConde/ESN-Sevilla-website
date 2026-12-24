@@ -75,10 +75,10 @@ function esn_descuentos_update_9001() {
 }
 
 /**
- * Añade el código, el grupo y el objeto del mapa de los descuentos nacionales.
+ * Añade el código, el grupo y la web de los descuentos nacionales.
  */
 function esn_descuentos_update_9002() {
-  _esn_descuentos_crear('partner_nacional', ['tema', 'codigo', 'donde', 'enlace', 'objeto']);
+  _esn_descuentos_crear('partner_nacional', ['tema', 'codigo', 'donde', 'enlace']);
   _esn_descuentos_nacionales();
 }
 
@@ -160,25 +160,24 @@ function _esn_descuentos_nacionales() {
     ->setComponent('field_descuento_codigo', ['type' => 'string_textfield', 'weight' => 17])
     ->setComponent('field_descuento_donde', ['type' => 'string_textfield', 'weight' => 18])
     ->setComponent('field_descuento_enlace', ['type' => 'link_default', 'weight' => 19])
-    ->setComponent('field_descuento_objeto', ['type' => 'options_select', 'weight' => 20])
     ->save();
 
-  // Título => número, en qué, grupo, objeto, su web, código, cómo se consigue.
+  // Título => número, en qué, grupo, su web, código, cómo se consigue.
   // Los códigos y los enlaces son los que ya ponía en la página de cada uno.
   $nacionales = [
-    'AIRHELP' => ['Hasta 600 €', 'Si tu vuelo se retrasa o se cancela', 'viajar', 'avion', 'https://www.airhelp.com/es/?utm_medium=affiliate&utm_source=pap&utm_campaign=ESNSPAIN&a_aid=ESNSPAIN', NULL, 'En su web'],
-    'ALSA' => ['15 %', 'Viajes en bus dentro de España', 'viajar', 'autobus', 'https://www.alsa.es/', 'ESN26'],
-    'AVIS' => ['15 %', 'Alquiler de coches', 'viajar', 'coche', 'https://www.avis.es/ofertas-alquiler-coches/colaboradores/otros/ESN', NULL, 'En su web'],
-    'BUDGET' => ['15 %', 'Coches y furgonetas', 'viajar', 'furgoneta', 'http://www.budget.es/socios/ESN', NULL, 'En su web'],
-    'OMIO' => ['5 %', 'Trenes, buses y aviones', 'viajar', 'tren', 'https://omio.sjv.io/DmvMd', NULL, 'En ESNcard.org'],
-    'Erasmus Play' => ['Gratis', 'Ayuda para encontrar alojamiento', 'instalarte', 'casa', 'https://erasmusplay.com/en?utm_source=affiliate&utm_medium=esnspain&utm_campaign=2026', NULL, 'En su web'],
-    'Lobster' => ['SIM', 'Tarifas de móvil y fibra', 'instalarte', 'movil', 'https://www.lobster.es/es/tarifas-prepago/', NULL, 'En nuestra oficina'],
-    'N26' => ['20 €', 'Al abrir tu cuenta y hacer el primer pago', 'instalarte', 'tarjeta', 'https://n26.com/es-es/affiliate-esnspain', 'ESNESPAÑAN26'],
-    'DHL' => ['30 %', 'En todos los envíos', 'enviar', 'camion', 'https://enviar.es.parcel.dhl.com/shipping?utm_source=ESN&utm_medium=landing&utm_campaign=ESN', 'ESNSPAIN'],
-    'Eurosender' => ['10 %', 'Maletas, paquetes y mudanzas', 'enviar', 'maleta', 'https://www.eurosender.com', NULL, 'En su web'],
-    'Langoo' => ['10 %', 'Preparar el examen DELE', 'estudiar', 'libros', 'https://www.langoo.io/registro?utm_source=Affiliate+ESN&utm_medium=ESN+Platform&utm_campaign=ESN10', 'ESN10'],
+    'AIRHELP' => ['Hasta 600 €', 'Si tu vuelo se retrasa o se cancela', 'viajar', 'https://www.airhelp.com/es/?utm_medium=affiliate&utm_source=pap&utm_campaign=ESNSPAIN&a_aid=ESNSPAIN', NULL, 'En su web'],
+    'ALSA' => ['15 %', 'Viajes en bus dentro de España', 'viajar', 'https://www.alsa.es/', 'ESN26'],
+    'AVIS' => ['15 %', 'Alquiler de coches', 'viajar', 'https://www.avis.es/ofertas-alquiler-coches/colaboradores/otros/ESN', NULL, 'En su web'],
+    'BUDGET' => ['15 %', 'Coches y furgonetas', 'viajar', 'http://www.budget.es/socios/ESN', NULL, 'En su web'],
+    'OMIO' => ['5 %', 'Trenes, buses y aviones', 'viajar', 'https://omio.sjv.io/DmvMd', NULL, 'En ESNcard.org'],
+    'Erasmus Play' => ['Gratis', 'Ayuda para encontrar alojamiento', 'instalarte', 'https://erasmusplay.com/en?utm_source=affiliate&utm_medium=esnspain&utm_campaign=2026', NULL, 'En su web'],
+    'Lobster' => ['SIM', 'Tarifas de móvil y fibra', 'instalarte', 'https://www.lobster.es/es/tarifas-prepago/', NULL, 'En nuestra oficina'],
+    'N26' => ['20 €', 'Al abrir tu cuenta y hacer el primer pago', 'instalarte', 'https://n26.com/es-es/affiliate-esnspain', 'ESNESPAÑAN26'],
+    'DHL' => ['30 %', 'En todos los envíos', 'enviar', 'https://enviar.es.parcel.dhl.com/shipping?utm_source=ESN&utm_medium=landing&utm_campaign=ESN', 'ESNSPAIN'],
+    'Eurosender' => ['10 %', 'Maletas, paquetes y mudanzas', 'enviar', 'https://www.eurosender.com', NULL, 'En su web'],
+    'Langoo' => ['10 %', 'Preparar el examen DELE', 'estudiar', 'https://www.langoo.io/registro?utm_source=Affiliate+ESN&utm_medium=ESN+Platform&utm_campaign=ESN10', 'ESN10'],
   ];
-  _esn_descuentos_rellenar('partner_nacional', ['corto', 'en', 'tema', 'objeto', 'enlace', 'codigo', 'donde'], $nacionales);
+  _esn_descuentos_rellenar('partner_nacional', ['corto', 'en', 'tema', 'enlace', 'codigo', 'donde'], $nacionales);
 }
 
 /**

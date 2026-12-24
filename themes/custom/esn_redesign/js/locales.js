@@ -1,8 +1,8 @@
 /**
  * @file
- * Descuentos locales y nacionales (views-view--partners-*.html.twig): al pulsar un
- * punto de la maqueta, o «Ver en el mapa» en la lista, sale su ficha. Sin
- * JavaScript, cada punto lleva a la página de su descuento.
+ * Descuentos (views-view--partners-*.html.twig): el botón de copiar el código y,
+ * en los locales, la maqueta: al pulsar un punto, o «Ver en el mapa» en la lista,
+ * sale su ficha. Sin JavaScript, cada punto lleva a la página de su descuento.
  */
 (function () {
   'use strict';
