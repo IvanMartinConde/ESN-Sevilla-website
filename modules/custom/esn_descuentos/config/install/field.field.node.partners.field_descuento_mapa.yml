@@ -1,0 +1,18 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_mapa
+    - node.type.partners
+id: node.partners.field_descuento_mapa
+field_name: field_descuento_mapa
+entity_type: node
+bundle: partners
+label: 'Punto en el mapa'
+description: 'Pulsa en el mapa donde está el local. Vacío, no sale en el mapa.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

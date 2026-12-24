@@ -1,0 +1,22 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_enlace
+    - node.type.partners
+  module:
+    - link
+id: node.partners.field_descuento_enlace
+field_name: field_descuento_enlace
+entity_type: node
+bundle: partners
+label: 'Lleva a otra página'
+description: 'Solo para los que no salen en el mapa: al pulsarlo en la lista se abre esta dirección (por ejemplo, su Instagram) en vez de su página.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

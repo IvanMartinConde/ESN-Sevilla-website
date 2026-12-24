@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Maqueta de Sevilla</title>
+<!-- Rehace las imágenes de images/mapa/. Se abre con doble clic; no se usa en la
+     web. Los edificios azules son «puntos» (X: de norte a sur, 0-20; Y: de
+     oeste a este, 0-11.5). Guardar cada imagen y convertirla a WebP. Si se
+     cambian las medidas o el ángulo, copiar «af» a maqueta.json (la primera
+     fila es el origen; a las otras tres se les resta). -->
+<body>
+<script src="ciudad.js"></script>
+<script>
+window.puntos=[
+{id:'pandora',X:2.0,Y:9.7,w:.7,d:.6,h:.5},{id:'electrolunch',X:3.35,Y:1.35,k:'festi',r:.7},{id:'tortilla',X:4.75,Y:4.5,h:.5,t:1},{id:'peninsula',X:5.6,Y:6.2,h:.55,t:1},{id:'flamenka',X:6.35,Y:4.1,h:.66},{id:'gitana',X:7.2,Y:7.7,h:.45,t:1},{id:'cuesta',X:7.95,Y:7.7,h:.62},{id:'longrock',X:9.35,Y:8.9,h:.5},{id:'coffee',X:10.75,Y:8.5,h:.45},{id:'crossfit',X:11.1,Y:10.4,w:.6,h:.7},{id:'sala17',X:12.35,Y:9.4,w:.6,h:.85},{id:'acuario',X:15.0,Y:4.75,k:'acuario',r:.85},{id:'yugo',X:18.0,Y:6.9,w:.75,d:.5,h:1.05,r:.65}];
+
+const vistas = {
+  sevilla: { w: 2400, h: 1220, az: 13, el: 43, sol: [-.75, 1, .75] },
+  'sevilla-movil': { w: 1000, h: 1330, az: 83, el: 52, sol: [.55, 1, .95] },
+};
+(async () => {
+  for (const [nombre, v] of Object.entries(vistas)) {
+    const r = JSON.parse(await hacer({ puntos, luces: 200, ...v }));
+    const a = document.createElement('a');
+    a.href = r.img;
+    a.download = nombre + '.png';
+    a.innerHTML = `<img src="${r.img}" width="800" alt="">`;
+    const p = document.createElement('pre');
+    p.textContent = nombre + ' af: ' + JSON.stringify(r.af);
+    document.body.append(a, p);
+  }
+})();
+</script>

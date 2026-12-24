@@ -1,0 +1,32 @@
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_descuento_grupo
+field_name: field_descuento_grupo
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: comer
+      label: 'Comer y salir'
+    -
+      value: deporte
+      label: 'Deporte y bici'
+    -
+      value: vivir
+      label: 'Dónde vivir'
+    -
+      value: compras
+      label: 'Compras y planes'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

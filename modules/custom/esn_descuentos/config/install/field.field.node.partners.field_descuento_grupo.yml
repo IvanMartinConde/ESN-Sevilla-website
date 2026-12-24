@@ -1,0 +1,20 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_grupo
+    - node.type.partners
+  module:
+    - options
+id: node.partners.field_descuento_grupo
+field_name: field_descuento_grupo
+entity_type: node
+bundle: partners
+label: 'Grupo'
+description: 'En qué parte de la lista de descuentos locales sale.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

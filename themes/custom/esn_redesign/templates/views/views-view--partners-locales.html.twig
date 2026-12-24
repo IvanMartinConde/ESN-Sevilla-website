@@ -1,0 +1,76 @@
+{#
+/**
+ * @file
+ * Descuentos locales (/descuentos): la maqueta de Sevilla con un punto por
+ * local y, debajo, la lista completa por grupos. Los datos salen de
+ * _esn_redesign_descuentos_locales() (esn_redesign.theme); el estilo está en
+ * css/locales.css y js/locales.js cambia la ficha al pulsar un punto.
+ */
+#}
+{% macro cifra(d) %}
+  {%- if d.signo -%}
+    <span class="esn-locales__cifra">{{ d.cifra }}<small>&nbsp;{{ d.signo }}</small></span>
+  {%- else -%}
+    <span class="esn-locales__cifra esn-locales__cifra--texto">{{ d.cifra }}</span>
+  {%- endif -%}
+{% endmacro %}
+{% import _self as pieza %}
+
+<div class="esn-locales">
+  <div class="esn-locales__cabecera">
+    <h1 class="esn-locales__titulo">Descuentos en Sevilla</h1>
+    <p>Toca un punto del mapa para ver su descuento, o búscalo en <a href="#lista-descuentos">la lista</a>.</p>
+  </div>
+
+  {% if puntos %}
+    <div class="esn-locales__mapa" id="mapa-descuentos">
+      <div class="esn-locales__maqueta">
+        <picture>
+          <source media="(max-width: 980px)" srcset="{{ carpeta }}/sevilla-movil.webp" width="1000" height="1330">
+          <img src="{{ carpeta }}/sevilla.webp" width="2400" height="1220" alt="Maqueta de Sevilla con el río, la Giralda y la Plaza de España" fetchpriority="high">
+        </picture>
+        {% for d in puntos %}
+          <a class="esn-locales__punto{{ d.id == elegido ? ' is-elegido' }}" href="{{ d.url }}" data-ficha="ficha-{{ d.id }}" aria-label="{{ d.nombre }}: {{ d.corto }}" style="--x:{{ d.x }}%;--y:{{ d.y }}%;--xm:{{ d.xm }}%;--ym:{{ d.ym }}%">
+            <span class="esn-locales__globo">{{ d.corto }}<span class="esn-locales__nombre"> {{ d.nombre }}</span></span>
+          </a>
+        {% endfor %}
+      </div>
+      <div class="esn-locales__fichas" aria-live="polite">
+        {% for d in puntos %}
+          <article class="esn-locales__ficha" id="ficha-{{ d.id }}"{{ d.id == elegido ? '' : ' hidden' }}>
+            <h2>{{ d.nombre }}</h2>
+            <p class="esn-locales__resumen">{{ pieza.cifra(d) }}<span>{{ d.en }}</span></p>
+            {% if d.donde %}<p class="esn-locales__direccion">{{ d.donde }}</p>{% endif %}
+            <p class="esn-locales__acciones">
+              <a class="esn-locales__boton" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ (d.nombre ~ ', ' ~ d.donde ~ ', Sevilla')|url_encode }}" target="_blank" rel="noopener noreferrer">Cómo llegar<span class="visually-hidden"> a {{ d.nombre }}, en Google Maps</span></a>
+              <a class="esn-locales__enlace" href="{{ d.url }}">Ver condiciones<span class="visually-hidden"> de {{ d.nombre }}</span></a>
+            </p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="esn-locales__lista" id="lista-descuentos">
+    {% for grupo in grupos %}
+      <section>
+        <h2>{{ grupo.nombre }}</h2>
+        <ul>
+          {% for d in grupo.descuentos %}
+            <li>
+              {{ pieza.cifra(d) }}
+              <span class="esn-locales__quien">
+                <a href="{{ d.enlace ?: d.url }}"{% if d.enlace %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ d.nombre }}</a> {{ d.en }}
+              </span>
+              {% if d.x is defined %}
+                <a class="esn-locales__ver" href="#mapa-descuentos" data-ficha="ficha-{{ d.id }}"><svg viewBox="0 0 16 20" width="13" height="16" aria-hidden="true"><path d="M8 0a7.5 7.5 0 0 0-7.5 7.6C.5 13 8 20 8 20s7.5-7 7.5-12.4A7.5 7.5 0 0 0 8 0Zm0 10.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8Z" fill="currentColor"/></svg><span>Ver en el mapa</span><span class="visually-hidden">: {{ d.nombre }}</span></a>
+              {% elseif d.donde %}
+                <span class="esn-locales__sitio{{ d.enlace ? ' esn-locales__sitio--enlace' }}">{{ d.donde }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,18 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_donde
+    - node.type.partners
+id: node.partners.field_descuento_donde
+field_name: field_descuento_donde
+entity_type: node
+bundle: partners
+label: 'Dónde está'
+description: 'La calle y el número, para el botón «Cómo llegar». Si no sale en el mapa, algo corto: «Por internet», «Toda la ciudad».'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -3,9 +3,13 @@
 /**
  * @file
  * Lo que se hace al activar el módulo: colocar las casillas en los formularios,
- * destacar los primeros descuentos y apagar el bloque de las banderas.
+ * destacar los primeros descuentos, rellenar el mapa de los locales y apagar el
+ * bloque de las banderas.
  */
 
+use Drupal\Component\Serialization\Yaml;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\node\Entity\Node;
 
 /**
@@ -55,5 +59,81 @@ function esn_descuentos_install($is_syncing) {
   $bloque = \Drupal::entityTypeManager()->getStorage('block')->load('esn_redesign_descuentos');
   if ($bloque) {
     $bloque->disable()->save();
+  }
+
+  _esn_descuentos_locales();
+}
+
+/**
+ * Añade el mapa y los grupos de los descuentos locales.
+ */
+function esn_descuentos_update_9001() {
+  $carpeta = \Drupal::service('extension.list.module')->getPath('esn_descuentos') . '/config/install/';
+  $almacen = \Drupal::entityTypeManager();
+  foreach (['grupo', 'donde', 'enlace', 'mapa'] as $campo) {
+    $campo = 'field_descuento_' . $campo;
+    if (!FieldStorageConfig::loadByName('node', $campo)) {
+      $almacen->getStorage('field_storage_config')
+        ->createFromStorageRecord(Yaml::decode(file_get_contents($carpeta . "field.storage.node.$campo.yml")))
+        ->save();
+    }
+    if (!FieldConfig::loadByName('node', 'partners', $campo)) {
+      $almacen->getStorage('field_config')
+        ->createFromStorageRecord(Yaml::decode(file_get_contents($carpeta . "field.field.node.partners.$campo.yml")))
+        ->save();
+    }
+  }
+  _esn_descuentos_locales();
+}
+
+/**
+ * Coloca las casillas de los locales y rellena los que ya hay.
+ *
+ * Solo rellena lo que está vacío, así que se puede repetir sin pisar nada.
+ */
+function _esn_descuentos_locales() {
+  \Drupal::service('entity_display.repository')->getFormDisplay('node', 'partners')
+    ->setComponent('field_descuento_grupo', ['type' => 'options_select', 'weight' => 16])
+    ->setComponent('field_descuento_donde', ['type' => 'string_textfield', 'weight' => 17])
+    ->setComponent('field_descuento_mapa', ['type' => 'string_textfield', 'weight' => 18])
+    ->setComponent('field_descuento_enlace', ['type' => 'link_default', 'weight' => 19])
+    ->save();
+
+  // Título => número, en qué, grupo, dónde, punto en el mapa, enlace. El punto
+  // es «de norte a sur, de oeste a este, altura del edificio».
+  $locales = [
+    'Gitana Loca' => ['10 %', 'De domingo a miércoles', 'comer', 'Cuesta del Rosario, 8', '7.2 7.7 0.65'],
+    'COFFEE CORNER' => ['15 %', 'Menos viernes y días de partido', 'comer', 'Calle Barrau, 4', '10.75 8.5 0.53'],
+    'Tu Tortilla' => ['10 %', 'En compras de más de 10 €', 'comer', 'Calle San Eloy, 31', '4.75 4.5 0.7'],
+    'PANDORA' => ['15 %', 'En todas las entradas', 'comer', 'Calle Gramil, 2', '2 9.7 0.58'],
+    'Long Rock' => ['4 €', 'La pinta de Stella Artois', 'comer', 'Calle Blanco White', '9.35 8.9 0.58'],
+    'ELECTROLUNCH' => ['2 €', 'Pulsera VIP para el festival', 'comer', 'Parque Magallanes', '3.35 1.35 0.72'],
+    'Cuesta Sport' => ['15 %', 'En la cuota, desde el segundo mes', 'deporte', 'Cuesta del Rosario', '7.95 7.7 0.7'],
+    'CrossFit Viapol' => ['10 %', 'Y la matrícula gratis', 'deporte', 'Calle Balbino Marrón, 8', '11.1 10.4 0.78'],
+    'Sala 17 Dance & Fitness Center' => ['10 %', 'Y la matrícula gratis', 'deporte', 'Calle Balbino Marrón, 6', '12.35 9.4 0.93'],
+    'Piki Clubs' => ['15 %', 'Clases y material de pickleball', 'deporte', 'Varias pistas', NULL],
+    'Sevici' => ['29 €', 'El abono anual, en vez de 33,33 €', 'deporte', 'Toda la ciudad', NULL],
+    'Yugo Residencia Bermejales' => ['Gratis', 'La matrícula, y hasta 200 € de vuelta', 'vivir', 'Plaza Marina Española, 1', '18 6.9 1.13'],
+    'La Flamenka Hostel' => ['10 %', 'Reservando con tu ESNcard', 'vivir', 'Calle Reyes Católicos, 11', '6.35 4.1 0.74'],
+    'Spotahome' => ['25 %', 'En la tarifa de reserva', 'vivir', 'Por internet', NULL],
+    'CaeDePie' => ['50 €', 'Te descuentan los gastos de gestión', 'vivir', 'Varios pisos', NULL],
+    'Acuario de Sevilla' => ['10 %', 'En la taquilla', 'compras', 'Acuario de Sevilla', '15 4.75 0.72'],
+    'Peninsula Vintage' => ['10 %', 'En casi toda la tienda', 'compras', 'Calle Puente y Pellón, 18', '5.6 6.2 0.75'],
+    'Lyra Tattoo Studio' => ['10 %', 'En tu tatuaje', 'compras', 'Ver su Instagram', NULL, 'https://www.instagram.com/lyra.tattoo.studio/'],
+    'Connectivity' => ['10 %', 'Tu eSIM para el móvil', 'compras', 'Por internet', NULL],
+    'Lobster' => ['SIM', 'Tarifas de móvil y fibra', 'compras', 'En nuestra oficina', NULL],
+  ];
+  foreach (\Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'partners']) as $nodo) {
+    $datos = $locales[trim($nodo->label())] ?? NULL;
+    if (!$datos) {
+      continue;
+    }
+    foreach (['corto', 'en', 'grupo', 'donde', 'mapa', 'enlace'] as $i => $campo) {
+      $campo = "field_descuento_$campo";
+      if (isset($datos[$i]) && $nodo->get($campo)->isEmpty()) {
+        $nodo->set($campo, $datos[$i]);
+      }
+    }
+    $nodo->save();
   }
 }

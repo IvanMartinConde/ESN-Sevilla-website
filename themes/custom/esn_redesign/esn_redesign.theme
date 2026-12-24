@@ -21,6 +21,10 @@ function esn_redesign_preprocess_views_view(array &$variables) {
     _esn_redesign_pagina_eventos($variables);
     return;
   }
+  if ($variables['view']->id() === 'partners_locales') {
+    _esn_redesign_descuentos_locales($variables);
+    return;
+  }
   if ($variables['view']->id() !== 'mapa') {
     return;
   }
@@ -230,22 +234,97 @@ function _esn_redesign_pagina_descuentos(array &$variables) {
       ->range(0, 3)
       ->execute();
     foreach (Node::loadMultiple($nids) as $nodo) {
-      // «10 %» se escribe con el número en grande y el signo en pequeño.
-      $corto = trim($nodo->get('field_descuento_corto')->value);
-      $con_signo = preg_match('/^(\d+(?:[.,]\d+)?)\s*([%€])$/u', $corto, $partes);
-      $datos['ejemplos'][] = [
-        'cifra' => $con_signo ? $partes[1] : $corto,
-        'signo' => $con_signo ? $partes[2] : '',
-        'nombre' => trim($nodo->label()),
-        'en' => $nodo->get('field_descuento_en')->value,
-        'url' => $nodo->toUrl()->toString(),
-      ];
+      $datos['ejemplos'][] = _esn_redesign_descuento($nodo);
     }
   }
   unset($datos);
 
   $variables['tipos'] = array_values($tipos);
   $variables['url_esncard'] = \Drupal\Core\Url::fromUri('internal:/esncard')->toString();
+}
+
+/**
+ * Lo que se enseña de un descuento. «10 %» se parte en número y signo porque el
+ * número va en grande y el signo en pequeño.
+ */
+function _esn_redesign_descuento(Node $nodo) {
+  $corto = trim($nodo->get('field_descuento_corto')->value ?? '');
+  $con_signo = preg_match('/^(\d+(?:[.,]\d+)?)\s*([%€])$/u', $corto, $partes);
+  return [
+    'id' => $nodo->id(),
+    'corto' => $corto,
+    'cifra' => $con_signo ? $partes[1] : $corto,
+    'signo' => $con_signo ? $partes[2] : '',
+    'nombre' => trim($nodo->label()),
+    'en' => $nodo->get('field_descuento_en')->value,
+    'url' => $nodo->toUrl()->toString(),
+  ];
+}
+
+/**
+ * Descuentos locales (vista «partners_locales»): los puntos de la maqueta y la
+ * lista por grupos. Plantilla: views-view--partners-locales.html.twig.
+ *
+ * El punto de cada local se guarda en la ciudad, no en la imagen: «de norte a
+ * sur, de oeste a este, altura». images/mapa/maqueta.json dice cómo pasarlo al
+ * dibujo de ordenador y al de móvil.
+ */
+function _esn_redesign_descuentos_locales(array &$variables) {
+  $carpeta = \Drupal::service('extension.list.theme')->getPath('esn_redesign') . '/images/mapa';
+  $maqueta = json_decode(file_get_contents(DRUPAL_ROOT . "/$carpeta/maqueta.json"), TRUE);
+  $variables['carpeta'] = base_path() . $carpeta;
+  $variables['puntos'] = [];
+  $grupos = [];
+
+  foreach ($variables['view']->result as $fila) {
+    $nodo = $fila->_entity;
+    // Sin el módulo esn_descuentos no hay casillas ni nada que enseñar.
+    if (!$nodo instanceof Node || !$nodo->hasField('field_descuento_mapa')) {
+      continue;
+    }
+    $descuento = _esn_redesign_descuento($nodo);
+    $descuento['donde'] = $nodo->get('field_descuento_donde')->value;
+    $descuento['enlace'] = $nodo->get('field_descuento_enlace')->isEmpty() ? '' : $nodo->get('field_descuento_enlace')->first()->getUrl()->toString();
+
+    $punto = array_map('floatval', preg_split('/\s+/', trim($nodo->get('field_descuento_mapa')->value ?? '')));
+    if (count($punto) >= 2) {
+      $punto += [2 => 0.45];
+      foreach (['ordenador' => ['x', 'y'], 'movil' => ['xm', 'ym']] as $dibujo => $ejes) {
+        foreach ($ejes as $i => $eje) {
+          [$origen, $sur, $este, $alto] = array_column($maqueta[$dibujo], $i);
+          $descuento[$eje] = round($origen + $punto[0] * $sur + $punto[1] * $este + $punto[2] * $alto, 2);
+        }
+      }
+      if ($descuento['corto'] !== '') {
+        $variables['puntos'][] = $descuento + [
+          'sur' => $punto[0],
+          // Los destacados, antes; entre ellos, el más cerca de la Catedral.
+          'lejos' => hypot($punto[0] - 8.35, $punto[1] - 5.7) + ($nodo->get('field_descuento_destacado')->value ? 0 : 100),
+        ];
+      }
+      else {
+        unset($descuento['x']);
+      }
+    }
+    $grupos[$nodo->get('field_descuento_grupo')->value ?: 'otros'][] = $descuento;
+  }
+
+  // De norte a sur, para quien va con el teclado. Al entrar sale uno elegido.
+  usort($variables['puntos'], fn($a, $b) => $a['sur'] <=> $b['sur']);
+  $lejos = array_column($variables['puntos'], 'lejos', 'id');
+  $variables['elegido'] = $lejos ? array_search(min($lejos), $lejos) : NULL;
+
+  // Los grupos, en el orden de la casilla; dentro, primero los del mapa.
+  $nombres = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_descuento_grupo');
+  $nombres = ($nombres ? $nombres->getSetting('allowed_values') : []) + ['otros' => 'Otros descuentos'];
+  $variables['grupos'] = [];
+  foreach ($nombres as $clave => $nombre) {
+    if (!empty($grupos[$clave])) {
+      usort($grupos[$clave], fn($a, $b) => [!isset($a['x']), mb_strtolower($a['nombre'])] <=> [!isset($b['x']), mb_strtolower($b['nombre'])]);
+      $variables['grupos'][] = ['nombre' => $nombre, 'descuentos' => $grupos[$clave]];
+    }
+  }
+  $variables['#cache']['tags'][] = 'node_list:partners';
 }
 
 /**

@@ -1,0 +1,9 @@
+elegir-punto:
+  css:
+    theme:
+      css/elegir-punto.css: {}
+  js:
+    js/elegir-punto.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

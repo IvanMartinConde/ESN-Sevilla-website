@@ -20,6 +20,7 @@ global-styling:
       css/entrada.css: {}
       css/eventos.css: {}
       css/descuentos.css: {}
+      css/locales.css: {}
       css/video.css: {}
       css/nubes.css: {}
       css/tarjeta.css: {}
@@ -37,6 +38,7 @@ global-styling:
     js/cursor.js: {}
     js/tarjeta.js: {}
     js/eventos.js: {}
+    js/locales.js: {}
 
 # CSS que antes estaba guardado en la base de datos con el módulo Asset Injector.
 # Se carga después de global-styling y en el mismo orden que antes,

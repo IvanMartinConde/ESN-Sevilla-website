@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * @file
+ * Descuentos: en el formulario de los locales, el punto se elige pulsando en la
+ * maqueta de Sevilla.
+ *
+ * Las páginas las pinta el tema esn_redesign (node--descuentos.html.twig y
+ * views-view--partners-locales.html.twig).
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for node_form.
+ */
+function esn_descuentos_form_node_form_alter(array &$form, FormStateInterface $form_state) {
+  if (!isset($form['field_descuento_mapa']['widget'][0]['value'])) {
+    return;
+  }
+  $carpeta = \Drupal::service('extension.list.theme')->getPath('esn_redesign') . '/images/mapa';
+  $form['field_descuento_mapa']['#attributes']['class'][] = 'esn-elegir-punto';
+  $form['field_descuento_mapa']['#attached']['library'][] = 'esn_descuentos/elegir-punto';
+  $form['field_descuento_mapa']['#attached']['drupalSettings']['esnDescuentos'] = [
+    'imagen' => base_path() . $carpeta . '/sevilla.webp',
+    'maqueta' => json_decode(file_get_contents(DRUPAL_ROOT . "/$carpeta/maqueta.json"), TRUE)['ordenador'],
+  ];
+}

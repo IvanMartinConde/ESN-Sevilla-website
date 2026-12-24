@@ -460,6 +460,25 @@ tres descuentos de ejemplo en cada una. Sustituye a las tres banderas.
 - En producción: si se importa la base de datos local, ya va activado. Si no,
   activar «ESN Sevilla: descuentos» en `/admin/modules` y vaciar la caché.
 
+### Descuentos locales (`/descuentos`)
+
+La maqueta de Sevilla con un punto por local, la ficha del elegido y la lista
+completa por grupos. Sale de la vista «partners_locales».
+
+- Plantilla `templates/views/views-view--partners-locales.html.twig`, estilo
+  `css/locales.css`, `js/locales.js` y datos en
+  `_esn_redesign_descuentos_locales()` (`esn_redesign.theme`).
+- En cada descuento local, además de las tres casillas de arriba: «Grupo»,
+  «Dónde está» (la calle, o «Por internet»), «Punto en el mapa» (se pulsa en la
+  maqueta) y «Lleva a otra página» (Lyra Tattoo: su Instagram).
+- El punto se guarda en la ciudad, no en la imagen, y vale para ordenador y
+  móvil: `images/mapa/maqueta.json` hace la conversión.
+- La maqueta es una imagen (`images/mapa/*.webp`). **Los edificios azules van
+  dentro**: al añadir o quitar un local, el punto cambia solo, pero el edificio
+  no. Para rehacerla: `herramientas/maqueta/maqueta.html`.
+- En producción, si no se importa la base de datos local, pasar
+  `/update.php` (crea las casillas nuevas y rellena los locales).
+
 ## Página ESNcard (`/esncard`)
 
 Archivo: `bloques/pagina-esncard.html`. No es un bloque: es el cuerpo de la
