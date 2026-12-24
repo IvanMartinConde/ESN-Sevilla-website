@@ -1,0 +1,168 @@
+/* ===================================================
+   AVISO DE COOKIES (todas las páginas)
+   El texto se cambia en Drupal; aquí, solo el aspecto. Una tarjeta abajo, como
+   las demás de la web: así no tapa media pantalla en el móvil. «Aceptar» y
+   «Rechazar» pesan lo mismo a propósito: lo pide la ley.
+   =================================================== */
+#cookiesjsr {
+  --banner-bg-color: var(--white);
+  --banner-font-color: #334155;
+  --link-list-font-color: var(--esn-dark-blue);
+  --link-list-separator-color: #94a3b8;
+  --btn-bg-color: transparent;
+  --btn-border-color: transparent;
+  --btn-font-color: var(--esn-dark-blue);
+  --btn-prime-bg-color: var(--esn-dark-blue);
+  --btn-prime-border-color: var(--esn-dark-blue);
+  --btn-prime-font-color: var(--white);
+  --btn-inv-border-color: var(--esn-dark-blue);
+  --btn-inv-font-color: var(--esn-dark-blue);
+  --btn-prime-inv-bg-color: var(--esn-dark-blue);
+  --btn-prime-inv-border-color: var(--esn-dark-blue);
+  --layer-tab-active-bg-color: var(--esn-dark-blue);
+  --layer-bg-dark: var(--esn-dark-blue);
+  font-family: var(--font-base);
+  text-align: left;
+}
+
+/* Está en el pie, que pinta sus enlaces de cian. */
+#cookiesjsr .cookiesjsr-banner a,
+#cookiesjsr .cookiesjsr-layer a {
+  margin-top: 0 !important;
+  border: 0 !important;
+  color: var(--esn-dark-blue) !important;
+  letter-spacing: 0 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 0.15em;
+}
+
+#cookiesjsr .cookiesjsr-banner {
+  bottom: 24px;
+  left: 24px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+  box-sizing: border-box;
+  width: calc(100vw - 48px);
+  max-width: 600px;
+  max-height: calc(100vh - 140px);
+  max-height: calc(100dvh - 140px);
+  padding: 1.25rem 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.28);
+  transform: translateY(calc(100% + 60px));
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+#cookiesjsr .cookiesjsr-banner.active {
+  transform: none;
+}
+
+#cookiesjsr .cookiesjsr-banner--info,
+#cookiesjsr .cookiesjsr-banner--action {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#cookiesjsr .cookiesjsr-banner--info {
+  max-height: none;
+}
+
+#cookiesjsr .cookiesjsr-banner--text {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+#cookiesjsr .cookiesjsr-banner--links {
+  flex-flow: row wrap;
+  gap: 0 1.25rem;
+  margin: 0.35rem 0 0 !important;
+  padding: 0 !important;
+}
+
+#cookiesjsr .cookiesjsr-banner--links li {
+  margin: 0;
+  padding: 0;
+}
+
+#cookiesjsr .cookiesjsr-banner--links li::before {
+  content: none;
+}
+
+#cookiesjsr .cookiesjsr-banner--links a {
+  font-size: 0.8125rem !important;
+  line-height: 24px !important;
+}
+
+/* Rechazar y Aceptar, a la par; Configurar, debajo. */
+#cookiesjsr .cookiesjsr-banner--action {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.6rem;
+}
+
+#cookiesjsr .cookiesjsr-banner--action .cookiesjsr-settings {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: center;
+  width: auto;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+#cookiesjsr .cookiesjsr-btn {
+  min-height: 44px;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: none;
+  opacity: 1;
+  transition: transform 0.15s ease-out, background-color 0.2s ease;
+}
+
+#cookiesjsr .cookiesjsr-banner .cookiesjsr-btn {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 0 1rem;
+}
+
+#cookiesjsr .cookiesjsr-btn:hover {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #cookiesjsr .cookiesjsr-btn.important:hover {
+    background-color: #3d41b0;
+  }
+}
+
+#cookiesjsr .cookiesjsr-btn:active {
+  transform: scale(0.97);
+}
+
+#cookiesjsr .cookiesjsr-banner :focus-visible {
+  outline: 3px solid var(--esn-orange);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  #cookiesjsr .cookiesjsr-banner {
+    bottom: 12px;
+    left: 12px;
+    gap: 0.6rem;
+    width: calc(100vw - 24px);
+    padding: 1rem 1rem 0.5rem;
+  }
+
+  #cookiesjsr .cookiesjsr-banner--text {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  #cookiesjsr .cookiesjsr-banner .cookiesjsr-btn {
+    padding: 0 0.5rem;
+  }
+}

@@ -56,6 +56,9 @@ para al bajar. Es un minuto del aftermovie de Sevilla 2024: la fiesta en la call
 las dos fotos son de ese mismo vídeo. Para cambiarlo: los dos vídeos, las dos fotos, el título, el texto y
 el enlace.
 
+**El botón «¿Acabas de llegar?»** baja a los tres pasos (`#esn-pasos-titulo`, el
+título de ese bloque). Está en el mismo bloque del vídeo.
+
 **La barra** es la misma en toda la web (`css/barra.css` y `js/barra.js`) y
 acompaña al bajar. Encima del vídeo es transparente; en lo demás es un cristal
 claro u oscuro según lo que tiene debajo: las secciones que pueden ser oscuras
@@ -257,14 +260,19 @@ Los textos están en la base de datos, así que hay que cambiarlos a mano:
 1. **«FOLLOW US ON» → «Síguenos».** Estructura → Diseño de bloques → bloque
    de redes sociales del pie (*Social Media Links*) → Configurar → Título:
    `Síguenos` → Guardar.
-2. **«PÓLITICA» → «POLÍTICA».** Biblioteca de bloques personalizados →
-   **Aviso legal** → Editar → en el cuerpo, cambiar `PÓLITICA DE PRIVACIDAD`
-   por `POLÍTICA DE PRIVACIDAD` → Guardar. (El bloque «Pólitica de
-   privacidad» tiene la misma errata; en local también está corregido, aunque
-   no está colocado en ninguna región.)
+2. **Textos legales.** Biblioteca de bloques personalizados → **Aviso legal** →
+   Editar → *Código fuente* → pegar `bloques/aviso-legal.html` → Guardar. Son los
+   mismos enlaces, sin mayúsculas y con «Política» bien escrito. (El bloque
+   «Pólitica de privacidad» tiene la misma errata; en local también está
+   corregido, aunque no está colocado en ninguna región.)
 3. **Título de la página de privacidad.** Contenido → «Pólitica de privacidad
    y protección de datos» → Editar → título `Política de privacidad y
    protección de datos` → Crear nueva revisión → Guardar.
+
+El pie va en tres columnas (`css/footer.css`, apartado 3): redes, horarios y
+textos legales. TikTok y WhatsApp no están entre las redes del módulo: los añade
+`esn_redesign_preprocess_social_media_links_platforms()`, donde están sus
+enlaces. Las demás se cambian en el bloque de redes sociales.
 
 ## Silvio en la esquina (todas las páginas)
 
@@ -317,6 +325,10 @@ nada en el panel: las traducciones están en `textos/cookies.php` y sustituyen a
 los textos en inglés que trae el módulo COOKiES. Si se escribe otro texto en
 Configuración → COOKiES, se ve ese. Si se añade un servicio o un grupo nuevo,
 sus textos se escriben ya en español en el panel o se añaden a ese archivo.
+
+El aspecto está en `css/cookies.css`: una tarjeta abajo, para que en el móvil no
+tape media pantalla. «Rechazar» y «Aceptar» tienen que verse igual de claros: lo
+pide la normativa.
 
 La página «Información sobre las cookies» (`/cookies/documentation`) la genera
 el módulo aparte y sigue en inglés.

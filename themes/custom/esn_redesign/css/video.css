@@ -109,6 +109,40 @@
   background: rgba(255, 255, 255, 0.3);
 }
 
+/* Baja a «¿Acabas de llegar a Sevilla?»: lo primero que se puede hacer sin
+   salir de la web. */
+.esn-video .esn-video__llegar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin-top: 22px;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--esn-orange);
+  color: var(--esn-dark-blue);
+  font: 700 1.05rem/1.2 var(--font-base);
+  text-decoration: none;
+  transition: transform 0.15s ease-out, background-color 0.2s ease;
+}
+
+.esn-video .esn-video__llegar::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--flecha) center / contain no-repeat;
+  mask: var(--flecha) center / contain no-repeat;
+  --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v15M5.5 12.5L12 19l6.5-6.5'/%3E%3C/svg%3E");
+}
+
+.esn-video .esn-video__llegar:focus-visible {
+  border-radius: 9999px;
+}
+
 .esn-video__linea span {
   display: block;
   height: 100%;
@@ -169,6 +203,17 @@
   border-radius: 999px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .esn-video .esn-video__llegar:hover {
+    background: #ffa31a;
+    transform: scale(1.05);
+  }
+}
+
+.esn-video .esn-video__llegar:active {
+  transform: scale(0.97);
+}
+
 @media (hover: hover) {
   .esn-video h2 a:hover::after {
     transform: translateX(6px);
@@ -206,7 +251,19 @@
   }
 }
 
+/* El botón de los recién llegados baja suave hasta su sección. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.esn-video) {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .esn-video .esn-video__llegar:hover,
+  .esn-video .esn-video__llegar:active {
+    transform: none;
+  }
+
   .esn-video__pelicula,
   .esn-video h2 a::after {
     transition: none !important;

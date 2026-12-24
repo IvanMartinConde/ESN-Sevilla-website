@@ -10,6 +10,7 @@ global-styling:
       css/components.css: {}
       css/events.css: {}
       css/footer.css: {}
+      css/cookies.css: {}
       css/widget.css: {}
       css/movimiento.css: {}
       css/portada.css: {}

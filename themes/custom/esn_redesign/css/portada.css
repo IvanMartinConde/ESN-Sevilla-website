@@ -461,6 +461,11 @@
   transform: translateX(3px);
 }
 
+/* Aire al llegar desde el botón del vídeo. */
+.esn-pasos .esn-pasos__titulo {
+  scroll-margin-top: 1.5rem;
+}
+
 .esn-pasos .esn-paso__enlace:focus-visible {
   outline: 3px solid var(--esn-dark-blue);
   outline-offset: 3px;

@@ -129,7 +129,8 @@
 
     pintar();
     seccion.querySelector('picture').after(pelicula);
-    seccion.querySelector('.esn-video__textos').append(linea);
+    var textos = seccion.querySelector('.esn-video__textos');
+    textos.insertBefore(linea, textos.querySelector('.esn-video__llegar'));
     seccion.querySelector('.esn-video__pie').append(mandos);
 
     if ('IntersectionObserver' in window) {
