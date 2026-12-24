@@ -27,7 +27,7 @@ sevillana delante del sol. Está en `css/fondos.css`, los dibujos en
 aplica solo, sin tocar nada en Drupal, pero depende de este orden: cada sección
 empieza con el color en el que acaba la anterior.
 
-## Vídeo de la portada y barra transparente
+## Vídeo de la portada y barra
 
 Es lo primero que se ve. El estilo está en `css/video.css` y el funcionamiento
 en `js/video.js`; el contenido es un bloque.
@@ -42,7 +42,8 @@ en `js/video.js`; el contenido es un bloque.
    visible solo en `<front>`.
 4. Vaciar la caché.
 
-Hasta que no se crea el bloque, la portada y la barra se ven como antes.
+Hasta que no se crea el bloque, la portada empieza por la sección siguiente, con
+la barra clara encima.
 
 **El vídeo** es un MP4 propio, no el de YouTube (saldrían encima sus botones y
 habría que esperar a que se acepten las cookies). Se indica en la primera línea
@@ -55,10 +56,11 @@ en la calle), a 1080p y, para el móvil, a 720p; las dos fotos son su primer
 fotograma. Para cambiarlo: los dos vídeos, las dos fotos, el título, el texto y
 el enlace.
 
-**La barra** solo es transparente en la portada y solo si está ese bloque. Al
-bajar cambia entre blanco y oscuro según la sección que tiene debajo: las
-oscuras están en `initBarra()` de `js/video.js`. Si se añade una sección oscura,
-hay que ponerla ahí.
+**La barra** es la misma en toda la web (`css/barra.css` y `js/barra.js`) y
+acompaña al bajar. Encima del vídeo es transparente; en lo demás es un cristal
+claro u oscuro según lo que tiene debajo: las secciones que pueden ser oscuras
+están en `CANDIDATAS`, al principio de `js/barra.js`. Si se añade una, hay que
+ponerla ahí.
 
 ## La estrella que sigue al cursor
 

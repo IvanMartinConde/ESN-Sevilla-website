@@ -47,9 +47,17 @@ html, body {
 
 /* Solo se desplaza la página (html). Con overflow-x en los dos, el body tenía
    su propio desplazamiento de 1 px y se tragaba el gesto al cambiar de
-   sentido: la página se quedaba pillada. */
+   sentido: la página se quedaba pillada. «clip» recorta sin crear otro
+   desplazamiento, y así la barra puede quedarse pegada arriba. */
 body {
   overflow-y: hidden !important;
+}
+
+@supports (overflow: clip) {
+  body {
+    overflow: visible !important;
+    overflow-x: clip !important;
+  }
 }
 
 *, *::before, *::after {
