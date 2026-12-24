@@ -1,0 +1,83 @@
+{#
+/**
+ * @file
+ * Página de un descuento, sea local, nacional o internacional: un billete con
+ * lo que se necesita a la izquierda y las condiciones (el texto del contenido) a
+ * la derecha. Los datos salen de _esn_redesign_pagina_descuento()
+ * (esn_redesign.theme); el estilo está en css/descuento.css, encima del de los
+ * locales (css/locales.css), y el botón de copiar en js/locales.js.
+ */
+#}
+{% import '@esn_redesign/views/views-view--partners-locales.html.twig' as pieza %}
+{% set d = descuento %}
+
+<article class="esn-locales esn-locales--papel esn-descuento esn-descuento--{{ d.clase }}{{ d.corto ? '' : ' esn-descuento--solo' }}">
+  <div class="esn-locales__cabecera esn-locales__cabecera--ancha">
+    <h1 class="esn-locales__titulo">{{ d.nombre }}</h1>
+    {% if d.corto %}
+      <p>Uno de los <a href="{{ d.lista }}">descuentos {{ d.clase }}</a> de tu ESNcard.</p>
+    {% else %}
+      <p>Mira también los <a href="{{ d.lista }}">descuentos {{ d.clase }}</a> de tu ESNcard.</p>
+    {% endif %}
+  </div>
+
+  <div class="esn-descuento__billete">
+    <div class="esn-descuento__parte">
+      <div class="esn-descuento__dibujo{{ d.dibujo ? ' esn-descuento__dibujo--' ~ d.dibujo }}">
+        {% if d.x is defined %}
+          <div class="esn-descuento__maqueta" style="--x:{{ d.x }};--y:{{ d.y }}">
+            <img src="{{ carpeta }}/mapa/sevilla.webp" width="2400" height="1220" alt="">
+            <span class="esn-descuento__globo">{{ d.nombre }}</span>
+          </div>
+        {% elseif d.clase == 'internacionales' %}
+          {% if d.dibujo and d.dibujo != 'avion' %}
+            <img src="{{ carpeta }}/europa/{{ d.dibujo }}.svg" width="320" height="220" alt="">
+          {% else %}
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="{{ carpeta }}/cielo/avioneta-quieta.svg">
+              <img src="{{ carpeta }}/cielo/avioneta.svg" width="340" height="178" alt="">
+            </picture>
+          {% endif %}
+        {% endif %}
+      </div>
+      {% if d.corto %}
+        <div class="esn-descuento__datos">
+          {{ pieza.cifra(d) }}
+          {% if d.en %}<p class="esn-descuento__en">{{ d.en }}</p>{% endif %}
+          {% if d.donde %}<p class="esn-descuento__donde">{{ d.donde }}</p>{% endif %}
+          {% if d.codigo %}
+            <p class="esn-locales__codigo">
+              <span>Código <b translate="no">{{ d.codigo }}</b></span>
+              <button type="button" class="esn-locales__copiar" data-codigo="{{ d.codigo }}">{{ pieza.icono() }}<span>Copiar</span><span class="visually-hidden"> el código</span></button>
+            </p>
+          {% endif %}
+          {% if d.botones %}
+            <p class="esn-locales__acciones">
+              {% for boton in d.botones %}
+                <a class="{{ loop.first ? 'esn-locales__boton' : 'esn-locales__enlace' }}" href="{{ boton.url }}" target="_blank" rel="noopener noreferrer">{{ boton.texto }}</a>
+              {% endfor %}
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="esn-descuento__resto">
+      <div class="esn-descuento__texto">
+        {% if d.logo %}<img class="esn-descuento__logo{{ d.logo_cuadrado ? ' esn-descuento__logo--cuadrado' }}" src="{{ d.logo }}" alt="">{% endif %}
+        {{ content.body }}
+      </div>
+      {% if otros %}
+        <div class="esn-descuento__otros">
+          <h2>{{ otros.titulo }}</h2>
+          <ul>
+            {% for otro in otros.descuentos %}
+              <li>{{ pieza.cifra(otro) }}<span><a href="{{ otro.url }}">{{ otro.nombre }}</a> {{ otro.en }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <p class="visually-hidden" role="status" data-copiado></p>
+</article>

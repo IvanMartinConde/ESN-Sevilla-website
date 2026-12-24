@@ -22,6 +22,7 @@ global-styling:
       css/descuentos.css: {}
       css/locales.css: {}
       css/europa.css: {}
+      css/descuento.css: {}
       css/video.css: {}
       css/nubes.css: {}
       css/tarjeta.css: {}

@@ -176,11 +176,25 @@ function _esn_redesign_es_descuentos(array $variables) {
 }
 
 /**
+ * La página de un descuento, sea local, nacional o internacional. Sin el módulo
+ * esn_descuentos no hay casillas y se queda la plantilla normal.
+ */
+function _esn_redesign_es_un_descuento(array $variables) {
+  $nodo = $variables['elements']['#node'];
+  return $variables['elements']['#view_mode'] === 'full'
+    && in_array($nodo->bundle(), ['partners', 'partner_nacional', 'partner_internacional'], TRUE)
+    && $nodo->hasField('field_descuento_corto');
+}
+
+/**
  * Implements hook_theme_suggestions_HOOK_alter() for node.
  */
 function esn_redesign_theme_suggestions_node_alter(array &$suggestions, array $variables) {
   if (_esn_redesign_es_descuentos($variables)) {
     $suggestions[] = 'node__descuentos';
+  }
+  elseif (_esn_redesign_es_un_descuento($variables)) {
+    $suggestions[] = 'node__descuento';
   }
 }
 
@@ -190,6 +204,9 @@ function esn_redesign_theme_suggestions_node_alter(array &$suggestions, array $v
 function esn_redesign_preprocess_node(array &$variables) {
   if (_esn_redesign_es_descuentos($variables)) {
     _esn_redesign_pagina_descuentos($variables);
+  }
+  elseif (_esn_redesign_es_un_descuento($variables)) {
+    _esn_redesign_pagina_descuento($variables);
   }
 }
 
@@ -294,25 +311,14 @@ function _esn_redesign_descuentos_locales(array &$variables) {
     $descuento['donde'] = $nodo->get('field_descuento_donde')->value;
     $descuento['enlace'] = $nodo->get('field_descuento_enlace')->isEmpty() ? '' : $nodo->get('field_descuento_enlace')->first()->getUrl()->toString();
 
-    $punto = array_map('floatval', preg_split('/\s+/', trim($nodo->get('field_descuento_mapa')->value ?? '')));
-    if (count($punto) >= 2) {
-      $punto += [2 => 0.45];
-      foreach (['ordenador' => ['x', 'y'], 'movil' => ['xm', 'ym']] as $dibujo => $ejes) {
-        foreach ($ejes as $i => $eje) {
-          [$origen, $sur, $este, $alto] = array_column($maqueta[$dibujo], $i);
-          $descuento[$eje] = round($origen + $punto[0] * $sur + $punto[1] * $este + $punto[2] * $alto, 2);
-        }
-      }
-      if ($descuento['corto'] !== '') {
-        $variables['puntos'][] = $descuento + [
-          'sur' => $punto[0],
-          // Los destacados, antes; entre ellos, el más cerca de la Catedral.
-          'lejos' => hypot($punto[0] - 8.35, $punto[1] - 5.7) + ($nodo->get('field_descuento_destacado')->value ? 0 : 100),
-        ];
-      }
-      else {
-        unset($descuento['x']);
-      }
+    $punto = $descuento['corto'] === '' ? [] : _esn_redesign_descuento_punto($nodo, $maqueta);
+    if ($punto) {
+      $descuento += array_diff_key($punto, ['sur' => 0, 'este' => 0]);
+      $variables['puntos'][] = $descuento + [
+        'sur' => $punto['sur'],
+        // Los destacados, antes; entre ellos, el más cerca de la Catedral.
+        'lejos' => hypot($punto['sur'] - 8.35, $punto['este'] - 5.7) + ($nodo->get('field_descuento_destacado')->value ? 0 : 100),
+      ];
     }
     $grupos[$nodo->get('field_descuento_grupo')->value ?: 'otros'][] = $descuento;
   }
@@ -324,6 +330,140 @@ function _esn_redesign_descuentos_locales(array &$variables) {
 
   $variables['grupos'] = _esn_redesign_descuentos_grupos($grupos, 'field_descuento_grupo');
   $variables['#cache']['tags'][] = 'node_list:partners';
+}
+
+/**
+ * El sitio de un local en la maqueta de Sevilla, en tanto por ciento: «x» e «y»
+ * en la imagen de ordenador, «xm» e «ym» en la de móvil. Vacío si no tiene.
+ */
+function _esn_redesign_descuento_punto(Node $nodo, array $maqueta) {
+  $punto = array_map('floatval', preg_split('/\s+/', trim($nodo->get('field_descuento_mapa')->value ?? '')));
+  if (count($punto) < 2) {
+    return [];
+  }
+  $punto += [2 => 0.45];
+  $sitio = ['sur' => $punto[0], 'este' => $punto[1]];
+  foreach (['ordenador' => ['x', 'y'], 'movil' => ['xm', 'ym']] as $dibujo => $ejes) {
+    foreach ($ejes as $i => $eje) {
+      [$origen, $sur, $este, $alto] = array_column($maqueta[$dibujo], $i);
+      $sitio[$eje] = round($origen + $punto[0] * $sur + $punto[1] * $este + $punto[2] * $alto, 2);
+    }
+  }
+  return $sitio;
+}
+
+/**
+ * Página de un descuento: un billete con el número, el código y el botón a la
+ * izquierda y las condiciones a la derecha. Plantilla: node--descuento.html.twig.
+ */
+function _esn_redesign_pagina_descuento(array &$variables) {
+  $nodo = $variables['node'];
+  $valor = fn($casilla) => $nodo->hasField("field_descuento_$casilla") ? trim($nodo->get("field_descuento_$casilla")->value ?? '') : '';
+  $enlace = fn($casilla) => $nodo->hasField("field_descuento_$casilla") && !$nodo->get("field_descuento_$casilla")->isEmpty()
+    ? $nodo->get("field_descuento_$casilla")->first()->getUrl()->toString() : '';
+  $imagenes = \Drupal::service('extension.list.theme')->getPath('esn_redesign') . '/images';
+  [$clase, $lista, $grupo] = [
+    'partners' => ['locales', '/descuentos', 'grupo'],
+    'partner_nacional' => ['nacionales', '/descuentosnacionales', 'tema'],
+    'partner_internacional' => ['internacionales', '/descuentosinternacionales', 'dibujo'],
+  ][$nodo->bundle()];
+
+  $descuento = _esn_redesign_descuento($nodo) + [
+    'clase' => $clase,
+    'lista' => \Drupal\Core\Url::fromUserInput($lista)->toString(),
+    'codigo' => $valor('codigo'),
+    'dibujo' => $valor('dibujo'),
+    'botones' => [],
+  ];
+  $web = $enlace('web') ?: $enlace('enlace');
+  $donde = $valor('donde');
+  $texto_web = 'Ir a su web';
+
+  if ($clase === 'locales') {
+    $descuento += _esn_redesign_descuento_punto($nodo, json_decode(file_get_contents(DRUPAL_ROOT . "/$imagenes/mapa/maqueta.json"), TRUE));
+    $texto_web = str_contains($web, 'instagram.com') ? 'Ir a su Instagram' : $texto_web;
+    if (isset($descuento['x']) && $donde !== '') {
+      $descuento['botones'][] = [
+        'texto' => 'Cómo llegar',
+        'url' => 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($descuento['nombre'] . ', ' . $donde . ', Sevilla'),
+      ];
+    }
+  }
+  elseif ($clase === 'internacionales') {
+    $texto_web = 'Ir a ' . _esn_redesign_descuento_destino($web, $descuento['nombre']);
+  }
+  if ($web !== '') {
+    $boton = ['texto' => $texto_web, 'url' => $web];
+    // Con código, lo primero es la web donde se pone.
+    $descuento['codigo'] !== '' ? array_unshift($descuento['botones'], $boton) : $descuento['botones'][] = $boton;
+  }
+  // «En su web» o «Por internet» ya lo dice el botón.
+  $sobra = $clase === 'locales' ? !isset($descuento['x']) : $donde === 'En su web';
+  $descuento['donde'] = $web !== '' && $sobra ? '' : $donde;
+
+  $logo = $nodo->get('field_image')->entity;
+  if ($logo && file_exists($logo->getFileUri())) {
+    $imagen = $nodo->get('field_image')->first();
+    $descuento['logo'] = \Drupal\image\Entity\ImageStyle::load('large')->buildUrl($logo->getFileUri());
+    // Los cuadrados suelen traer mucho margen alrededor: se ven más grandes.
+    $descuento['logo_cuadrado'] = $imagen->width < 1.5 * $imagen->height;
+  }
+
+  $variables['descuento'] = $descuento;
+  $variables['carpeta'] = base_path() . $imagenes;
+  $variables['otros'] = _esn_redesign_descuentos_parecidos($nodo, "field_descuento_$grupo");
+  $variables['#cache']['tags'][] = 'node_list:' . $nodo->bundle();
+}
+
+/**
+ * Hasta tres descuentos más del mismo grupo, siguiendo el orden alfabético desde
+ * este, para que salgan todos alguna vez. Los internacionales no tienen grupos.
+ */
+function _esn_redesign_descuentos_parecidos(Node $nodo, $casilla) {
+  $grupo = $casilla === 'field_descuento_dibujo' ? NULL : $nodo->get($casilla)->value;
+  $ids = \Drupal::entityQuery('node')->accessCheck(TRUE)
+    ->condition('type', $nodo->bundle())
+    ->condition('status', 1)
+    ->condition('nid', $nodo->id(), '<>')
+    ->exists('field_descuento_corto')
+    ->execute();
+  $todos = Node::loadMultiple($ids);
+  $del_grupo = array_filter($todos, fn($otro) => $grupo !== NULL && $otro->get($casilla)->value === $grupo);
+
+  if ($del_grupo) {
+    $nombres = $nodo->get($casilla)->getFieldDefinition()->getFieldStorageDefinition()->getSetting('allowed_values');
+    // Los nombres que no encajan detrás de «También para…».
+    $titulo = [
+      'deporte' => 'También para hacer deporte',
+      'vivir' => 'También para encontrar dónde vivir',
+      'compras' => 'También para tus compras y planes',
+    ][$grupo] ?? 'También para ' . mb_strtolower($nombres[$grupo] ?? '');
+  }
+  else {
+    $titulo = [
+      'partners' => 'Más descuentos en Sevilla',
+      'partner_nacional' => 'Más descuentos en España',
+      // ESN Internacional no es un descuento.
+      'partner_internacional' => $nodo->get('field_descuento_corto')->isEmpty() ? 'Descuentos por Europa' : 'También por Europa',
+    ][$nodo->bundle()];
+  }
+
+  $nombre = mb_strtolower(trim($nodo->label()));
+  $lista = array_map('_esn_redesign_descuento', $del_grupo ?: $todos);
+  foreach ($lista as &$otro) {
+    $clave = mb_strtolower($otro['nombre']);
+    $otro['puesto'] = [$clave < $nombre, $clave];
+  }
+  unset($otro);
+  usort($lista, fn($a, $b) => $a['puesto'] <=> $b['puesto']);
+  return $lista ? ['titulo' => $titulo, 'descuentos' => array_slice($lista, 0, 3)] : NULL;
+}
+
+/**
+ * Adónde lleva el botón de un internacional: muchos se consiguen en ESNcard.org.
+ */
+function _esn_redesign_descuento_destino($enlace, $nombre) {
+  return preg_match('~^https?://(www\.)?esncard\.org(/|$)~', $enlace) ? 'ESNcard.org' : $nombre;
 }
 
 /**
@@ -388,9 +528,7 @@ function _esn_redesign_descuentos_internacionales(array &$variables) {
     $descuento['codigo'] = trim($nodo->get('field_descuento_codigo')->value ?? '');
     $descuento['dibujo'] = $nodo->get('field_descuento_dibujo')->value;
     $descuento['enlace'] = $nodo->get('field_descuento_enlace')->isEmpty() ? '' : $nodo->get('field_descuento_enlace')->first()->getUrl()->toString();
-    // El botón dice adónde lleva: muchos se consiguen en ESNcard.org.
-    $en_esncard = preg_match('~^https?://(www\.)?esncard\.org(/|$)~', $descuento['enlace']);
-    $descuento['destino'] = $en_esncard ? 'ESNcard.org' : $descuento['nombre'];
+    $descuento['destino'] = _esn_redesign_descuento_destino($descuento['enlace'], $descuento['nombre']);
     $puesto = array_search($descuento['dibujo'], $dibujos, TRUE);
     $descuento['puesto'] = $puesto === FALSE ? count($dibujos) : $puesto;
     $variables['descuentos'][] = $descuento;

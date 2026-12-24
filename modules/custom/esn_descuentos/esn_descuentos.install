@@ -62,6 +62,7 @@ function esn_descuentos_install($is_syncing) {
   }
 
   _esn_descuentos_locales();
+  _esn_descuentos_locales_webs();
   _esn_descuentos_nacionales();
   _esn_descuentos_internacionales();
 }
@@ -88,6 +89,14 @@ function esn_descuentos_update_9002() {
 function esn_descuentos_update_9003() {
   _esn_descuentos_crear('partner_internacional', ['como', 'codigo', 'enlace', 'dibujo']);
   _esn_descuentos_internacionales();
+}
+
+/**
+ * Añade el código y la web de los descuentos locales.
+ */
+function esn_descuentos_update_9004() {
+  _esn_descuentos_crear('partners', ['codigo', 'web']);
+  _esn_descuentos_locales_webs();
 }
 
 /**
@@ -149,6 +158,28 @@ function _esn_descuentos_locales() {
     'Lobster' => ['SIM', 'Tarifas de móvil y fibra', 'compras', 'En nuestra oficina', NULL],
   ];
   _esn_descuentos_rellenar('partners', ['corto', 'en', 'grupo', 'donde', 'mapa', 'enlace'], $locales);
+}
+
+/**
+ * Coloca el código y la web de los locales y rellena los que ya hay.
+ */
+function _esn_descuentos_locales_webs() {
+  \Drupal::service('entity_display.repository')->getFormDisplay('node', 'partners')
+    ->setComponent('field_descuento_codigo', ['type' => 'string_textfield', 'weight' => 20])
+    ->setComponent('field_descuento_web', ['type' => 'link_default', 'weight' => 21])
+    ->save();
+
+  // Título => su web, código. Son los que ya ponía en la página de cada uno.
+  $webs = [
+    'Spotahome' => ['https://spotahome.sjv.io/vnQgDA', 'ESNSEV25'],
+    'Sevici' => ['https://www.sevici.es'],
+    'PANDORA' => ['https://www.fourvenues.com/it/junta-directiva-esn-sevilla/events'],
+    'Cuesta Sport' => ['https://www.cuestasport.com/', 'ESNCARD26'],
+    'Tu Tortilla' => ['https://www.tutortilla.es'],
+    'Connectivity' => ['https://www.connectivityglobal.com/spain-connect-esim/?connectivity_ref=esnsevilla', 'ESNSEVILLA'],
+    'Piki Clubs' => ['https://www.instagram.com/pikiclubs/'],
+  ];
+  _esn_descuentos_rellenar('partners', ['web', 'codigo'], $webs);
 }
 
 /**

@@ -507,6 +507,29 @@ noche. Sale de la vista «partners_internacionales».
 - «ESN Internacional» no es un descuento: sale debajo del billete, como enlace.
   Se reconoce por el título.
 
+### Página de cada descuento
+
+Todos los descuentos (locales, nacionales e internacionales) usan la misma
+plantilla, `templates/content/node--descuento.html.twig`, con el estilo en
+`css/descuento.css`. Los datos los prepara `_esn_redesign_pagina_descuento()`
+(`esn_redesign.theme`) con las casillas de cada contenido:
+
+- **Dibujo:** los locales con «Punto en el mapa» salen con su trozo de maqueta;
+  los demás, con la Giralda. Los nacionales llevan la Plaza de España y los
+  internacionales su propio dibujo.
+- **Botones:** «Cómo llegar» si está en el mapa, y «Ir a su web» si tiene web.
+  En los locales la web se escribe en la casilla «Su web» y el código en
+  «Código» (son nuevas, las crea `esn_descuentos_update_9004()`).
+- **Logo:** la imagen del contenido. Si no tiene, no sale nada.
+- **Al final:** hasta tres descuentos del mismo grupo. Se eligen solos.
+- **Sin «En corto»** (ESN Internacional, que no es un descuento) sale a una
+  columna, sin cifra ni botones.
+
+El texto se edita en Drupal, en el cuerpo del contenido: empieza por el título
+«Cómo se usa», después las condiciones y al final «Sobre…» (títulos de nivel 2).
+La copia de cada texto está en `bloques/descuentos/<número>-<nombre>.html`. Son
+datos, así que llegan a producción al importar la base de datos.
+
 ## Página ESNcard (`/esncard`)
 
 Archivo: `bloques/pagina-esncard.html`. No es un bloque: es el cuerpo de la

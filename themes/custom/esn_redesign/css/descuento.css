@@ -1,0 +1,387 @@
+/* ===================================================
+   LA PÁGINA DE CADA DESCUENTO, local, nacional o internacional
+   Un billete: a la izquierda el dibujo, el número, el código y el botón; a la
+   derecha las condiciones y otros descuentos parecidos.
+   Va encima de css/locales.css (cielo, botones y código).
+   Plantilla: node--descuento.html.twig.
+   =================================================== */
+.esn-descuento__billete {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  margin: 2.4rem var(--lado) 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(46, 49, 146, 0.16);
+}
+
+.esn-descuento__parte {
+  border-right: 2px dashed #b4bfdb;
+}
+
+/* ---------- El dibujo ---------- */
+.esn-descuento__dibujo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 22px 0 0;
+}
+
+.esn-descuento--locales .esn-descuento__dibujo {
+  background:
+    url('../images/cielo/giralda-quieta.svg') 71% 100% / 1160px auto no-repeat,
+    linear-gradient(90deg, #ffe9c6, #ffe0c4);
+}
+
+.esn-descuento--nacionales .esn-descuento__dibujo {
+  background:
+    url('../images/cielo/plaza.svg') 50% 100% / 800px auto no-repeat,
+    linear-gradient(#ffe2cd, #fbe0dc);
+}
+
+.esn-descuento--internacionales .esn-descuento__dibujo {
+  background: linear-gradient(#ffd9b0, #fbe6d6);
+}
+
+.esn-descuento .esn-descuento__dibujo--autobus {
+  background: linear-gradient(#fbe6d6, #b7e0f8);
+}
+
+.esn-descuento .esn-descuento__dibujo--maleta {
+  background: linear-gradient(#b7e0f8, #a9d3f2 55%, #f6cfae);
+}
+
+.esn-descuento .esn-descuento__dibujo--velas {
+  background: linear-gradient(#f6cfae, #e79a86 45%, #7a5a9c);
+}
+
+.esn-descuento .esn-descuento__dibujo--libro {
+  background: linear-gradient(#7a5a9c, #3b3f8f 50%, #23266f);
+}
+
+.esn-descuento--internacionales .esn-descuento__dibujo img {
+  display: block;
+  width: 280px;
+  height: auto;
+}
+
+/* El trozo de Sevilla donde está el local. No se sale nunca de la imagen. */
+.esn-descuento .esn-descuento__maqueta {
+  --ancho: 1500px;
+  --alto: 762px;
+  position: absolute;
+  top: clamp(100% - var(--alto), 45% - var(--y) * var(--alto) / 100, 0px);
+  left: clamp(100% - var(--ancho), 50% - var(--x) * var(--ancho) / 100, 0px);
+  width: var(--ancho);
+  height: var(--alto);
+}
+
+.esn-descuento__maqueta img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.esn-descuento__globo {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  padding: 0 11px;
+  border-radius: 99px;
+  background: var(--esn-orange, #f39200);
+  box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(30, 30, 90, 0.35);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 28px;
+  color: #0f172a;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+}
+
+/* ---------- Lo que se necesita ---------- */
+/* Acompaña al bajar cuando las condiciones son largas. */
+.esn-descuento__datos {
+  position: sticky;
+  top: 100px;
+  padding: 1.9rem 2.2rem 2.2rem;
+}
+
+.esn-descuento .esn-descuento__datos > .esn-locales__cifra {
+  display: block;
+  font-size: 6.2rem;
+  line-height: 0.9;
+}
+
+.esn-descuento .esn-descuento__datos > .esn-locales__cifra--texto {
+  font-size: 3.2rem;
+  line-height: 1;
+}
+
+.esn-descuento .esn-descuento__en {
+  margin: 0.8rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.esn-descuento .esn-descuento__donde {
+  margin: 0.2rem 0 0;
+  font-size: 1.05rem;
+  color: #475569;
+}
+
+.esn-descuento .esn-descuento__datos .esn-locales__codigo {
+  margin-top: 1.2rem;
+}
+
+.esn-descuento .esn-descuento__datos .esn-locales__acciones {
+  margin-top: 1.2rem;
+}
+
+/* ---------- Las condiciones ---------- */
+.esn-descuento__resto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 2.4rem 3rem 2rem;
+}
+
+.esn-descuento .esn-descuento__texto .esn-descuento__logo {
+  float: right;
+  width: 110px;
+  height: 56px;
+  margin: -0.3rem -0.4rem 0.6rem 1.6rem;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: 100% 0;
+}
+
+.esn-descuento .esn-descuento__texto .esn-descuento__logo--cuadrado {
+  height: 110px;
+  margin-top: -1.3rem;
+}
+
+.esn-descuento__texto {
+  display: flow-root;
+  /* El logo cuadrado sube un poco para quedar a la altura del título. */
+  margin-top: -1.4rem;
+  padding-top: 1.4rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: #334155;
+  overflow-wrap: break-word;
+}
+
+.esn-descuento :is(.esn-descuento__texto, .esn-descuento__otros) h2 {
+  margin: 0;
+  padding: 0;
+  font: 900 1.45rem/1.2 var(--font-base);
+  letter-spacing: -0.02em;
+  color: var(--esn-dark-blue);
+  text-align: left;
+}
+
+.esn-descuento .esn-descuento__texto * + h2 {
+  margin-top: 1.9rem;
+}
+
+.esn-descuento .esn-descuento__texto h3 {
+  margin: 1.2rem 0 0;
+  padding: 0;
+  font: 700 1.1rem/1.4 var(--font-base);
+  color: #0f172a;
+}
+
+.esn-descuento .esn-descuento__texto p {
+  margin: 0.6rem 0 0;
+}
+
+.esn-descuento .esn-descuento__texto :is(ul, ol) {
+  margin: 0.7rem 0 0;
+  padding: 0 0 0 1.4rem;
+}
+
+.esn-descuento .esn-descuento__texto ul {
+  list-style: disc;
+}
+
+.esn-descuento .esn-descuento__texto ol {
+  list-style: decimal;
+}
+
+.esn-descuento .esn-descuento__texto :is(ul, ol, li, li *) {
+  font-family: var(--font-base);
+}
+
+.esn-descuento .esn-descuento__texto li {
+  margin: 0.4rem 0;
+  padding-left: 0.3rem;
+}
+
+.esn-descuento .esn-descuento__texto li::marker {
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+}
+
+.esn-descuento .esn-descuento__texto a {
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.esn-descuento .esn-descuento__texto a:focus-visible {
+  border-radius: 6px;
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+.esn-descuento .esn-descuento__texto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  margin-top: 1rem;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* ---------- Otros parecidos ---------- */
+.esn-descuento__otros {
+  margin-top: auto;
+  padding-top: 2.4rem;
+}
+
+.esn-descuento .esn-descuento__otros ul {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.esn-descuento .esn-descuento__otros li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.72rem 0;
+  border-top: 1px solid #d3ddee;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  color: #475569;
+  list-style: none;
+}
+
+.esn-descuento .esn-descuento__otros a {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+/* Se puede pulsar toda la fila. */
+.esn-descuento__otros a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.esn-descuento .esn-descuento__otros a:focus-visible {
+  outline: 0;
+}
+
+.esn-descuento__otros a:focus-visible::after {
+  border-radius: 8px;
+  outline: 3px solid var(--esn-dark-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-descuento .esn-descuento__otros a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------- Sin número: no es un descuento (ESN Internacional) ---------- */
+.esn-descuento--solo .esn-descuento__billete {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.esn-descuento--solo .esn-descuento__parte {
+  border: 0;
+}
+
+.esn-descuento--solo .esn-descuento__texto {
+  max-width: 46rem;
+}
+
+.esn-descuento--solo .esn-descuento__dibujo {
+  border-radius: 22px 22px 0 0;
+}
+
+@media (max-width: 1100px) and (min-width: 861px) {
+  .esn-descuento__billete {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+
+  .esn-descuento__datos {
+    padding: 1.7rem 1.6rem 2rem;
+  }
+
+  .esn-descuento__resto {
+    padding: 2rem 2rem 1.6rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .esn-descuento__billete {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.6rem;
+  }
+
+  .esn-descuento__parte {
+    border: 0;
+    border-bottom: 2px dashed #b4bfdb;
+  }
+
+  .esn-descuento__dibujo {
+    height: 180px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .esn-descuento--internacionales .esn-descuento__dibujo img {
+    width: 240px;
+  }
+
+  .esn-descuento__datos {
+    position: static;
+    padding: 1.4rem 1.25rem 1.6rem;
+  }
+
+  .esn-descuento .esn-descuento__datos > .esn-locales__cifra {
+    font-size: 5rem;
+  }
+
+  .esn-descuento .esn-descuento__datos > .esn-locales__cifra--texto {
+    font-size: 2.6rem;
+  }
+
+  .esn-descuento__resto {
+    padding: 1.6rem 1.25rem 1.2rem;
+  }
+
+  .esn-descuento .esn-descuento__texto .esn-descuento__logo {
+    width: 92px;
+    height: 40px;
+    margin: -0.2rem 0 0.4rem 1rem;
+  }
+
+  .esn-descuento .esn-descuento__texto .esn-descuento__logo--cuadrado {
+    width: 64px;
+    height: 64px;
+    margin-top: -0.8rem;
+  }
+}
