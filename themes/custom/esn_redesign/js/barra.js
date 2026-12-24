@@ -17,6 +17,7 @@
     // Solo en la portada: el vídeo, con su título y sus botones, y el atardecer
     // de los vídeos de TikTok, que ya es oscuro en su último trozo.
     var video = document.querySelector('.path-frontpage .esn-video');
+    var nube = video ? video.querySelector('.esn-nubes__orilla') : null;
     var piezas = video ? video.querySelectorAll('.esn-video__textos, .esn-video__mandos') : [];
     var atardecer = document.querySelector('.path-frontpage .esn-tiktok');
     var oscuras = Array.prototype.filter.call(document.querySelectorAll(CANDIDATAS), esOscura);
@@ -33,6 +34,13 @@
         }
       }
       return false;
+    }
+
+    // Hasta dónde llega el vídeo: hasta las nubes de su pie (js/nubes.js), que
+    // ya son claras. Los primeros 130px de su imagen son casi transparentes.
+    function finDelVideo() {
+      var fin = video.getBoundingClientRect().bottom;
+      return nube ? Math.min(fin, nube.getBoundingClientRect().top + 130) : fin;
     }
 
     // El título y los botones del vídeo pasan por detrás de la barra al bajar:
@@ -59,9 +67,10 @@
       var oscura = false;
       if (video) {
         desvanecer(caja.bottom);
-        var queda = Math.min(40, video.getBoundingClientRect().bottom - caja.bottom);
+        var fin = finDelVideo();
+        var queda = Math.min(40, fin - caja.bottom);
         barra.style.setProperty('--barra-sombra', Math.max(queda, 0) + 'px');
-        sobreVideo = debajo(video);
+        sobreVideo = fin > y;
         // El vídeo ya no llega hasta abajo: cristal oscuro, para que el logo no
         // caiga sobre lo claro.
         oscura = sobreVideo && queda < 0;

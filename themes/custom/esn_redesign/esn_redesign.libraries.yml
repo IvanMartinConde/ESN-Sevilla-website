@@ -18,6 +18,7 @@ global-styling:
       css/fondos.css: {}
       css/entrada.css: {}
       css/video.css: {}
+      css/nubes.css: {}
       css/barra.css: {}
 
   js:
@@ -27,6 +28,7 @@ global-styling:
     js/tiktok.js: {}
     js/idiomas.js: {}
     js/video.js: {}
+    js/nubes.js: {}
     js/barra.js: {}
     js/cursor.js: {}
 

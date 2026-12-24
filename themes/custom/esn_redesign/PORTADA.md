@@ -62,6 +62,13 @@ claro u oscuro según lo que tiene debajo: las secciones que pueden ser oscuras
 están en `CANDIDATAS`, al principio de `js/barra.js`. Si se añade una, hay que
 ponerla ahí.
 
+**Las nubes** del pie del vídeo (`css/nubes.css`, `js/nubes.js` e imágenes en
+`images/nubes/`) salen solas, sin tocar los bloques. Al bajar suben y tapan el corte
+con la sección siguiente, y la niebla que cubre el próximo evento se abre hacia los
+lados. Cuánto asoman y cuánto suben son `--asoma` y `--sube`, al principio del CSS; a
+qué altura queda despejado el evento, el `0.58` de `js/nubes.js` (más alto, más
+tarde). Con «reducir movimiento» se queda solo el borde, quieto.
+
 ## La estrella que sigue al cursor
 
 `js/cursor.js`, con el estilo al final de `css/movimiento.css`. Solo en la

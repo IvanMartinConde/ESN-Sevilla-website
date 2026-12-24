@@ -1,0 +1,160 @@
+/* ===================================================
+   PORTADA: LAS NUBES ENTRE EL VÍDEO Y EL PRÓXIMO EVENTO
+   Al pie del vídeo asoma un borde de nubes; al bajar sube y tapa el corte. El
+   evento empieza cubierto por la niebla, que se abre hacia los lados. Las
+   piezas y el avance (--nubes, de 0 a 1) los pone js/nubes.js: sin él no hay
+   nubes y el evento se ve desde el principio.
+   =================================================== */
+
+.path-frontpage .esn-video {
+  --nube: var(--cielo-manana); /* el color con el que empieza lo de debajo */
+  --asoma: clamp(26px, 7vh, 64px); /* lo que se ve antes de bajar */
+  --sube: clamp(60px, 13vh, 120px);
+  /* A esta altura la nube ya tiene el color de lo de debajo: así no se ve la
+     unión. */
+  --llega: calc(85px + var(--asoma) + var(--sube) * 0.2);
+}
+
+.path-frontpage .block:has(+ .esn-destacado) .esn-video {
+  --nube: var(--cielo-amanecer);
+}
+
+/* El título y los botones, por encima de las nubes: suben con ellas para que no
+   los tapen. */
+.path-frontpage .esn-video:has(.esn-nubes) {
+  padding-bottom: calc(46px + var(--asoma));
+}
+
+.esn-video:has(.esn-nubes) .esn-video__pie {
+  position: relative;
+  z-index: 1;
+  transform: translateY(calc(var(--nubes, 0) * var(--sube) * -1));
+}
+
+/* ---------- El borde, al pie del vídeo ---------- */
+.esn-nubes {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.esn-nubes__detras,
+.esn-nubes__orilla {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 300px;
+  /* Las puntas de la nube están a unos 90px del borde de la imagen. */
+  transform: translateY(calc(-90px - var(--asoma) - var(--nubes, 0) * var(--sube)));
+}
+
+.esn-nubes__orilla {
+  background: linear-gradient(var(--white) 100px, var(--nube) var(--llega));
+  -webkit-mask: url('../images/nubes/orilla.webp') center top / 1600px 300px repeat-x;
+  mask: url('../images/nubes/orilla.webp') center top / 1600px 300px repeat-x;
+}
+
+/* La de detrás se desliza muy despacio. */
+.esn-nubes__detras {
+  transform: translateY(calc(-104px - var(--asoma) - var(--nubes, 0) * var(--sube) * 1.35));
+  opacity: 0.75;
+}
+
+.esn-nubes__detras::before {
+  content: '';
+  position: absolute;
+  inset: 0 -1600px 0 0;
+  background: url('../images/nubes/orilla-detras.webp') left top / 1600px 300px repeat-x;
+  animation: esn-nubes-pasan 140s linear infinite;
+}
+
+@keyframes esn-nubes-pasan {
+  to {
+    transform: translateX(-1600px);
+  }
+}
+
+/* ---------- La niebla, encima del evento ---------- */
+.esn-niebla {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+}
+
+.esn-niebla.is-despejada {
+  visibility: hidden;
+}
+
+/* Al llegar con el teclado, nada tapa el evento. */
+.esn-destacado:focus-within .esn-niebla {
+  opacity: 0;
+}
+
+.esn-niebla__fondo,
+.esn-niebla__lado {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.esn-niebla__fondo {
+  right: 0;
+  left: 0;
+  background: linear-gradient(var(--cielo-amanecer), #fff6ef 30%, #fff 60%, transparent);
+}
+
+.esn-niebla__lado {
+  /* Arriba la imagen se va aclarando, para que no se note dónde acaba el
+     vídeo. */
+  bottom: -20%;
+  width: 78%;
+  transform-origin: top;
+}
+
+.esn-niebla__lado--izquierda {
+  left: -6%;
+  background: url('../images/nubes/izquierda.webp') right top / 100% 100% no-repeat;
+}
+
+.esn-niebla__lado--derecha {
+  right: -6%;
+  background: url('../images/nubes/derecha.webp') left top / 100% 100% no-repeat;
+}
+
+@media (max-width: 768px) {
+  .path-frontpage .esn-video:has(.esn-nubes) {
+    padding-bottom: calc(24px + var(--asoma));
+  }
+
+  .esn-niebla__lado {
+    width: 88%;
+    background-size: 190% 100%;
+  }
+
+  .esn-nubes__orilla {
+    -webkit-mask-position: calc(50% + 300px) top;
+    mask-position: calc(50% + 300px) top;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-frontpage .esn-video {
+    --llega: calc(88px + var(--asoma));
+  }
+
+  .esn-nubes__detras::before {
+    animation: none;
+  }
+}
+
+@media print {
+  .esn-niebla {
+    display: none;
+  }
+}
