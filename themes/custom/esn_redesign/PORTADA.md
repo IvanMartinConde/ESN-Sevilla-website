@@ -496,6 +496,23 @@ del elegido y la lista por grupos. Sale de la vista «partners_nacionales».
   sin globo. Para añadir o quitar uno: `herramientas/maqueta/espana.html`, copiar
   los sitios a `images/mapa/espana.json` y poner el objeto en la casilla.
 
+### Descuentos internacionales (`/descuentosinternacionales`)
+
+Un billete largo con un tramo por descuento y un cielo que va del amanecer a la
+noche. Sale de la vista «partners_internacionales».
+
+- Plantilla `templates/views/views-view--partners-internacionales.html.twig`,
+  estilo `css/europa.css` (encima de `css/locales.css`) y datos en
+  `_esn_redesign_descuentos_internacionales()`.
+- En cada descuento, además de las tres casillas de siempre: «Cómo se usa»,
+  «Código» (solo si es el mismo para todos), «Dónde se consigue» (el botón dice
+  «Ir a ESNcard.org» si es de allí) y «Dibujo».
+- El orden es el de la casilla «Dibujo». Los dibujos están en `images/europa/`;
+  el avión es el de la portada. Para añadir uno: un SVG de 320×220 con el nombre
+  de la opción, y la opción en la casilla.
+- «ESN Internacional» no es un descuento: sale debajo del billete, como enlace.
+  Se reconoce por el título.
+
 ## Página ESNcard (`/esncard`)
 
 Archivo: `bloques/pagina-esncard.html`. No es un bloque: es el cuerpo de la

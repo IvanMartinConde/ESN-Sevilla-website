@@ -1,0 +1,248 @@
+/* ===================================================
+   DESCUENTOS INTERNACIONALES (/descuentosinternacionales)
+   Un billete largo con un tramo por descuento. El cielo del billete es uno solo,
+   del amanecer a la noche, así que da igual cuántos tramos haya.
+   Va encima de css/locales.css (cielo de la página, botones y código).
+   Plantilla: views-view--partners-internacionales.html.twig.
+   =================================================== */
+.esn-europa .esn-locales__cabecera p {
+  max-width: none;
+}
+
+.esn-europa__billete {
+  --tira: 300px;
+  --muesca: #0000 12.5px, #fff 13px;
+  margin: 2.4rem var(--lado) 0;
+  border-radius: 22px;
+  background: linear-gradient(#ffd9b0, #fbe6d6 20%, #b7e0f8 40%, #a9d3f2 49%, #f6cfae 60%, #e79a86 69%, #7a5a9c 80%, #3b3f8f 90%, #23266f) 0 0 / calc(var(--tira) + 30px) 100% no-repeat;
+  box-shadow: 0 14px 34px rgba(46, 49, 146, 0.16);
+}
+
+/* El papel blanco de cada tramo, con media muesca arriba y media abajo. */
+.esn-europa__tramo {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tira) 9.2rem minmax(0, 1fr) 15.8rem;
+  align-items: center;
+  min-height: 216px;
+  background:
+    radial-gradient(circle at 100% 0, var(--muesca)) right top / calc(100% - var(--tira)) 50.5% no-repeat,
+    radial-gradient(circle at 100% 100%, var(--muesca)) right bottom / calc(100% - var(--tira)) 50% no-repeat;
+}
+
+.esn-europa__tramo:first-child {
+  border-radius: 0 22px 0 0;
+  background:
+    linear-gradient(#fff, #fff) right top / calc(100% - var(--tira)) 50.5% no-repeat,
+    radial-gradient(circle at 100% 100%, var(--muesca)) right bottom / calc(100% - var(--tira)) 50% no-repeat;
+}
+
+.esn-europa__tramo:last-child {
+  border-radius: 0 0 22px;
+  background:
+    radial-gradient(circle at 100% 0, var(--muesca)) right top / calc(100% - var(--tira)) 50.5% no-repeat,
+    linear-gradient(#fff, #fff) right bottom / calc(100% - var(--tira)) 50% no-repeat;
+}
+
+.esn-europa__tramo:only-child {
+  border-radius: 0 22px 22px 0;
+  background: linear-gradient(#fff, #fff) right / calc(100% - var(--tira)) 100% no-repeat;
+}
+
+/* La línea de puntos por donde se corta. */
+.esn-europa__tramo + .esn-europa__tramo::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: var(--tira);
+  right: 14px;
+  border-top: 2px dashed #b4bfdb;
+}
+
+.esn-europa__dibujo {
+  display: grid;
+  justify-items: center;
+}
+
+.esn-europa__dibujo img {
+  display: block;
+  width: 250px;
+  height: auto;
+}
+
+.esn-europa__dibujo .esn-europa__avion {
+  width: 262px;
+}
+
+.esn-europa__numero {
+  padding-left: 2rem;
+}
+
+.esn-europa .esn-locales__cifra {
+  font-size: 3.9rem;
+}
+
+.esn-europa .esn-locales__cifra small {
+  font-size: 0.5em;
+}
+
+.esn-europa .esn-locales__cifra--texto {
+  font-size: 1.6rem;
+}
+
+.esn-europa .esn-europa__texto h2 {
+  margin: 0;
+  padding: 0;
+  font: 900 1.75rem/1.1 var(--font-base);
+  letter-spacing: -0.02em;
+  color: var(--esn-dark-blue);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.esn-europa .esn-europa__texto p {
+  margin: 0.35rem 0 0;
+  text-wrap: pretty;
+}
+
+.esn-europa .esn-europa__en {
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.esn-europa .esn-europa__como {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #56657c;
+}
+
+.esn-europa__acciones {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+  padding: 1rem 1.8rem 1rem 1.4rem;
+}
+
+.esn-europa .esn-europa__acciones .esn-locales__codigo {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  padding-left: 0.8rem;
+}
+
+@media (min-width: 981px) {
+  .esn-europa .esn-europa__acciones .esn-locales__codigo {
+    padding: 0.1rem 0.1rem 0.1rem 0.7rem;
+    font-size: 0.93rem;
+  }
+
+  .esn-europa .esn-europa__acciones .esn-locales__copiar {
+    gap: 0.3rem;
+    padding: 0 0.55rem;
+    font-size: 0.93rem;
+  }
+}
+
+.esn-europa .esn-europa__red {
+  margin: 1.6rem var(--lado) 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.esn-europa .esn-europa__red a {
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.esn-europa .esn-europa__red a:focus-visible {
+  border-radius: 6px;
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1200px) and (min-width: 981px) {
+  .esn-europa__billete {
+    --tira: 220px;
+  }
+
+  .esn-europa__tramo {
+    grid-template-columns: var(--tira) 8.4rem minmax(0, 1fr) 14.6rem;
+  }
+
+  .esn-europa__dibujo img,
+  .esn-europa__dibujo .esn-europa__avion {
+    width: 200px;
+  }
+
+  .esn-europa__numero {
+    padding-left: 1.4rem;
+  }
+
+  .esn-europa .esn-locales__cifra {
+    font-size: 3.4rem;
+  }
+
+  .esn-europa__acciones {
+    padding: 1rem;
+  }
+}
+
+/* En móvil el cielo se queda en una tira y todo lo demás va a su derecha. */
+@media (max-width: 980px) {
+  .esn-europa__billete {
+    --tira: clamp(76px, 25.6vw, 180px);
+    margin-top: 1.6rem;
+  }
+
+  .esn-europa__tramo {
+    grid-template-columns: var(--tira) minmax(0, 1fr);
+    column-gap: 1rem;
+    min-height: 0;
+    padding: 1.1rem 1rem 1.3rem 0;
+  }
+
+  .esn-europa__dibujo {
+    grid-row: 1 / 4;
+    overflow: hidden;
+  }
+
+  .esn-europa__dibujo img {
+    width: 128%;
+    max-width: none;
+    margin: 0 -14%;
+  }
+
+  .esn-europa__dibujo .esn-europa__avion {
+    width: 94%;
+    margin: 0;
+  }
+
+  .esn-europa__numero,
+  .esn-europa__texto,
+  .esn-europa__acciones {
+    grid-column: 2;
+    padding: 0;
+  }
+
+  .esn-europa .esn-locales__cifra {
+    font-size: 3.2rem;
+  }
+
+  .esn-europa .esn-locales__cifra--texto {
+    font-size: 1.5rem;
+  }
+
+  .esn-europa__texto {
+    margin: 0.5rem 0 0.9rem;
+  }
+
+  .esn-europa__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 1rem;
+  }
+}

@@ -3,8 +3,8 @@
 /**
  * @file
  * Lo que se hace al activar el módulo: colocar las casillas en los formularios,
- * destacar los primeros descuentos, rellenar los mapas de los locales y de los
- * nacionales y apagar el bloque de las banderas.
+ * destacar los primeros descuentos, rellenar los locales, los nacionales y
+ * los internacionales y apagar el bloque de las banderas.
  */
 
 use Drupal\Component\Serialization\Yaml;
@@ -36,8 +36,8 @@ function esn_descuentos_install($is_syncing) {
     ['partner_nacional', 'ALSA', '15 %', 'Viajes en bus dentro de España'],
     ['partner_nacional', 'AVIS', '15 %', 'Alquiler de coches'],
     ['partner_nacional', 'DHL', '30 %', 'En todos los envíos'],
-    ['partner_internacional', 'FlixBus', '10 %', 'Con tu código personal'],
-    ['partner_internacional', 'Ryanair', '15 %', 'Vuelos de su web'],
+    ['partner_internacional', 'FlixBus', '10 %', 'En tus viajes en autobús'],
+    ['partner_internacional', 'Ryanair', '15 %', 'En cuatro vuelos de su web'],
     ['partner_internacional', 'Stasher', '10 %', 'Para guardar la maleta'],
   ];
   foreach ($descuentos as [$tipo, $titulo, $corto, $en]) {
@@ -63,6 +63,7 @@ function esn_descuentos_install($is_syncing) {
 
   _esn_descuentos_locales();
   _esn_descuentos_nacionales();
+  _esn_descuentos_internacionales();
 }
 
 /**
@@ -79,6 +80,14 @@ function esn_descuentos_update_9001() {
 function esn_descuentos_update_9002() {
   _esn_descuentos_crear('partner_nacional', ['tema', 'codigo', 'donde', 'enlace', 'objeto']);
   _esn_descuentos_nacionales();
+}
+
+/**
+ * Añade cómo se usa, el código, el enlace y el dibujo de los internacionales.
+ */
+function esn_descuentos_update_9003() {
+  _esn_descuentos_crear('partner_internacional', ['como', 'codigo', 'enlace', 'dibujo']);
+  _esn_descuentos_internacionales();
 }
 
 /**
@@ -170,6 +179,28 @@ function _esn_descuentos_nacionales() {
     'Langoo' => ['10 %', 'Preparar el examen DELE', 'estudiar', 'libros', 'https://www.langoo.io/registro?utm_source=Affiliate+ESN&utm_medium=ESN+Platform&utm_campaign=ESN10', 'ESN10'],
   ];
   _esn_descuentos_rellenar('partner_nacional', ['corto', 'en', 'tema', 'objeto', 'enlace', 'codigo', 'donde'], $nacionales);
+}
+
+/**
+ * Coloca las casillas de los internacionales y rellena los que ya hay.
+ */
+function _esn_descuentos_internacionales() {
+  \Drupal::service('entity_display.repository')->getFormDisplay('node', 'partner_internacional')
+    ->setComponent('field_descuento_como', ['type' => 'string_textfield', 'weight' => 16])
+    ->setComponent('field_descuento_codigo', ['type' => 'string_textfield', 'weight' => 17])
+    ->setComponent('field_descuento_enlace', ['type' => 'link_default', 'weight' => 18])
+    ->setComponent('field_descuento_dibujo', ['type' => 'options_select', 'weight' => 19])
+    ->save();
+
+  // Título => número, en qué, cómo se usa, dibujo, dónde se consigue, código.
+  $internacionales = [
+    'Ryanair' => ['15 %', 'En cuatro vuelos de su web', 'Reserva al menos 28 días antes. Vale para volar hasta el 12 de junio de 2027.', 'avion', 'https://esncard.org/ryanair'],
+    'FlixBus' => ['10 %', 'En tus viajes en autobús', 'Saca tu código en ESNcard.org y ponlo antes de pagar. Puedes pedir hasta 12.', 'autobus', 'https://esncard.org/user/login?destination=/flixbus'],
+    'Stasher' => ['10 %', 'Para guardar la maleta', 'Unas horas o varios días. Elige el sitio y la fecha, y pon el código al pagar.', 'maleta', 'https://stasher.com/?ref=zwriytb', 'ESN10'],
+    'Fever' => ['10 %', 'En los conciertos Candlelight y otras experiencias', 'También en Dining in the Dark, Neon Brush y We Call It.', 'velas', 'https://fever.pxf.io/2adQNa'],
+    'Perlego' => ['15 %', 'En libros de la carrera, sin límite de lectura', 'El descuento está en ESNcard.org, al entrar con tu cuenta.', 'libro', 'https://esncard.org/user?destination=node/8692'],
+  ];
+  _esn_descuentos_rellenar('partner_internacional', ['corto', 'en', 'como', 'dibujo', 'enlace', 'codigo'], $internacionales);
 }
 
 /**

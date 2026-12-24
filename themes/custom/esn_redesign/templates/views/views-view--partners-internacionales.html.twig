@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ * Descuentos internacionales (/descuentosinternacionales): un billete largo con
+ * un tramo por descuento. Los datos salen de
+ * _esn_redesign_descuentos_internacionales() (esn_redesign.theme). El estilo
+ * está en css/europa.css, encima del de los locales (css/locales.css).
+ */
+#}
+{% import '@esn_redesign/views/views-view--partners-locales.html.twig' as pieza %}
+
+<div class="esn-locales esn-europa">
+  <div class="esn-locales__cabecera">
+    <h1 class="esn-locales__titulo">Descuentos en toda Europa</h1>
+    <p>Para volar, moverte, guardar la maleta, salir y estudiar.</p>
+  </div>
+
+  {% if descuentos %}
+    <div class="esn-europa__billete">
+      {% for d in descuentos %}
+        <section class="esn-europa__tramo">
+          <div class="esn-europa__dibujo">
+            {% if d.dibujo == 'avion' %}
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="{{ carpeta }}/cielo/avioneta-quieta.svg">
+                <img class="esn-europa__avion" src="{{ carpeta }}/cielo/avioneta.svg" width="340" height="178" alt="">
+              </picture>
+            {% elseif d.dibujo %}
+              <img src="{{ carpeta }}/europa/{{ d.dibujo }}.svg" width="320" height="220" alt="">
+            {% endif %}
+          </div>
+          <div class="esn-europa__numero">{{ pieza.cifra(d) }}</div>
+          <div class="esn-europa__texto">
+            <h2>{{ d.nombre }}</h2>
+            {% if d.en %}<p class="esn-europa__en">{{ d.en }}</p>{% endif %}
+            {% if d.como %}<p class="esn-europa__como">{{ d.como }}</p>{% endif %}
+          </div>
+          <div class="esn-europa__acciones">
+            {% if d.codigo %}
+              <p class="esn-locales__codigo">
+                <span>Código <b translate="no">{{ d.codigo }}</b></span>
+                <button type="button" class="esn-locales__copiar" data-codigo="{{ d.codigo }}">{{ pieza.icono() }}<span>Copiar</span><span class="visually-hidden"> el código de {{ d.nombre }}</span></button>
+              </p>
+            {% endif %}
+            {% if d.enlace %}
+              <a class="esn-locales__boton" href="{{ d.enlace }}" target="_blank" rel="noopener noreferrer">Ir a {{ d.destino }}{% if d.destino != d.nombre %}<span class="visually-hidden">: {{ d.nombre }}</span>{% endif %}</a>
+            {% endif %}
+            <a class="esn-locales__enlace" href="{{ d.url }}">Ver condiciones<span class="visually-hidden"> de {{ d.nombre }}</span></a>
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if esn_internacional %}
+    <p class="esn-europa__red">ESN Sevilla forma parte de <a href="{{ esn_internacional }}">ESN Internacional</a>, la red que hay detrás de tu ESNcard.</p>
+  {% endif %}
+  <p class="visually-hidden" role="status" data-copiado></p>
+</div>

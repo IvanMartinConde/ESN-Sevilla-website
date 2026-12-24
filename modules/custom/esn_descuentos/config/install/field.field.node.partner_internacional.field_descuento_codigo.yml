@@ -1,0 +1,18 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_codigo
+    - node.type.partner_internacional
+id: node.partner_internacional.field_descuento_codigo
+field_name: field_descuento_codigo
+entity_type: node
+bundle: partner_internacional
+label: 'Código'
+description: 'Solo si es el mismo para todo el mundo. Sale con un botón para copiarlo.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

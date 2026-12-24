@@ -29,6 +29,10 @@ function esn_redesign_preprocess_views_view(array &$variables) {
     _esn_redesign_descuentos_nacionales($variables);
     return;
   }
+  if ($variables['view']->id() === 'partners_internacionales') {
+    _esn_redesign_descuentos_internacionales($variables);
+    return;
+  }
   if ($variables['view']->id() !== 'mapa') {
     return;
   }
@@ -364,6 +368,47 @@ function _esn_redesign_descuentos_nacionales(array &$variables) {
   $destacados = array_filter($variables['puntos'], fn($d) => $d['destacado']) ?: $variables['puntos'];
   $variables['elegido'] = reset($destacados)['id'] ?? NULL;
   $variables['#cache']['tags'][] = 'node_list:partner_nacional';
+}
+
+/**
+ * Descuentos internacionales (vista «partners_internacionales»): un billete con
+ * un tramo por descuento. Plantilla:
+ * views-view--partners-internacionales.html.twig.
+ *
+ * El orden es el de la casilla «Dibujo»: del avión por la mañana al libro por
+ * la noche. «ESN Internacional» no es un descuento: sale debajo, como enlace.
+ */
+function _esn_redesign_descuentos_internacionales(array &$variables) {
+  $dibujos = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_descuento_dibujo');
+  $dibujos = array_keys($dibujos ? $dibujos->getSetting('allowed_values') : []);
+  $variables['carpeta'] = base_path() . \Drupal::service('extension.list.theme')->getPath('esn_redesign') . '/images';
+  $variables['descuentos'] = [];
+  $variables['esn_internacional'] = NULL;
+
+  foreach ($variables['view']->result as $fila) {
+    $nodo = $fila->_entity;
+    // Sin el módulo esn_descuentos no hay casillas ni nada que enseñar.
+    if (!$nodo instanceof Node || !$nodo->hasField('field_descuento_dibujo')) {
+      continue;
+    }
+    if (trim($nodo->label()) === 'ESN Internacional') {
+      $variables['esn_internacional'] = $nodo->toUrl()->toString();
+      continue;
+    }
+    $descuento = _esn_redesign_descuento($nodo);
+    $descuento['como'] = $nodo->get('field_descuento_como')->value;
+    $descuento['codigo'] = trim($nodo->get('field_descuento_codigo')->value ?? '');
+    $descuento['dibujo'] = $nodo->get('field_descuento_dibujo')->value;
+    $descuento['enlace'] = $nodo->get('field_descuento_enlace')->isEmpty() ? '' : $nodo->get('field_descuento_enlace')->first()->getUrl()->toString();
+    // El botón dice adónde lleva: muchos se consiguen en ESNcard.org.
+    $en_esncard = preg_match('~^https?://(www\.)?esncard\.org(/|$)~', $descuento['enlace']);
+    $descuento['destino'] = $en_esncard ? 'ESNcard.org' : $descuento['nombre'];
+    $puesto = array_search($descuento['dibujo'], $dibujos, TRUE);
+    $descuento['puesto'] = $puesto === FALSE ? count($dibujos) : $puesto;
+    $variables['descuentos'][] = $descuento;
+  }
+  usort($variables['descuentos'], fn($a, $b) => [$a['puesto'], mb_strtolower($a['nombre'])] <=> [$b['puesto'], mb_strtolower($b['nombre'])]);
+  $variables['#cache']['tags'][] = 'node_list:partner_internacional';
 }
 
 /**

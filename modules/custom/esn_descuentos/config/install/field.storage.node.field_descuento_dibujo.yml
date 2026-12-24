@@ -1,0 +1,35 @@
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_descuento_dibujo
+field_name: field_descuento_dibujo
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: avion
+      label: 'Silvio en avioneta'
+    -
+      value: autobus
+      label: 'Autobús'
+    -
+      value: maleta
+      label: 'Maleta'
+    -
+      value: velas
+      label: 'Violín y velas'
+    -
+      value: libro
+      label: 'Libro'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

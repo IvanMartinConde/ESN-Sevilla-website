@@ -1,0 +1,18 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_como
+    - node.type.partner_internacional
+id: node.partner_internacional.field_descuento_como
+field_name: field_descuento_como
+entity_type: node
+bundle: partner_internacional
+label: 'Cómo se usa'
+description: 'En una o dos frases: «Elige el sitio y la fecha, y pon el código al pagar».'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

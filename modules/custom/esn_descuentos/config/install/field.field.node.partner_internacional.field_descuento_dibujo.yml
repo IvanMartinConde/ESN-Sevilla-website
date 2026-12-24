@@ -1,0 +1,20 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descuento_dibujo
+    - node.type.partner_internacional
+  module:
+    - options
+id: node.partner_internacional.field_descuento_dibujo
+field_name: field_descuento_dibujo
+entity_type: node
+bundle: partner_internacional
+label: 'Dibujo'
+description: 'El dibujo de su tramo. También dice el orden: del avión por la mañana al libro por la noche. Vacío, sale al final.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string
