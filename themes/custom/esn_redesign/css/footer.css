@@ -112,7 +112,13 @@
   font-weight: 700;
   color: var(--esn-dark-blue);
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .esn-donde .esn-donde__ver[aria-pressed="false"]:active {
+    transform: scale(0.97);
+  }
 }
 
 .esn-donde .esn-donde__ver:hover {

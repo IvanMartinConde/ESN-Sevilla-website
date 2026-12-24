@@ -634,6 +634,7 @@ header#header,
     color: var(--esn-dark-blue);
     font: 600 0.95rem/1 var(--font-base);
     cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .esn-menu-idiomas__boton[hidden] {
@@ -803,6 +804,28 @@ header#header,
 .esn-idiomas__globo {
   flex: none;
   margin-right: 6px;
+}
+
+/* Mientras traduce, el globo gira; donde no se ve, el botón se atenúa. */
+@media (prefers-reduced-motion: no-preference) {
+  .esn-idiomas[aria-busy] .esn-idiomas__globo {
+    animation: esn-idiomas-gira 0.9s linear infinite;
+  }
+
+  .esn-idiomas__boton:active,
+  .esn-menu-idiomas__boton:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes esn-idiomas-gira {
+  to { rotate: 1turn; }
+}
+
+@media (prefers-reduced-motion: reduce), (max-width: 389px) {
+  .esn-idiomas[aria-busy] .esn-idiomas__boton {
+    opacity: 0.6;
+  }
 }
 
 .esn-idiomas__boton:focus-visible {

@@ -66,6 +66,7 @@
   var guion = null;
   var pedido = null; // idioma elegido que aún no se ha podido poner
   var espera = null;
+  var cambio = null;
 
   function cargarTraductor() {
     if (guion) {
@@ -97,10 +98,30 @@
     return lista && lista.options.length > 1;
   }
 
+  // Google pone el idioma en <html lang>, y al volver al original quita su clase.
+  function enIdioma(codigo) {
+    var raiz = document.documentElement;
+    return codigo === original ? !/translated-/.test(raiz.className) : raiz.lang.split('-')[0] === codigo;
+  }
+
+  // Google aún tarda un poco en cambiar los textos: el botón sigue «ocupado»
+  // hasta que la página está en el idioma pedido.
   function traducir() {
-    window.doGTranslate(original + '|' + pedido);
+    var destino = pedido;
+    var limite = Date.now() + 3000;
+    window.doGTranslate(original + '|' + destino);
     pedido = null;
-    caja.removeAttribute('aria-busy');
+    caja.setAttribute('aria-busy', 'true');
+    clearInterval(cambio);
+    cambio = setInterval(function () {
+      if (pedido) {
+        clearInterval(cambio); // se ha pulsado otro: lo quita el siguiente
+      }
+      else if (enIdioma(destino) || Date.now() > limite) {
+        clearInterval(cambio);
+        caja.removeAttribute('aria-busy');
+      }
+    }, 100);
   }
 
   function elegir(evento) {

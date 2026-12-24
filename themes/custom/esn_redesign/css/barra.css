@@ -121,7 +121,7 @@ html {
 /* Idiomas */
 :root body[class] #header .esn-idiomas__boton {
   color: var(--barra-tinta);
-  transition: background-color 0.2s ease, color 0.25s ease-out, border-color 0.25s ease-out;
+  transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease, color 0.25s ease-out, border-color 0.25s ease-out;
 }
 
 :root body[class] #header .esn-idiomas__boton--principal {

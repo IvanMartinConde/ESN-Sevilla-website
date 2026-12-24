@@ -123,15 +123,40 @@
       });
     }
 
+    // La foto en grande crece un poco al abrirse y se desvanece al volver.
+    var CURVA = 'cubic-bezier(0.23, 1, 0.32, 1)';
+    var salida = null;
+
     function verFoto(i) {
+      esconderVisor(); // por si la anterior aún se estaba yendo
       visor.hidden = false;
+      if (!reduceMotion.matches) {
+        visor.animate({opacity: [0, 1]}, {duration: 200, easing: CURVA});
+        tira.animate({transform: ['scale(0.97)', 'none']}, {duration: 200, easing: CURVA});
+      }
       fotos.inert = true;
       irA(i, true);
       volver.focus();
     }
 
-    function verTodas() {
+    function esconderVisor() {
+      if (salida) {
+        salida.cancel();
+        salida = null;
+      }
+      visor.inert = false;
       visor.hidden = true;
+    }
+
+    function verTodas(suave) {
+      if (suave === true && !reduceMotion.matches) {
+        visor.inert = true; // mientras se va, ya no se puede pulsar
+        salida = visor.animate({opacity: [1, 0]}, {duration: 150, easing: CURVA, fill: 'forwards'});
+        salida.onfinish = esconderVisor;
+      }
+      else {
+        esconderVisor();
+      }
       fotos.inert = false;
       if (miniaturas[actual]) {
         miniaturas[actual].focus();
@@ -203,7 +228,7 @@
       laminas = [];
       creditos = [];
       titulo.textContent = nombre;
-      visor.hidden = true;
+      esconderVisor();
       fotos.inert = false;
       document.documentElement.classList.add('esn-galeria-abierta');
       dialogo.showModal();
@@ -232,7 +257,9 @@
     cerrar.addEventListener('click', function () {
       dialogo.close();
     });
-    volver.addEventListener('click', verTodas);
+    volver.addEventListener('click', function (evento) {
+      verTodas(evento.detail > 0); // con el teclado, al momento
+    });
     anterior.addEventListener('click', function () {
       irA(actual - 1);
     });

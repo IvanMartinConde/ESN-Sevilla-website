@@ -56,6 +56,7 @@
   dudas.forEach(function (duda) {
     duda.querySelector('summary').addEventListener('click', function (e) {
       if (!estrecha.matches) { e.preventDefault(); }
+      duda.closest('.esn-formulario__dudas').classList.add('is-suave');
     });
   });
   plegar();
@@ -69,6 +70,12 @@
   var selector = document.querySelector('.esn-idiomas [data-idioma="en"]');
   if (ingles && selector) {
     ingles.addEventListener('click', function () { selector.click(); });
+    // Mientras traduce lo dice; al terminar se oculta (css/tarjeta.css).
+    var idiomas = selector.closest('.esn-idiomas');
+    var frase = ingles.textContent;
+    new MutationObserver(function () {
+      ingles.textContent = idiomas.hasAttribute('aria-busy') ? 'Translating…' : frase;
+    }).observe(idiomas, {attributes: true, attributeFilter: ['aria-busy']});
   }
   var escena = hero.querySelector('.esn-tarjeta__escena');
   var carta = hero.querySelector('.esn-tarjeta__carta');

@@ -389,6 +389,8 @@ es el formulario hoy: si eventupp.eu lo cambia o lo traduce, hay que retocarlo.
 El formulario se carga al acercarse a él o al pulsar el botón (`js/tarjeta.js`):
 su dirección está en `data-formulario`, y también en el enlace de debajo. Empieza
 bajo, para el primer paso, y crece a 760 px al tocarlo (`.is-abierto`).
+Mientras carga se ven dos tarjetas blancas con la forma del primer paso
+(`.esn-formulario__cargando`): si eventupp.eu cambia el diseño, ajustar su alto.
 
 Las tres dudas de encima del formulario salen en columnas y, en el móvil,
 plegadas. Para añadir otra, copiar un `<li>` entero. «Read this page in English»
