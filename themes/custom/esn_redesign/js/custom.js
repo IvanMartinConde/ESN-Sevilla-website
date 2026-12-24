@@ -43,7 +43,8 @@
   /**
    * Portada: el contenido de cada sección aparece y sube un poco la primera
    * vez que se llega a él; lo que entra a la vez (fotos, tarjetas) lo hace
-   * una pieza detrás de otra. Solo se esconde lo que aún queda por debajo de
+   * una pieza detrás de otra. El próximo evento no está: lo descubre la niebla
+   * (js/nubes.js). Solo se esconde lo que aún queda por debajo de
    * la pantalla. Se anima "translate" y no "transform" porque los objetos del
    * pack y las tarjetas ya usan transform para sus propios gestos.
    */
@@ -53,7 +54,6 @@
       return;
     }
     var piezas = document.querySelectorAll([
-      '.esn-destacado > *',
       '.esn-pack > *',
       '.esn-viajes__titulo',
       '.esn-viajes__viaje',
@@ -531,13 +531,34 @@
   }
 
   /**
-   * Logos de colaboradores: al recorrerlos con el teclado, el elegido siempre
-   * queda a la vista. Al salir, la fila vuelve al principio y sigue sola.
+   * Logos de colaboradores: se repite la lista para que la fila pase entera y
+   * sin saltos (css/footer.css). La copia es solo para la vista: ni el teclado
+   * ni los lectores de pantalla entran en ella.
+   *
+   * Al recorrerlos con el teclado, el elegido siempre queda a la vista. Al
+   * salir, la fila vuelve al principio y sigue sola.
    */
   function initLogos() {
     var fila = document.querySelector('.view-partner-footer');
     if (!fila) {
       return;
+    }
+    var lista = fila.querySelector('ul');
+    // Si caben todos en la fila, se quedan quietos.
+    if (lista && lista.scrollWidth > fila.clientWidth) {
+      var logos = Array.prototype.slice.call(lista.children);
+      logos.forEach(function (logo) {
+        var copia = logo.cloneNode(true);
+        copia.classList.add('esn-logo-copia');
+        copia.setAttribute('aria-hidden', 'true');
+        copia.querySelectorAll('a').forEach(function (enlace) {
+          enlace.tabIndex = -1;
+        });
+        lista.appendChild(copia);
+      });
+      // Siempre a la misma velocidad, haya los que haya.
+      lista.style.setProperty('--duracion', (logos.length * 1.9).toFixed(1) + 's');
+      lista.classList.add('esn-logos-seguidos');
     }
     fila.addEventListener('focusin', function (evento) {
       if (evento.target.matches(':focus-visible')) {

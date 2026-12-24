@@ -27,8 +27,9 @@
     }
     var nubes = pieza('esn-nubes', video);
     nubes.setAttribute('aria-hidden', 'true');
-    pieza('esn-nubes__detras', nubes);
-    pieza('esn-nubes__orilla', nubes);
+    var detras = pieza('esn-nubes__detras', nubes);
+    var orilla = pieza('esn-nubes__orilla', nubes);
+    var textos = video.querySelector('.esn-video__pie');
 
     // Con «reducir movimiento» se queda el borde, quieto, y nada tapa el evento.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -59,8 +60,17 @@
       return Math.max(0, Math.min(1, (alto - video.getBoundingClientRect().bottom) / (alto * 0.58)));
     }
 
+    // Cuánto sube, en partes de --sube. Se pone en cada pieza y no en el bloque
+    // para que el navegador no tenga que revisar todo lo que hay dentro.
+    function subir(elemento, parte) {
+      elemento.style.translate = '0 calc(var(--sube) * ' + (-parte).toFixed(4) + ')';
+    }
+
     function pintar() {
-      video.style.setProperty('--nubes', tramo(actual, 0, 0.7).toFixed(4));
+      var sube = tramo(actual, 0, 0.7);
+      subir(orilla, sube);
+      subir(detras, sube * 1.35);
+      subir(textos, sube);
       if (niebla) {
         var abre = tramo(actual, 0.3, 1);
         fondo.style.opacity = (1 - tramo(actual, 0.22, 0.72)).toFixed(3);

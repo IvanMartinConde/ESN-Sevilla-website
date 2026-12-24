@@ -268,7 +268,8 @@
       }
       else if (evento.key === 'ArrowLeft' || evento.key === 'ArrowRight') {
         evento.preventDefault();
-        irA(actual + (evento.key === 'ArrowRight' ? 1 : -1));
+        // Con el teclado, al momento: se pasan muchas seguidas.
+        irA(actual + (evento.key === 'ArrowRight' ? 1 : -1), true);
       }
     });
     // El gesto «atrás» del móvil hace lo mismo que Escape.

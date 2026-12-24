@@ -251,7 +251,14 @@
   margin: 0 !important;
   padding: 0 30px !important;
   list-style: none !important;
-  animation: partnersScroll 35s linear infinite !important;
+}
+
+/* La fila pasa sola cuando js/custom.js ha repetido los logos: la copia va
+   detrás y la vuelta no se nota. El hueco final hace que las dos mitades midan
+   lo mismo. */
+.region-featured-bottom-first .view-partner-footer ul.esn-logos-seguidos {
+  padding: 0 55px 0 0 !important;
+  animation: partnersScroll var(--duracion, 70s) linear infinite !important;
 }
 
 /* Pausar animación al pasar el ratón */
@@ -261,7 +268,7 @@
 
 /* Con el teclado la fila se queda quieta y se desplaza hasta el logo elegido
    (js/custom.js). */
-.region-featured-bottom-first .view-partner-footer ul:has(a:focus-visible) {
+.region-featured-bottom-first .view-partner-footer ul.esn-logos-seguidos:has(a:focus-visible) {
   animation: none !important;
 }
 
@@ -362,10 +369,16 @@
     scrollbar-width: thin;
   }
 
-  .region-featured-bottom-first .view-partner-footer ul {
+  .region-featured-bottom-first .view-partner-footer ul,
+  .region-featured-bottom-first .view-partner-footer ul.esn-logos-seguidos {
     gap: var(--hueco) !important;
     padding: 0 20px !important;
     animation: none !important;
+  }
+
+  /* Con el dedo no hace falta la copia. */
+  .region-featured-bottom-first .view-partner-footer ul li.esn-logo-copia {
+    display: none !important;
   }
 
   .region-featured-bottom-first .view-partner-footer ul li {
@@ -416,6 +429,13 @@
 
   .region-featured-bottom-first .view-partner-footer ul li {
     width: calc((100cqw - 20px - 2 * var(--hueco)) / var(--a-la-vista)) !important;
+  }
+}
+
+/* Sin JavaScript la fila está quieta y se desplaza a mano. */
+@media (scripting: none) {
+  .region-featured-bottom-first .view-partner-footer .todopartners {
+    overflow-x: auto;
   }
 }
 

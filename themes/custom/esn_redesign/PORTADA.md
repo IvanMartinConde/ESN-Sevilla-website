@@ -299,7 +299,9 @@ desplegar, **vaciar la caché**.
 - **Logos de colaboradores:** el nombre que oye quien usa lector de pantalla es
   el título de la ficha. Si un colaborador tiene dos fichas con el mismo
   título (caso de Lobster), en el carrusel sale solo la más reciente; las dos
-  páginas siguen publicadas.
+  páginas siguen publicadas. En ordenador la fila pasa entera y sin saltos:
+  `js/custom.js` repite la lista (la copia no la leen ni el teclado ni los
+  lectores de pantalla). La velocidad es el `1.9`, segundos por logo.
 - **Iconos de redes del pie:** son dibujos del propio tema (en
   `esn_redesign_preprocess_social_media_links_platforms()`), ya no se descarga
   la librería Font Awesome de otra web. Hay dibujo para Instagram, correo,

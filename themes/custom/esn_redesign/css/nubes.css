@@ -2,8 +2,8 @@
    PORTADA: LAS NUBES ENTRE EL VÍDEO Y EL PRÓXIMO EVENTO
    Al pie del vídeo asoma un borde de nubes; al bajar sube y tapa el corte. El
    evento empieza cubierto por la niebla, que se abre hacia los lados. Las
-   piezas y el avance (--nubes, de 0 a 1) los pone js/nubes.js: sin él no hay
-   nubes y el evento se ve desde el principio.
+   piezas y el avance los pone js/nubes.js, pieza a pieza: sin él no hay nubes y
+   el evento se ve desde el principio.
    =================================================== */
 
 .path-frontpage .esn-video {
@@ -28,7 +28,6 @@
 .esn-video:has(.esn-nubes) .esn-video__pie {
   position: relative;
   z-index: 1;
-  transform: translateY(calc(var(--nubes, 0) * var(--sube) * -1));
 }
 
 /* ---------- El borde, al pie del vídeo ---------- */
@@ -48,7 +47,7 @@
   width: 100%;
   height: 300px;
   /* Las puntas de la nube están a unos 90px del borde de la imagen. */
-  transform: translateY(calc(-90px - var(--asoma) - var(--nubes, 0) * var(--sube)));
+  transform: translateY(calc(-90px - var(--asoma)));
 }
 
 .esn-nubes__orilla {
@@ -59,7 +58,7 @@
 
 /* La de detrás se desliza muy despacio. */
 .esn-nubes__detras {
-  transform: translateY(calc(-104px - var(--asoma) - var(--nubes, 0) * var(--sube) * 1.35));
+  transform: translateY(calc(-104px - var(--asoma)));
   opacity: 0.75;
 }
 
