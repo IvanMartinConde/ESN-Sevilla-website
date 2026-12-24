@@ -365,9 +365,11 @@ página «ESNCard».
 
 1. Subir el código.
 2. Contenido → «ESNCard» → Editar → en el cuerpo, formato *Full HTML* y *Código
-   fuente*: borrar lo que hay y pegar `bloques/pagina-esncard.html`. Crear nueva
-   revisión → Guardar.
-3. Vaciar la caché.
+   fuente*: borrar lo que hay y pegar `bloques/pagina-esncard.html`.
+3. En «Editar resumen», encima del cuerpo, pegar el texto que sale en Google:
+
+   `Saca tu ESNcard en Sevilla por 18 €: viajes y actividades, descuentos en Ryanair, FlixBus, Alsa y restaurantes, y tote bag, abanico y abrebotellas de regalo.`
+4. Crear nueva revisión → Guardar, y vaciar la caché.
 
 Hasta que no se pega, la página se ve como siempre. Para volver atrás: pestaña
 «Revisiones» de esa página.
@@ -382,7 +384,10 @@ movimiento» se queda quieta.
 El aviso de encima del formulario («en «Region» elige Sevilla…») describe cómo
 es el formulario hoy: si eventupp.eu lo cambia o lo traduce, hay que retocarlo.
 
-Si cambia el precio, está dos veces en ese archivo, y también en los bloques
+El formulario se carga al acercarse a él o al pulsar el botón (`js/tarjeta.js`):
+su dirección está en `data-formulario`, y también en el enlace de debajo.
+
+Si cambia el precio, está dos veces en ese archivo y en el resumen, y también en los bloques
 «Pack ESNcard» y «Acabas de llegar».
 
 ## Enlace «Pasar al contenido principal»

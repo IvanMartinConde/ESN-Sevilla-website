@@ -3,9 +3,41 @@
  * La tarjeta holográfica de la página ESNcard: entra girando, se inclina hacia
  * el ratón o sigue al dedo, y los reflejos se deslizan con el giro. En reposo no
  * hace nada. El estilo está en css/tarjeta.css.
+ *
+ * El formulario de más abajo se carga al acercarse a él o al pulsar el botón, no
+ * al entrar: pesa 2,7 MB y deja cookies de Stripe.
  */
 (function () {
   'use strict';
+  var marco = document.querySelector('.esn-formulario__marco');
+  var formulario = marco && marco.querySelector('iframe[data-formulario]');
+  if (formulario) {
+    var cargar = function () {
+      if (formulario.src) { return; }
+      var aviso = document.createElement('p');
+      aviso.className = 'esn-formulario__cargando';
+      aviso.textContent = 'Cargando el formulario…';
+      marco.insertBefore(aviso, formulario);
+      formulario.addEventListener('load', function () { aviso.remove(); }, {once: true});
+      formulario.src = formulario.dataset.formulario;
+    };
+    document.querySelectorAll('a[href="#esn-formulario"]').forEach(function (enlace) {
+      enlace.addEventListener('click', cargar);
+    });
+    if ('IntersectionObserver' in window) {
+      var vigia = new IntersectionObserver(function (vistos) {
+        if (vistos.some(function (v) { return v.isIntersecting; })) {
+          vigia.disconnect();
+          cargar();
+        }
+      }, {rootMargin: '300px 0px'});
+      vigia.observe(marco);
+    }
+    else {
+      cargar();
+    }
+  }
+
   var hero = document.querySelector('.esn-tarjeta');
   if (!hero) { return; }
   var escena = hero.querySelector('.esn-tarjeta__escena');
@@ -46,10 +78,10 @@
     var g = ahora.y;
     carta.style.transform = 'rotateX(' + ahora.x.toFixed(2) + 'deg) rotateY(' + g.toFixed(2) + 'deg) rotateZ(2deg)';
     var paso = (g * 1.1 + ahora.x * 0.7);
-    nacar.style.transform = 'translate3d(' + (paso * 0.45).toFixed(2) + '%,0,0)';
-    estrellas.style.transform = 'translate3d(' + (-paso * 0.8).toFixed(2) + '%,0,0)';
-    luz.style.transform = 'translate3d(' + (paso * 1.05).toFixed(2) + '%,0,0)';
-    brillo.style.transform = 'translate3d(' + (paso * 1.05 + 6).toFixed(2) + '%,0,0)';
+    nacar.style.transform = 'translateX(' + (paso * 0.45).toFixed(2) + '%)';
+    estrellas.style.transform = 'translateX(' + (-paso * 0.8).toFixed(2) + '%)';
+    luz.style.transform = 'translateX(' + (paso * 1.05).toFixed(2) + '%)';
+    brillo.style.transform = 'translateX(' + (paso * 1.05 + 6).toFixed(2) + '%)';
   }
   function cuadro(t) {
     var dt = Math.min(0.032, antes ? (t - antes) / 1000 : 0.016);
@@ -62,9 +94,14 @@
     });
     pintar();
     pedido = parado ? 0 : window.requestAnimationFrame(cuadro);
-    if (parado) { antes = 0; }
+    if (parado) { antes = 0; hero.classList.remove('is-moviendo'); }
   }
-  function mover() { if (!pedido) { pedido = window.requestAnimationFrame(cuadro); } }
+  function mover() {
+    if (!pedido) {
+      hero.classList.add('is-moviendo');
+      pedido = window.requestAnimationFrame(cuadro);
+    }
+  }
 
   if (quieto.matches) { ahora.x = REPOSO.x; ahora.y = REPOSO.y; pintar(); return; }
   pintar();
