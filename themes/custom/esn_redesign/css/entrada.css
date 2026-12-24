@@ -6,18 +6,71 @@
    =================================================== */
 
 .esn-destacado {
+  --avioneta: 250px;
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 1.5rem;
   box-sizing: border-box;
-  padding: 4rem max(7.5%, (100% - 1400px) / 2) 3.5rem;
+  /* Arriba, el sitio por donde vuela Silvio. */
+  padding: 11rem max(7.5%, (100% - 1400px) / 2) 3.5rem;
   background:
     url('../images/cielo/nubes.svg') center top 30px / var(--dibujo) repeat-x,
     linear-gradient(var(--cielo-amanecer), #f3eef0 45%, var(--cielo-manana));
   font-family: var(--font-base);
   color: #0f172a;
+}
+
+/* Silvio pasa en avioneta: sale por la derecha y vuelve por la izquierda, un
+   poco más bajo y mirando al otro lado. El balanceo, la hélice y la bufanda se
+   mueven dentro del propio SVG; aquí solo avanza. */
+.esn-destacado::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 0;
+  z-index: -1;
+  width: var(--avioneta);
+  aspect-ratio: 340 / 178;
+  background: url('../images/cielo/avioneta.svg') center / contain no-repeat;
+  transform: translateX(calc(-1 * var(--avioneta) - 20px));
+  animation: esn-avioneta 34s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes esn-avioneta {
+  0% {
+    transform: translate(calc(-1 * var(--avioneta) - 20px), 8px);
+  }
+
+  20% {
+    transform: translate(calc(50vw - var(--avioneta) / 2 - 10px), -6px);
+  }
+
+  40%,
+  47% {
+    transform: translate(calc(100vw + 20px), 4px);
+  }
+
+  /* Fuera de la pantalla se da la vuelta. */
+  47.01%,
+  50% {
+    transform: translate(calc(100vw + 20px), 4px) scaleX(-1);
+  }
+
+  70% {
+    transform: translate(calc(50vw - var(--avioneta) / 2), 18px) scaleX(-1);
+  }
+
+  90%,
+  100% {
+    transform: translate(calc(-1 * var(--avioneta) - 20px), 8px) scaleX(-1);
+  }
 }
 
 .esn-destacado .esn-destacado__titulo {
@@ -214,8 +267,15 @@
   .esn-destacado {
     grid-template-columns: minmax(0, 1fr);
     justify-content: center;
+    --avioneta: 170px;
     gap: 1.25rem;
-    padding: 3rem max(12px, (100% - 420px) / 2) 3rem;
+    padding: 8rem max(12px, (100% - 420px) / 2) 3rem;
+    background-position: calc(50% + 230px) 0, 0 0;
+  }
+
+  .esn-destacado::before {
+    top: 16px;
+    animation-duration: 21s;
   }
 
   .esn-destacado__mandos {
@@ -274,6 +334,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .esn-destacado::before {
+    background-image: url('../images/cielo/avioneta-quieta.svg');
+    transform: translateX(calc(58vw - var(--avioneta) / 2));
+    animation: none;
+  }
+
   .esn-entrada,
   .esn-destacado__flecha,
   .esn-entrada .esn-entrada__boton,

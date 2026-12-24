@@ -17,13 +17,15 @@ conviene actualizar también ese archivo para que no se pierda la referencia.
 5. Acabas de llegar
 6. Cabecera («ESN Sevilla»)
 
-El fondo es el cielo de Sevilla del amanecer (próximos eventos) a la noche («Dónde
-estamos»), con un dibujo en cada sección: Silvio corriendo por el puente de
-Triana, la Giralda repicando junto a la Catedral, la Plaza de España con su
-fuente y dos barcas remando, y dos flamencas bailando una sevillana delante del sol. Está en `css/fondos.css`, los dibujos en `images/cielo/` y la entrada
-suave en `initEntradas()` de `js/custom.js`. Se aplica solo, sin tocar nada en
-Drupal, pero depende de este orden: cada sección empieza con el color en el que
-acaba la anterior.
+El fondo es el cielo de Sevilla del amanecer (próximos eventos) a la noche
+(«Dónde estamos»), con un dibujo en cada sección: Silvio en avioneta con la
+bufanda al viento sobre los próximos eventos (`css/entrada.css`), Silvio
+corriendo por el puente de Triana, la Giralda repicando junto a la Catedral, la
+Plaza de España con su fuente y dos barcas remando, y dos flamencas bailando una
+sevillana delante del sol. Está en `css/fondos.css`, los dibujos en
+`images/cielo/` y la entrada suave en `initEntradas()` de `js/custom.js`. Se
+aplica solo, sin tocar nada en Drupal, pero depende de este orden: cada sección
+empieza con el color en el que acaba la anterior.
 
 ## Vídeo de la portada y barra transparente
 

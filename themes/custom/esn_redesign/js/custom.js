@@ -130,10 +130,10 @@
   }
 
   /**
-   * Silvio se aparta cuando estorba: en el puente del pack (por donde ya corre
-   * otro Silvio), en los vídeos, en el mapa, en los logos y en el pie; y, en
-   * móvil, mientras se baja por la página; al subir un poco vuelve. Con el foco
-   * del teclado encima se queda.
+   * Silvio se aparta cuando estorba: donde ya vuela o corre otro Silvio (los
+   * próximos eventos y el puente del pack), en los vídeos, en el mapa, en los
+   * logos y en el pie; y, en móvil, mientras se baja por la página; al subir un
+   * poco vuelve. Con el foco del teclado encima se queda.
    */
   function initSilvioAparte() {
     var silvio = document.querySelector('.esn-mascot-widget');
@@ -148,7 +148,7 @@
       puente.className = 'esn-puente';
       pack.closest('.block').appendChild(puente);
     }
-    var zonas = document.querySelectorAll('.esn-video, .esn-puente, .esn-tiktok, .esn-donde, #block-esn-redesign-partners-footer, .site-footer');
+    var zonas = document.querySelectorAll('.esn-video, .esn-destacado, .esn-puente, .esn-tiktok, .esn-donde, #block-esn-redesign-partners-footer, .site-footer');
     var enZona = new Set();
     var bajando = false;
     var ultimo = window.scrollY;
