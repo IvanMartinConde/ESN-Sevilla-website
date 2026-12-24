@@ -2,7 +2,7 @@
 /**
  * @file
  * Próximos eventos de la portada, cada uno como una entrada: la foto, el
- * título y la fecha en el talón (ver esn_redesign_preprocess_block()). Van del
+ * título y la fecha en el talón (ver _esn_redesign_eventos_proximos()). Van del
  * más cercano al más lejano; con varios, se pasa de uno a otro con las flechas
  * (js/custom.js). El estilo está en css/entrada.css.
  * Sin eventos próximos, el bloque no se muestra.
@@ -36,9 +36,13 @@
             </div>
             <div class="esn-entrada__datos">
               <h3 class="esn-entrada__titulo">{{ evento.titulo }}</h3>
-              <a class="esn-entrada__boton" href="{{ url_eventos }}">Ver más<span class="visually-hidden"> sobre {{ evento.titulo }}</span></a>
+              <a class="esn-entrada__boton" href="{{ url_eventos }}#evento-{{ evento.id }}">Ver más<span class="visually-hidden"> sobre {{ evento.titulo }}</span></a>
             </div>
-            <time class="esn-entrada__talon" datetime="{{ evento.fecha_iso }}"><span>{{ evento.dia_semana }}</span> <strong>{{ evento.dia }}</strong> <span>de {{ evento.mes }}</span></time>
+            {% if evento.por_confirmar %}
+              <p class="esn-entrada__talon">{{ evento.por_confirmar }}</p>
+            {% else %}
+              <time class="esn-entrada__talon" datetime="{{ evento.fecha_iso }}"><span>{{ evento.dia_semana }}</span> <strong{{ evento.varios_dias ? ' class="esn-varios-dias"' }}>{{ evento.dia }}</strong> <span>{{ evento.mes }}</span></time>
+            {% endif %}
           </div>
         </article>
       {% endfor %}

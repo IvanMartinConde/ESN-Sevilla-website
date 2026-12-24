@@ -9,7 +9,8 @@
    sección empieza con el color en el que acaba la anterior (--cielo-*), así
    que si se cambia uno no se rompe la unión. Dibujos en images/cielo/, de
    1920px de ancho y centrados. */
-.path-frontpage {
+.path-frontpage,
+.path-eventos-esn {
   --cielo-amanecer: #ffe6d2; /* próximos eventos, css/entrada.css */
   --cielo-manana: #c2e6fa;
   --cielo-mediodia: #e6f4fb;
@@ -261,7 +262,8 @@
 }
 
 @media (max-width: 768px) {
-  .path-frontpage {
+  .path-frontpage,
+  .path-eventos-esn {
     --franja-aire: 2.5rem;
     --dibujo: 1150px auto;
   }

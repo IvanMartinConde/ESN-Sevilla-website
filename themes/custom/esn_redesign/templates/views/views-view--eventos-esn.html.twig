@@ -1,0 +1,72 @@
+{#
+/**
+ * @file
+ * Página de Eventos: el próximo en grande y los demás, mes a mes. Cada uno es
+ * una entrada con la fecha en el talón, como en la portada. Los datos salen de
+ * _esn_redesign_eventos_proximos() (esn_redesign.theme); el estilo está en
+ * css/eventos.css y js/eventos.js pone los días que quedan.
+ */
+#}
+{% macro entrada(evento, grande) %}
+  <article class="esn-viaje{{ grande ? ' esn-viaje--proximo' }}" id="evento-{{ evento.id }}" data-inicio="{{ evento.inicio }}" data-fin="{{ evento.fin }}">
+    <div class="esn-viaje__papel">
+      <div class="esn-viaje__foto">
+        {% if evento.imagen %}
+          <img src="{{ evento.imagen }}" alt="" decoding="async"{{ grande ? ' fetchpriority="high"' : ' loading="lazy"' }}>
+        {% endif %}
+      </div>
+      <div class="esn-viaje__datos">
+        <h3 class="esn-viaje__titulo">{{ evento.titulo }}</h3>
+        {% if not evento.por_confirmar %}
+          <p class="esn-viaje__quedan" hidden></p>
+        {% endif %}
+        {% if evento.agotado %}
+          <p class="esn-viaje__estado"><strong>Agotado</strong></p>
+        {% elseif evento.enlace %}
+        {% elseif evento.por_confirmar %}
+          <p class="esn-viaje__estado">Fecha por confirmar</p>
+        {% else %}
+          <p class="esn-viaje__estado esn-viaje__estado--venta">Entradas próximamente</p>
+        {% endif %}
+        {% set comprar = evento.enlace and not evento.agotado %}
+        {% if comprar or evento.galeria %}
+          <div class="esn-viaje__acciones">
+            {% if comprar %}
+              <a class="esn-viaje__boton" href="{{ evento.enlace }}">Comprar entrada<span class="visually-hidden"> para {{ evento.titulo }}</span></a>
+            {% endif %}
+            {% if evento.galeria %}
+              <button class="esn-viaje__fotos" type="button" aria-haspopup="dialog" data-galeria="{{ evento.galeria }}" data-nombre="{{ evento.titulo }}">Ver fotos<span class="visually-hidden"> de {{ evento.titulo }}</span></button>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+      {% if evento.por_confirmar %}
+        <p class="esn-viaje__talon">{{ evento.por_confirmar }}</p>
+      {% else %}
+        <time class="esn-viaje__talon" datetime="{{ evento.fecha_iso }}"><span>{{ evento.dia_semana }}</span> <strong{{ evento.varios_dias ? ' class="esn-varios-dias"' }}>{{ evento.dia }}</strong> <span>{{ evento.mes }}</span></time>
+      {% endif %}
+    </div>
+  </article>
+{% endmacro %}
+
+<div{{ attributes.addClass('esn-eventos') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  <h1 class="esn-eventos__titulo">Próximos viajes y eventos</h1>
+  {% if proximo %}
+    <div class="esn-eventos__proximo">
+      {{ _self.entrada(proximo, true) }}
+    </div>
+    {% for mes in meses %}
+      <section class="esn-eventos__mes" aria-labelledby="esn-mes-{{ loop.index }}">
+        <h2 class="esn-eventos__mes-titulo" id="esn-mes-{{ loop.index }}">{{ mes.nombre }}</h2>
+        <div class="esn-eventos__lista">
+          {% for evento in mes.eventos %}
+            {{ _self.entrada(evento, false) }}
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  {% endif %}
+  <p class="esn-eventos__vacio"{{ proximo ? ' hidden' }}>Ahora mismo no hay nada a la vista. Los próximos los anunciamos en <a href="https://www.instagram.com/esn_sevilla" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+</div>

@@ -344,7 +344,7 @@ No hay que crear nada en Drupal: se despliega con el código
   más próximo al más lejano, cada uno como una entrada. Con varios salen unas
   flechas para pasar de uno a otro.
 - Cada entrada usa del evento: el **título**, la **fecha** y la **Imagen de
-  fondo**. Lleva a la página Eventos.
+  fondo**. Lleva a ese mismo evento en la página Eventos.
 - Un evento deja de salir al día siguiente de su fecha. Si no queda ninguno, el
   bloque no se muestra y debajo del vídeo empieza el pack ESNcard.
 - La foto se ve casi cuadrada en la entrada: mejor horizontal normal (3:2 o
@@ -355,6 +355,38 @@ No hay que crear nada en Drupal: se despliega con el código
   crea una copia ligera en la carpeta de archivos públicos (`destacado/`). Si se
   cambia la foto del evento, se crea otra. Se puede vaciar esa carpeta (y
   después la caché) sin perder nada.
+
+## Página de Eventos (`/eventos_esn`)
+
+El próximo evento en grande con los días que quedan y los demás, mes a mes
+(`templates/views/views-view--eventos-esn.html.twig`, `css/eventos.css`,
+`js/eventos.js` y `_esn_redesign_eventos_proximos()` en `esn_redesign.theme`).
+
+Pasos en producción:
+
+1. Copia de seguridad de la base de datos y desplegar el código (tema y
+   `modules/custom/esn_viajes`).
+2. En **Ampliar**, activar **«ESN Sevilla: viajes»**. Al activarse añade las
+   casillas nuevas a los eventos y crea, ya publicados y con foto, los ocho
+   viajes del segundo cuatrimestre de 2027. No repite los que ya estén con el
+   mismo nombre y día.
+3. **Vaciar la caché** y mirar `/eventos_esn` y la portada.
+
+Lo que se hace en Drupal con cada viaje:
+
+- **Cuando salgan las entradas**, pegar el enlace de compra en **Enlace
+  EventUp**. Hasta entonces sale «Entradas próximamente»; al pegarlo, aparece
+  el botón «Comprar entrada».
+- **Agotado**: quita el botón de compra.
+- **Día de vuelta**: solo si dura más de un día («12–14»).
+- **Fecha por confirmar**: lo que se lee en lugar de la fecha («A finales de
+  mayo»). La fecha del evento solo sirve entonces para ordenarlo. Al saber el
+  día, poner la fecha buena y borrar este texto.
+- **Fotos de otros años**: la galería que abre «Ver fotos», las mismas del
+  acordeón de la portada. Para añadir otra hay que sumarla en
+  `images/viajes/galeria/` y a la lista del campo `field_galeria`.
+
+Los viajes pasados desaparecen solos al día siguiente.
 
 ## Página ESNcard (`/esncard`)
 

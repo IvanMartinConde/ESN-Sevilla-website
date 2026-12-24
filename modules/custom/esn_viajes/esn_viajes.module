@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @file
+ * Viajes de ESN Sevilla: ayuda en el formulario de los eventos.
+ *
+ * La página y los botones los pinta el tema (esn_redesign, plantilla
+ * views-view--eventos-esn.html.twig).
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for node_form.
+ */
+function esn_viajes_form_node_form_alter(array &$form, FormStateInterface $form_state) {
+  if ($form_state->getFormObject()->getEntity()->bundle() !== 'evento' || !isset($form['field_enlace_eventup']['widget'][0])) {
+    return;
+  }
+  $form['field_enlace_eventup']['ayuda'] = [
+    '#markup' => '<p><strong>Déjalo vacío hasta que salgan las entradas.</strong> Mientras tanto se verá «Entradas próximamente». Al pegar aquí el enlace, el botón cambia solo a «Comprar entrada».</p>',
+    '#weight' => -10,
+  ];
+}

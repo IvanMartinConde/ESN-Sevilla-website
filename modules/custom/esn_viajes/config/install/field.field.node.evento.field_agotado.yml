@@ -1,0 +1,22 @@
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_agotado
+    - node.type.evento
+id: node.evento.field_agotado
+field_name: field_agotado
+entity_type: node
+bundle: evento
+label: 'Agotado'
+description: 'Márcalo cuando no queden plazas: se quita el botón de compra.'
+required: false
+translatable: false
+default_value: 
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Sí
+  off_label: 'No'
+field_type: boolean

@@ -1,0 +1,98 @@
+<?php
+
+/**
+ * @file
+ * Al activar el módulo: coloca las casillas nuevas en el formulario de los
+ * eventos y crea los viajes del segundo cuatrimestre.
+ */
+
+use Drupal\Core\File\FileSystemInterface;
+use Drupal\node\Entity\Node;
+
+/**
+ * Implements hook_install().
+ */
+function esn_viajes_install($is_syncing) {
+  if ($is_syncing) {
+    return;
+  }
+
+  \Drupal::service('entity_display.repository')->getFormDisplay('node', 'evento')
+    ->setComponent('field_fecha_del_evento', ['type' => 'datetime_default', 'weight' => 121])
+    ->setComponent('field_fecha_fin', ['type' => 'datetime_default', 'weight' => 122])
+    ->setComponent('field_fecha_texto', ['type' => 'string_textfield', 'weight' => 123])
+    ->setComponent('field_enlace_eventup', ['type' => 'link_default', 'weight' => 124])
+    ->setComponent('field_agotado', ['type' => 'boolean_checkbox', 'weight' => 125])
+    ->setComponent('field_imagen_de_fondo', ['type' => 'image_image', 'weight' => 126])
+    ->setComponent('field_galeria', ['type' => 'options_select', 'weight' => 127])
+    ->save();
+
+  // El título que sale en la pestaña del navegador y en Google.
+  $vista = \Drupal::entityTypeManager()->getStorage('view')->load('eventos_esn');
+  if ($vista) {
+    $pantallas = $vista->get('display');
+    $pantallas['default']['display_options']['title'] = 'Próximos viajes y eventos';
+    $vista->set('display', $pantallas)->save();
+  }
+
+  _esn_viajes_crear();
+}
+
+/**
+ * Crea los viajes que aún no estén (mismo nombre y mismo día).
+ */
+function _esn_viajes_crear() {
+  // Nombre, salida, vuelta, fecha por confirmar, foto y galería.
+  $viajes = [
+    ['Málaga', '2027-01-24', NULL, NULL, 'malaga', 'malaga'],
+    ['Córdoba', '2027-01-30', NULL, NULL, 'cordoba', 'cordoba'],
+    ['Carnaval de Cádiz', '2027-02-06', NULL, NULL, 'carnaval', 'cadiz'],
+    ['Lisboa', '2027-02-12', '2027-02-14', NULL, 'lisboa', 'lisboa'],
+    ['Mérida', '2027-02-21', NULL, NULL, 'merida', 'merida'],
+    ['Ronda y Setenil', '2027-02-27', NULL, NULL, 'ronda', 'ronda'],
+    ['Granada', '2027-03-13', '2027-03-14', NULL, 'granada', 'granada'],
+    ['Playas', '2027-05-31', NULL, 'A finales de mayo', 'playas', 'marinha'],
+  ];
+  $archivos = \Drupal::service('file_system');
+  $repositorio = \Drupal::service('file.repository');
+  $carpeta = 'public://viajes';
+  $archivos->prepareDirectory($carpeta, FileSystemInterface::CREATE_DIRECTORY);
+  $origen = \Drupal::service('extension.list.module')->getPath('esn_viajes') . '/fotos';
+  $madrid = new \DateTimeZone('Europe/Madrid');
+
+  foreach ($viajes as [$nombre, $salida, $vuelta, $texto, $foto, $galeria]) {
+    // Drupal guarda las fechas en hora universal. Aún no hay hora de salida: a
+    // las 8:00 de Sevilla, que no se enseña.
+    $fecha = (new \DateTime($salida . ' 08:00', $madrid))
+      ->setTimezone(new \DateTimeZone('UTC'))
+      ->format('Y-m-d\TH:i:s');
+    $ya = \Drupal::entityQuery('node')
+      ->accessCheck(FALSE)
+      ->condition('type', 'evento')
+      ->condition('title', $nombre)
+      ->condition('field_fecha_del_evento', $salida, 'STARTS_WITH')
+      ->count()
+      ->execute();
+    if ($ya) {
+      continue;
+    }
+    $imagen = $repositorio->writeData(
+      file_get_contents("$origen/viaje-$foto.jpg"),
+      "$carpeta/viaje-$foto.jpg",
+      FileSystemInterface::EXISTS_RENAME
+    );
+    Node::create([
+      'type' => 'evento',
+      'title' => $nombre,
+      'status' => 1,
+      'promote' => 0,
+      'uid' => \Drupal::currentUser()->id() ?: 1,
+      'field_fecha_del_evento' => $fecha,
+      'field_fecha_fin' => $vuelta,
+      'field_fecha_texto' => $texto,
+      'field_agotado' => 0,
+      'field_galeria' => $galeria,
+      'field_imagen_de_fondo' => ['target_id' => $imagen->id(), 'alt' => ''],
+    ])->save();
+  }
+}

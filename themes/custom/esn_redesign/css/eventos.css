@@ -1,0 +1,387 @@
+/* ===================================================
+   PÁGINA DE EVENTOS (/eventos_esn)
+   El próximo en grande y los demás, mes a mes. Las entradas son como las de la
+   portada (css/entrada.css) y el cielo, el mismo: del amanecer al mediodía.
+   Plantilla: views-view--eventos-esn.html.twig. JS: js/eventos.js.
+   =================================================== */
+
+/* El tema base deja márgenes y un ancho máximo alrededor del contenido. */
+.path-eventos-esn #main-wrapper,
+.path-eventos-esn #main,
+.path-eventos-esn #content,
+.path-eventos-esn #content .section,
+.path-eventos-esn .region-content {
+  float: none;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.esn-eventos {
+  box-sizing: border-box;
+  padding: 4.5rem max(7.5%, (100% - 1160px) / 2) 5rem;
+  background:
+    url('../images/cielo/nubes.svg') center top 20px / var(--dibujo) repeat-x,
+    linear-gradient(var(--cielo-amanecer), #f3eef0 420px, var(--cielo-manana) 900px, var(--cielo-mediodia) 1700px, #fff);
+  font-family: var(--font-base);
+  color: #0f172a;
+}
+
+.esn-eventos .esn-eventos__titulo {
+  margin: 0;
+  font: 900 clamp(2.1rem, 4.6vw, 3.8rem)/1.05 var(--font-base);
+  letter-spacing: -0.03em;
+  color: var(--esn-dark-blue);
+  text-align: left;
+  text-wrap: balance;
+}
+
+.esn-eventos .esn-eventos__vacio {
+  margin: 0.8rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.esn-eventos__vacio a {
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: underline;
+  border: 0;
+}
+
+.esn-eventos__proximo {
+  margin-top: 2rem;
+}
+
+.esn-eventos__mes {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+
+/* El mes acompaña mientras pasan sus viajes. */
+.esn-eventos .esn-eventos__mes-titulo {
+  position: sticky;
+  top: 124px;
+  align-self: start;
+  margin: 0;
+  font: 900 2.1rem/1.1 var(--font-base);
+  letter-spacing: -0.02em;
+  color: var(--esn-dark-blue);
+  text-align: left !important; /* una regla global centra los h2 */
+}
+
+.esn-eventos__lista {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* ---------- La entrada ---------- */
+
+.esn-viaje {
+  --talon: 10.5rem;
+  min-width: 0;
+  /* La sombra va fuera del papel, para que siga las muescas. */
+  filter: drop-shadow(0 10px 18px rgba(46, 49, 146, 0.13));
+}
+
+.esn-viaje__papel {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr) var(--talon);
+  min-height: 190px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--white);
+  --muescas:
+    radial-gradient(circle 12px at calc(100% - var(--talon)) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 12px at calc(100% - var(--talon)) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  -webkit-mask: var(--muescas);
+  mask: var(--muescas);
+}
+
+/* Sin foto (o si no carga) se queda el azulejo. */
+.esn-viaje__foto {
+  position: relative;
+  background: var(--esn-dark-blue) url('../images/azulejo.svg') center / 96px;
+}
+
+.esn-viaje__foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.esn-viaje__datos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 1.4rem 2rem;
+}
+
+.esn-viaje .esn-viaje__titulo {
+  max-width: 100%;
+  margin: 0;
+  font: 900 1.75rem/1.1 var(--font-base);
+  letter-spacing: -0.02em;
+  color: inherit;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.esn-viaje .esn-viaje__quedan,
+.esn-viaje .esn-viaje__estado {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.esn-viaje .esn-viaje__estado strong {
+  color: #0f172a;
+}
+
+.esn-viaje .esn-viaje__quedan {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+}
+
+.esn-viaje .esn-viaje__quedan[hidden] {
+  display: none;
+}
+
+.esn-viaje__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.4rem;
+}
+
+.esn-viaje .esn-viaje__boton {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--esn-orange);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: none;
+  transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease;
+}
+
+.esn-viaje .esn-viaje__fotos {
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 1rem/1.2 var(--font-base);
+  color: var(--esn-cyan-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.esn-viaje .esn-viaje__boton:focus-visible,
+.esn-viaje .esn-viaje__fotos:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+.esn-viaje .esn-viaje__fotos:focus-visible {
+  border-radius: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-viaje .esn-viaje__boton:hover {
+    background: #ffa31a;
+  }
+
+  .esn-viaje .esn-viaje__fotos:hover {
+    color: var(--esn-dark-blue);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .esn-viaje .esn-viaje__boton:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Sin JavaScript no se pueden abrir. */
+@media (scripting: none) {
+  .esn-viaje .esn-viaje__fotos {
+    display: none;
+  }
+}
+
+.esn-viaje .esn-viaje__talon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 22px 0;
+  padding: 0 0.6rem;
+  border-left: 2px dashed #b4bfdb;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  color: #334155;
+}
+
+.esn-viaje__talon strong {
+  font: 400 4.4rem/0.85 'kelson', var(--font-base);
+  white-space: nowrap;
+  color: var(--esn-dark-blue);
+}
+
+.esn-viaje__talon .esn-varios-dias {
+  font-size: 2.9rem;
+}
+
+/* ---------- El próximo, en grande ---------- */
+
+.esn-viaje--proximo {
+  --talon: 15rem;
+}
+
+.esn-viaje--proximo .esn-viaje__papel {
+  grid-template-columns: 42% minmax(0, 1fr) var(--talon);
+  min-height: 320px;
+}
+
+.esn-viaje--proximo .esn-viaje__datos {
+  gap: 1rem;
+}
+
+.esn-viaje--proximo .esn-viaje__titulo {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+}
+
+.esn-viaje--proximo .esn-viaje__talon {
+  gap: 0.9rem;
+  font-size: 1.2rem;
+}
+
+.esn-viaje--proximo .esn-viaje__talon strong {
+  font-size: 7.6rem;
+}
+
+.esn-viaje--proximo .esn-viaje__talon .esn-varios-dias {
+  font-size: 4.4rem;
+}
+
+/* ---------- Tableta ---------- */
+@media (max-width: 1100px) {
+  .esn-eventos {
+    padding-inline: 4%;
+  }
+
+  .esn-eventos__mes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .esn-eventos .esn-eventos__mes-titulo {
+    position: static;
+  }
+
+  .esn-viaje--proximo {
+    --talon: 11.5rem;
+  }
+
+  .esn-viaje--proximo .esn-viaje__papel {
+    grid-template-columns: 36% minmax(0, 1fr) var(--talon);
+  }
+
+  .esn-viaje--proximo .esn-viaje__talon strong {
+    font-size: 5.6rem;
+  }
+
+  .esn-viaje--proximo .esn-viaje__talon .esn-varios-dias {
+    font-size: 3.4rem;
+  }
+}
+
+/* ---------- Móvil: la entrada de pie, con el talón abajo ---------- */
+@media (max-width: 768px) {
+  .esn-eventos {
+    padding: 2.75rem max(14px, (100% - 440px) / 2) 3rem;
+    background-position: calc(50% + 230px) 0, 0 0; /* los pájaros, fuera del texto */
+  }
+
+  .esn-eventos__proximo {
+    margin-top: 1.4rem;
+  }
+
+  .esn-viaje {
+    --talon: 5.6rem;
+  }
+
+  .esn-viaje--proximo {
+    --talon: 7rem;
+  }
+
+  .esn-viaje .esn-viaje__papel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto var(--talon);
+    min-height: 0;
+    --muescas:
+      radial-gradient(circle 11px at 0 calc(100% - var(--talon)), transparent 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 11px at 100% calc(100% - var(--talon)), transparent 97%, #000) right / 51% 100% no-repeat;
+  }
+
+  .esn-viaje__foto {
+    aspect-ratio: 2 / 1;
+  }
+
+  .esn-viaje--proximo .esn-viaje__foto {
+    aspect-ratio: 16 / 9;
+  }
+
+  .esn-viaje .esn-viaje__datos {
+    gap: 0.6rem;
+    padding: 1.15rem 1.25rem;
+  }
+
+  .esn-viaje .esn-viaje__talon {
+    flex-direction: row;
+    gap: 0.6rem;
+    margin: 0 16px;
+    padding: 0;
+    border-top: 2px dashed #b4bfdb;
+    border-left: 0;
+    font-size: 1rem;
+  }
+
+  .esn-viaje__talon strong {
+    font-size: 3.2rem;
+  }
+
+  .esn-viaje--proximo .esn-viaje__talon strong {
+    font-size: 4.6rem;
+  }
+
+  .esn-viaje__talon .esn-varios-dias,
+  .esn-viaje--proximo .esn-viaje__talon .esn-varios-dias {
+    font-size: 2.6rem;
+  }
+}

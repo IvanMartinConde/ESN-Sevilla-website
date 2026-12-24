@@ -17,6 +17,10 @@ use Drupal\node\Entity\Node;
  * («Centro Internacional», «Facultad CEYE»).
  */
 function esn_redesign_preprocess_views_view(array &$variables) {
+  if ($variables['view']->id() === 'eventos_esn') {
+    _esn_redesign_pagina_eventos($variables);
+    return;
+  }
   if ($variables['view']->id() !== 'mapa') {
     return;
   }
@@ -130,53 +134,131 @@ function esn_redesign_preprocess_block(array &$variables) {
     return;
   }
 
-  $zona = new \DateTimeZone('Europe/Madrid');
-  $hoy = new \DateTime('today', $zona);
-  $desde = (clone $hoy)->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s');
-
   $nids = \Drupal::entityQuery('node')
     ->accessCheck(TRUE)
     ->condition('type', 'evento')
     ->condition('status', 1)
-    ->condition('field_fecha_del_evento', $desde, '>=')
-    ->sort('field_fecha_del_evento', 'ASC')
+    ->exists('field_fecha_del_evento')
     ->execute();
 
-  $formato = \Drupal::service('date.formatter');
-  $urls = \Drupal::service('file_url_generator');
-  $eventos = [];
-  foreach (Node::loadMultiple($nids) as $node) {
-    $fecha = new \DateTime($node->get('field_fecha_del_evento')->value, new \DateTimeZone('UTC'));
-    $fecha->setTimezone($zona);
-    // La traducción de Drupal pone los meses en mayúscula.
-    $trozo = function ($parte) use ($formato, $fecha) {
-      return mb_strtolower($formato->format($fecha->getTimestamp(), 'custom', $parte, 'Europe/Madrid', 'es'));
-    };
-    // Fin del día del evento: a partir de ahí el JS lo quita aunque la página
-    // venga de la caché.
-    $fin = (clone $fecha)->setTime(0, 0)->modify('+1 day');
-
-    $imagen = $node->get('field_imagen_de_fondo')->entity;
-    $foto = $imagen ? _esn_redesign_foto_destacado($imagen->getFileUri()) : NULL;
-    $eventos[] = [
-      'titulo' => $node->label(),
-      'dia_semana' => $trozo('l'),
-      'dia' => $trozo('j'),
-      'mes' => $trozo('F'),
-      'fecha_iso' => $fecha->format('Y-m-d'),
-      'fin' => $fin->getTimestamp() * 1000,
-      'imagen' => $foto ? $urls->generateString($foto) : NULL,
-    ];
-  }
-
-  $variables['eventos'] = $eventos;
+  $variables['eventos'] = _esn_redesign_eventos_proximos(Node::loadMultiple($nids));
   $variables['url_eventos'] = \Drupal\Core\Url::fromUri('internal:/eventos_esn')->toString();
+  $hoy = new \DateTime('today', new \DateTimeZone('Europe/Madrid'));
 
   // Se actualiza al guardar cualquier contenido y, para quien ha iniciado
   // sesión, cada medianoche. La caché de páginas anónimas no caduca sola:
   // por eso el JS también quita los eventos ya pasados.
   $variables['#cache']['tags'][] = 'node_list';
   $variables['#cache']['max-age'] = max(60, (clone $hoy)->modify('+1 day')->getTimestamp() - time());
+}
+
+/**
+ * Página de Eventos (vista «eventos_esn»): los próximos eventos, mes a mes.
+ * Plantilla: templates/views/views-view--eventos-esn.html.twig.
+ */
+function _esn_redesign_pagina_eventos(array &$variables) {
+  $nodos = [];
+  foreach ($variables['view']->result as $fila) {
+    if ($fila->_entity instanceof Node) {
+      $nodos[$fila->_entity->id()] = $fila->_entity;
+    }
+  }
+  $eventos = _esn_redesign_eventos_proximos($nodos);
+  $variables['proximo'] = array_shift($eventos);
+  $variables['meses'] = [];
+  foreach ($eventos as $evento) {
+    $variables['meses'][$evento['clave_mes']]['nombre'] = $evento['mes_titulo'];
+    $variables['meses'][$evento['clave_mes']]['eventos'][] = $evento;
+  }
+  $variables['#cache']['tags'][] = 'node_list';
+  $manana = new \DateTime('tomorrow', new \DateTimeZone('Europe/Madrid'));
+  $variables['#cache']['max-age'] = max(60, $manana->getTimestamp() - time());
+}
+
+/**
+ * Los eventos que aún no han pasado, del más cercano al más lejano.
+ *
+ * Un evento deja de salir al día siguiente de celebrarse. Las casillas
+ * «Día de vuelta», «Fecha por confirmar», «Agotado» y «Fotos de otros años» son
+ * del módulo esn_viajes; sin él, no salen.
+ *
+ * @param \Drupal\node\Entity\Node[] $nodos
+ *   Eventos.
+ *
+ * @return array
+ *   Lo que pintan la portada y la página de Eventos de cada uno.
+ */
+function _esn_redesign_eventos_proximos(array $nodos) {
+  $zona = new \DateTimeZone('Europe/Madrid');
+  $utc = new \DateTimeZone('UTC');
+  $hoy = new \DateTimeImmutable('today', $zona);
+  $formato = \Drupal::service('date.formatter');
+  $urls = \Drupal::service('file_url_generator');
+
+  // La traducción de Drupal pone los meses en mayúscula.
+  $trozo = function ($fecha, $parte) use ($formato) {
+    return mb_strtolower($formato->format($fecha->getTimestamp(), 'custom', $parte, 'Europe/Madrid', 'es'));
+  };
+  $valor = function (Node $node, $campo) {
+    return $node->hasField($campo) ? (string) $node->get($campo)->value : '';
+  };
+
+  $eventos = [];
+  foreach ($nodos as $node) {
+    if ($node->get('field_fecha_del_evento')->isEmpty()) {
+      continue;
+    }
+    $inicio = (new \DateTimeImmutable($node->get('field_fecha_del_evento')->value, $utc))->setTimezone($zona);
+    $dia = $inicio->setTime(0, 0);
+    $vuelta = $valor($node, 'field_fecha_fin');
+    $vuelta = max($dia, $vuelta ? new \DateTimeImmutable($vuelta, $zona) : $dia);
+    if ($vuelta < $hoy) {
+      continue;
+    }
+
+    $dias = $trozo($dia, 'j');
+    $dia_semana = $trozo($dia, 'l');
+    $mes = 'de ' . $trozo($dia, 'F');
+    if ($vuelta > $dia) {
+      $dias .= '–' . $trozo($vuelta, 'j');
+      $dia_semana .= ($dia->modify('+1 day') == $vuelta ? ' y ' : ' a ') . $trozo($vuelta, 'l');
+      if ($trozo($vuelta, 'n') !== $trozo($dia, 'n')) {
+        $mes = $trozo($dia, 'F') . ' y ' . $trozo($vuelta, 'F');
+      }
+    }
+
+    $por_confirmar = trim($valor($node, 'field_fecha_texto'));
+    $mes_titulo = $trozo($dia, 'F');
+    $imagen = $node->get('field_imagen_de_fondo')->entity;
+    $foto = $imagen ? _esn_redesign_foto_destacado($imagen->getFileUri()) : NULL;
+    $enlace = $node->get('field_enlace_eventup')->first();
+    $enlace = $enlace && !$enlace->isEmpty() ? $enlace->getUrl()->toString() : NULL;
+
+    $eventos[] = [
+      'id' => $node->id(),
+      'titulo' => $node->label(),
+      'por_confirmar' => $por_confirmar,
+      'dia_semana' => $dia_semana,
+      'dia' => $dias,
+      'varios_dias' => $vuelta > $dia,
+      'mes' => $mes,
+      'mes_titulo' => mb_strtoupper(mb_substr($mes_titulo, 0, 1)) . mb_substr($mes_titulo, 1),
+      'clave_mes' => $dia->format('Y-m'),
+      'fecha_iso' => $dia->format('Y-m-d'),
+      // Para el JS, porque la página puede venir de la caché: cuándo empieza y
+      // el final del último día.
+      'inicio' => $dia->getTimestamp() * 1000,
+      'fin' => $vuelta->modify('+1 day')->getTimestamp() * 1000,
+      'enlace' => $enlace,
+      'agotado' => (bool) $valor($node, 'field_agotado'),
+      'galeria' => $valor($node, 'field_galeria'),
+      'imagen' => $foto ? $urls->generateString($foto) : NULL,
+    ];
+  }
+  usort($eventos, function ($a, $b) {
+    return $a['inicio'] <=> $b['inicio'];
+  });
+  return $eventos;
 }
 
 /**
