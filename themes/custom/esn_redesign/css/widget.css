@@ -154,12 +154,6 @@
   }
 }
 
-/* Las capas del destacado se quedan dentro de él: si no, en móvil tapaban a
-   Silvio y no se podía pulsar. */
-#destacadoSlider {
-  isolation: isolate;
-}
-
 /* Mientras se ve el aviso de cookies, Silvio no tapa sus botones. */
 body:has(.cookiesjsr-banner.active) .esn-mascot-widget {
   visibility: hidden;

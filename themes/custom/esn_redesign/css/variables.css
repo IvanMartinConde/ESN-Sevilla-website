@@ -265,15 +265,13 @@ body.toolbar-vertical {
     z-index: 5 !important;
   }
 
-  .destacado-content h2,
-  .destacado-title {
+  .destacado-content h2 {
     font-size: 1.35rem !important;
     line-height: 1.2 !important;
     letter-spacing: 0.5px !important;
     margin-bottom: 6px !important;
   }
 
-  .destacado-slide,
   .event-card,
   .views-field-field-image img {
     width: 100% !important;

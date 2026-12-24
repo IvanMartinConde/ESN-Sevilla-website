@@ -1,0 +1,283 @@
+/* ===================================================
+   PORTADA: PRÓXIMOS EVENTOS
+   Cada evento es una entrada: foto, título y la fecha en el talón que se
+   corta. El fondo es el amanecer, justo antes de la mañana del pack ESNcard
+   (css/fondos.css). Plantilla: block--destacadodelmes.html.twig.
+   =================================================== */
+
+.esn-destacado {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  padding: 4rem max(7.5%, (100% - 1400px) / 2) 3.5rem;
+  background:
+    url('../images/cielo/nubes.svg') center top 30px / var(--dibujo) repeat-x,
+    linear-gradient(var(--cielo-amanecer), #f3eef0 45%, var(--cielo-manana));
+  font-family: var(--font-base);
+  color: #0f172a;
+}
+
+.esn-destacado .esn-destacado__titulo {
+  margin: 0;
+  font: 800 clamp(1.75rem, 3vw, 2.3rem)/1.15 var(--font-base);
+  letter-spacing: -0.5px;
+  color: inherit;
+}
+
+/* ---------- Las flechas, si hay varios ---------- */
+.esn-destacado__mandos {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.esn-destacado__flecha {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--esn-dark-blue);
+  cursor: pointer;
+  transition: transform 0.15s ease-out, background-color 0.2s ease, color 0.2s ease;
+}
+
+.esn-destacado__flecha:active {
+  transform: scale(0.95);
+}
+
+.esn-destacado__cuenta {
+  min-width: 3.5em;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: #334155;
+}
+
+/* ---------- La entrada ---------- */
+
+/* Todas en el mismo hueco: así la altura es la de la más alta y nada salta al
+   pasar de una a otra. */
+.esn-destacado__lista {
+  display: grid;
+  grid-column: 1 / -1;
+}
+
+.esn-entrada {
+  --talon: clamp(170px, 18vw, 250px);
+  display: grid;
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  /* La sombra va fuera del papel, para que siga las muescas. */
+  filter: drop-shadow(0 10px 18px rgba(46, 49, 146, 0.16));
+  transition: opacity 0.45s ease, visibility 0.45s;
+}
+
+.esn-entrada.is-activa {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+}
+
+.esn-entrada__papel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr) var(--talon);
+  min-height: 300px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--white);
+  /* Las dos muescas donde se corta el talón. */
+  -webkit-mask:
+    radial-gradient(circle 14px at calc(100% - var(--talon)) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 14px at calc(100% - var(--talon)) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 14px at calc(100% - var(--talon)) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 14px at calc(100% - var(--talon)) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+}
+
+/* Sin foto (o si no carga) se queda el azulejo. */
+.esn-entrada__foto {
+  position: relative;
+  background: var(--esn-dark-blue) url('../images/azulejo.svg') center / 96px;
+}
+
+.esn-entrada__foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.esn-entrada__datos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.6rem;
+  min-width: 0;
+  padding: 2.25rem clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.esn-entrada .esn-entrada__titulo {
+  max-width: 100%;
+  margin: 0;
+  font: 900 clamp(1.6rem, 2.9vw, 2.7rem)/1.08 var(--font-base);
+  letter-spacing: -0.02em;
+  color: inherit;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.esn-entrada .esn-entrada__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--esn-orange);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+/* Se puede pulsar en cualquier parte de la entrada. */
+.esn-entrada .esn-entrada__boton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.esn-entrada .esn-entrada__boton::after {
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+.esn-entrada__talon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 26px 0;
+  border-left: 2px dashed #b4bfdb;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: #334155;
+}
+
+/* Los números, como los precios del pack. */
+.esn-entrada__talon strong {
+  font: 400 clamp(6rem, 9vw, 8rem)/0.8 'kelson', var(--font-base);
+  color: var(--esn-dark-blue);
+}
+
+.esn-destacado__flecha:focus-visible,
+.esn-entrada .esn-entrada__boton:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-destacado__flecha:hover {
+    background: var(--esn-dark-blue);
+    color: var(--white);
+  }
+
+  .esn-entrada__papel:hover .esn-entrada__boton {
+    background: #ffa31a;
+  }
+
+  .esn-entrada__papel:hover .esn-entrada__boton::after {
+    transform: translateX(3px);
+  }
+}
+
+/* ---------- Móvil: la entrada de pie, con el talón abajo ---------- */
+@media (max-width: 768px) {
+  .esn-destacado {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 3rem max(12px, (100% - 420px) / 2) 3rem;
+  }
+
+  .esn-destacado__mandos {
+    order: 1;
+    justify-content: center;
+  }
+
+  .esn-entrada {
+    --talon: 7.5rem;
+  }
+
+  .esn-entrada__papel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 210px 1fr var(--talon);
+    min-height: 0;
+    -webkit-mask:
+      radial-gradient(circle 13px at 0 calc(100% - var(--talon)), transparent 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 13px at 100% calc(100% - var(--talon)), transparent 97%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 13px at 0 calc(100% - var(--talon)), transparent 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 13px at 100% calc(100% - var(--talon)), transparent 97%, #000) right / 51% 100% no-repeat;
+  }
+
+  .esn-entrada__datos {
+    gap: 1.1rem;
+    padding: 1.5rem 1.35rem 1.75rem;
+  }
+
+  .esn-entrada__talon {
+    flex-direction: row;
+    gap: 0.7rem;
+    margin: 0 20px;
+    border-top: 2px dashed #b4bfdb;
+    border-left: 0;
+    font-size: 1.1rem;
+  }
+
+  .esn-entrada__talon strong {
+    font-size: 4.75rem;
+  }
+}
+
+/* Con la letra del navegador muy ampliada, la fecha en vertical. */
+@media (max-width: 15em) {
+  .esn-entrada {
+    --talon: 11.5rem;
+  }
+
+  .esn-entrada__datos {
+    padding: 1rem;
+  }
+
+  .esn-entrada__talon {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esn-entrada,
+  .esn-destacado__flecha,
+  .esn-entrada .esn-entrada__boton,
+  .esn-entrada .esn-entrada__boton::after {
+    transition: none;
+  }
+}

@@ -663,7 +663,7 @@ header#header,
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 389px) {
   body #header .section.layout-container {
     gap: 8px !important;
     padding-right: 10px !important;
@@ -833,7 +833,7 @@ header#header,
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 389px) {
   .esn-idiomas__boton {
     min-width: 28px;
     padding: 0 3px;

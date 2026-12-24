@@ -16,6 +16,7 @@ global-styling:
       css/viajes.css: {}
       css/tiktok.css: {}
       css/fondos.css: {}
+      css/entrada.css: {}
       css/video.css: {}
 
   js:

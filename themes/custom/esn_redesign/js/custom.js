@@ -53,6 +53,7 @@
       return;
     }
     var piezas = document.querySelectorAll([
+      '.esn-destacado > *',
       '.esn-pack > *',
       '.esn-viajes__titulo',
       '.esn-viajes__viaje',
@@ -423,12 +424,12 @@
   }
 
   /**
-   * Destacado de la portada: los eventos próximos
+   * Próximos eventos de la portada, cada uno en una entrada
    * (templates/block/block--destacadodelmes.html.twig).
    *
    * La portada puede venir de la caché de Drupal con un evento que ya pasó:
-   * se quita aquí (cada diapositiva lleva en data-fin cuándo acaba su día).
-   * Si no queda ninguno, se quita el destacado entero.
+   * se quita aquí (cada entrada lleva en data-fin cuándo acaba su día). Si no
+   * queda ninguno, se quita el bloque entero.
    */
   function initDestacado() {
     var bloque = document.querySelector('.esn-destacado');
@@ -436,106 +437,80 @@
       return;
     }
     var ahora = Date.now();
-    var slider = bloque.querySelector('.destacado-slider');
-    var puntos = bloque.querySelectorAll('.destacado-dot');
-    var slides = Array.prototype.slice.call(bloque.querySelectorAll('.destacado-slide'));
-
-    slides = slides.filter(function (slide, i) {
-      if (Number(slide.getAttribute('data-fin')) > ahora) {
+    var mandos = bloque.querySelector('.esn-destacado__mandos');
+    var entradas = Array.prototype.filter.call(bloque.querySelectorAll('.esn-entrada'), function (entrada) {
+      if (Number(entrada.getAttribute('data-fin')) > ahora) {
         return true;
       }
-      slide.remove();
-      if (puntos[i]) {
-        puntos[i].remove();
-      }
+      entrada.remove();
       return false;
     });
-    if (!slides.length) {
+    if (!entradas.length) {
       bloque.remove();
       return;
     }
-    puntos = Array.prototype.slice.call(bloque.querySelectorAll('.destacado-dot'));
-    if (slides.length === 1) {
-      bloque.querySelectorAll('.destacado-arrow, .destacado-dots').forEach(function (el) {
-        el.remove();
-      });
-    }
+    // Si la foto no carga, se ve el azulejo de debajo.
+    entradas.forEach(function (entrada) {
+      var foto = entrada.querySelector('img');
+      if (foto) {
+        foto.addEventListener('error', function () {
+          foto.remove();
+        });
+        if (foto.complete && foto.currentSrc && !foto.naturalWidth) {
+          foto.remove();
+        }
+      }
+    });
 
     var actual = 0;
     var temporizador = null;
 
+    // Las que no se ven tienen visibility: hidden, así que ni el teclado ni los
+    // lectores de pantalla entran en ellas.
     function mostrar(indice) {
-      actual = (indice + slides.length) % slides.length;
-      slides.forEach(function (slide, i) {
-        var activa = i === actual;
-        slide.classList.toggle('active', activa);
-        if (activa) {
-          slide.removeAttribute('aria-hidden');
-        }
-        else {
-          slide.setAttribute('aria-hidden', 'true');
-        }
-        slide.querySelectorAll('a').forEach(function (enlace) {
-          if (activa) {
-            enlace.removeAttribute('tabindex');
-          }
-          else {
-            enlace.setAttribute('tabindex', '-1');
-          }
-        });
+      actual = (indice + entradas.length) % entradas.length;
+      entradas.forEach(function (entrada, i) {
+        entrada.classList.toggle('is-activa', i === actual);
       });
-      puntos.forEach(function (punto, i) {
-        punto.classList.toggle('active', i === actual);
-        if (i === actual) {
-          punto.setAttribute('aria-current', 'true');
-        }
-        else {
-          punto.removeAttribute('aria-current');
-        }
-      });
+      if (mandos) {
+        mandos.querySelector('.esn-destacado__cuenta').textContent = (actual + 1) + ' de ' + entradas.length;
+      }
     }
     mostrar(0);
 
-    if (slides.length < 2) {
+    if (entradas.length < 2) {
+      if (mandos) {
+        mandos.remove();
+        bloque.querySelector('.esn-destacado__titulo').textContent = 'Próximo evento';
+      }
       return;
     }
 
-    // Pasa solo cada 4,5 s; se para con el ratón o el teclado encima y con
-    // "reducir movimiento" activado.
+    // Pasa solo cada 6 s; se para con el ratón o el teclado encima y con
+    // "reducir movimiento" activado. En cuanto se usa una flecha, ya no pasa
+    // solo: manda quien está mirando.
+    var solo = true;
     function parar() {
       clearInterval(temporizador);
       temporizador = null;
     }
     function arrancar() {
       parar();
-      if (!reduceMotion.matches) {
+      if (solo && !reduceMotion.matches) {
         temporizador = setInterval(function () {
           mostrar(actual + 1);
-        }, 4500);
+        }, 6000);
       }
     }
 
-    var anterior = bloque.querySelector('.destacado-arrow.prev');
-    var siguiente = bloque.querySelector('.destacado-arrow.next');
-    if (anterior) {
-      anterior.addEventListener('click', function () {
-        mostrar(actual - 1);
-        arrancar();
-      });
-    }
-    if (siguiente) {
-      siguiente.addEventListener('click', function () {
-        mostrar(actual + 1);
-        arrancar();
-      });
-    }
-    puntos.forEach(function (punto, i) {
-      punto.addEventListener('click', function () {
-        mostrar(i);
-        arrancar();
-      });
+    mandos.addEventListener('click', function (evento) {
+      var flecha = evento.target.closest('.esn-destacado__flecha');
+      if (flecha) {
+        solo = false;
+        parar();
+        mostrar(actual + Number(flecha.getAttribute('data-paso')));
+      }
     });
-
     bloque.addEventListener('mouseenter', parar);
     bloque.addEventListener('mouseleave', arrancar);
     bloque.addEventListener('focusin', parar);
@@ -545,7 +520,6 @@
       }
     });
     reduceMotion.addEventListener('change', arrancar);
-    slider.setAttribute('aria-live', 'off');
     arrancar();
   }
 

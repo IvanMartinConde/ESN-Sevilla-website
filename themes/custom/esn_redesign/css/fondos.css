@@ -5,11 +5,12 @@
    local y producción. Debe cargarse después de portada.css y viajes.css.
    =================================================== */
 
-/* El fondo de la portada es el cielo de Sevilla de la mañana a la noche: cada
+/* El fondo de la portada es el cielo de Sevilla del amanecer a la noche: cada
    sección empieza con el color en el que acaba la anterior (--cielo-*), así
    que si se cambia uno no se rompe la unión. Dibujos en images/cielo/, de
    1920px de ancho y centrados. */
 .path-frontpage {
+  --cielo-amanecer: #ffe6d2; /* próximos eventos, css/entrada.css */
   --cielo-manana: #c2e6fa;
   --cielo-mediodia: #e6f4fb;
   --cielo-siesta: #fff0d8;

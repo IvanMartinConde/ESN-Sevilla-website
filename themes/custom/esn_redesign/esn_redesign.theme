@@ -148,22 +148,24 @@ function esn_redesign_preprocess_block(array &$variables) {
   foreach (Node::loadMultiple($nids) as $node) {
     $fecha = new \DateTime($node->get('field_fecha_del_evento')->value, new \DateTimeZone('UTC'));
     $fecha->setTimezone($zona);
-    // «viernes 16 de abril» (la traducción de Drupal pone los meses en
-    // mayúscula).
-    $texto = mb_strtolower($formato->format($fecha->getTimestamp(), 'custom', 'l j \d\e F', 'Europe/Madrid', 'es'));
+    // La traducción de Drupal pone los meses en mayúscula.
+    $trozo = function ($parte) use ($formato, $fecha) {
+      return mb_strtolower($formato->format($fecha->getTimestamp(), 'custom', $parte, 'Europe/Madrid', 'es'));
+    };
     // Fin del día del evento: a partir de ahí el JS lo quita aunque la página
     // venga de la caché.
     $fin = (clone $fecha)->setTime(0, 0)->modify('+1 day');
 
     $imagen = $node->get('field_imagen_de_fondo')->entity;
-    $fotos = $imagen ? _esn_redesign_foto_destacado($imagen->getFileUri()) : NULL;
+    $foto = $imagen ? _esn_redesign_foto_destacado($imagen->getFileUri()) : NULL;
     $eventos[] = [
       'titulo' => $node->label(),
-      'fecha' => mb_strtoupper(mb_substr($texto, 0, 1)) . mb_substr($texto, 1),
+      'dia_semana' => $trozo('l'),
+      'dia' => $trozo('j'),
+      'mes' => $trozo('F'),
       'fecha_iso' => $fecha->format('Y-m-d'),
       'fin' => $fin->getTimestamp() * 1000,
-      'imagen' => $fotos ? $urls->generateString($fotos['grande']) : NULL,
-      'imagen_movil' => $fotos ? $urls->generateString($fotos['movil']) : NULL,
+      'imagen' => $foto ? $urls->generateString($foto) : NULL,
     ];
   }
 
@@ -178,10 +180,10 @@ function esn_redesign_preprocess_block(array &$variables) {
 }
 
 /**
- * Copias ligeras (WebP) de la foto de un evento para el destacado.
+ * Copia ligera (WebP) de la foto de un evento para su entrada en la portada.
  *
  * Las fotos se suben desde Drupal con cualquier tamaño (la de Ibiza era un PNG
- * de 1,1 MB). Las copias se crean la primera vez y se guardan en
+ * de 1,1 MB). La copia se crea la primera vez y se guarda en
  * public://destacado; la foto original no se toca. Si algo falla, se usa la
  * original. No se hace con el editor de imágenes de Drupal porque con una foto
  * de cámara tardaba casi medio minuto.
@@ -189,22 +191,23 @@ function esn_redesign_preprocess_block(array &$variables) {
  * @param string $uri
  *   Foto original.
  *
- * @return string[]
- *   URIs de la foto: 'grande' y 'movil' (recortada por el centro, que es la
- *   parte que se ve en vertical).
+ * @return string|null
+ *   URI de la foto, o NULL si el archivo ya no existe.
  */
 function _esn_redesign_foto_destacado($uri) {
-  $original = ['grande' => $uri, 'movil' => $uri];
   $sistema = \Drupal::service('file_system');
   $origen = $sistema->realpath($uri);
-  if (!$origen || !is_file($origen)) {
-    return $original;
+  if (!$origen) {
+    return $uri;
   }
-  // Si se cambia la foto, cambia el nombre de las copias.
-  $nombre = 'public://destacado/' . substr(sha1($uri . filemtime($origen) . filesize($origen)), 0, 16);
-  $copias = ['grande' => $nombre . '-grande.webp', 'movil' => $nombre . '-movil.webp'];
-  if (is_file($copias['grande']) && is_file($copias['movil'])) {
-    return $copias;
+  if (!is_file($origen)) {
+    return NULL;
+  }
+  // Si se cambia la foto, cambia el nombre de la copia.
+  $carpeta = 'public://destacado';
+  $copia = $carpeta . '/' . substr(sha1($uri . filemtime($origen) . filesize($origen)), 0, 16) . '.webp';
+  if (is_file($copia)) {
+    return $copia;
   }
 
   try {
@@ -218,7 +221,7 @@ function _esn_redesign_foto_destacado($uri) {
     // página en blanco.
     if (!$abrir || !function_exists($abrir) || !function_exists('imagewebp')
       || !\Drupal\Component\Utility\Environment::checkMemoryLimit(memory_get_usage() + $medidas[0] * $medidas[1] * 10)) {
-      return $original;
+      return $uri;
     }
 
     // Las fotos de móvil van a veces tumbadas, con el giro apuntado aparte;
@@ -226,63 +229,58 @@ function _esn_redesign_foto_destacado($uri) {
     $giro = 0;
     if ($medidas[2] === IMAGETYPE_JPEG) {
       if (!function_exists('exif_read_data')) {
-        return $original;
+        return $uri;
       }
       $nota = (int) (@exif_read_data($origen)['Orientation'] ?? 1);
       if (in_array($nota, [2, 4, 5, 7], TRUE)) {
-        return $original;
+        return $uri;
       }
       $giro = [3 => 180, 6 => 270, 8 => 90][$nota] ?? 0;
     }
 
     $foto = @$abrir($origen);
     if (!$foto) {
-      return $original;
+      return $uri;
     }
     imagepalettetotruecolor($foto);
     if ($giro) {
       $foto = imagerotate($foto, $giro, 0);
     }
 
+    // El hueco de la foto mide unos 490 x 300 px y tiene que llenarse también
+    // en pantallas de doble resolución. De las muy alargadas solo se ve el
+    // centro, así que se guarda esa parte.
     $ancho = imagesx($foto);
     $alto = imagesy($foto);
-    $recorte = (int) min($ancho, round($alto * 1.2));
-    // Ancho que se coge de la foto y cuánto se reduce. El hueco del destacado
-    // mide hasta 700 px de alto y la foto lo tiene que llenar.
-    $versiones = [
-      'grande' => [$ancho, min(1, max(1920 / $ancho, 700 / $alto))],
-      'movil' => [$recorte, min(1, 1100 / $alto)],
-    ];
+    $trozo = (int) min($ancho, round($alto * 1.8));
+    $escala = min(1, max(980 / $trozo, 640 / $alto));
 
-    $carpeta = 'public://destacado';
     if (!$sistema->prepareDirectory($carpeta, \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY)) {
-      return $original;
+      return $uri;
     }
 
     // Reducir primero a mitades es mucho más rápido.
     $mitad = 1;
-    while (max($versiones['grande'][1], $versiones['movil'][1]) * $mitad <= 0.5) {
+    while ($escala * $mitad <= 0.5) {
       $foto = imagescale($foto, intdiv(imagesx($foto), 2), intdiv(imagesy($foto), 2), IMG_BILINEAR_FIXED);
       $mitad *= 2;
     }
 
-    foreach ($versiones as $version => [$trozo, $escala]) {
-      $w = (int) round($trozo * $escala);
-      $h = (int) round($alto * $escala);
-      $copia = imagecreatetruecolor($w, $h);
-      imagecopyresampled($copia, $foto, 0, 0, (int) (($ancho - $trozo) / 2 / $mitad), 0, $w, $h, (int) ($trozo / $mitad), imagesy($foto));
-      // Con otro nombre hasta que está entera, por si entran dos visitas a la vez.
-      $provisional = $sistema->realpath($carpeta) . '/' . uniqid('tmp', TRUE);
-      if (!imagewebp($copia, $provisional, 80) || !rename($provisional, $sistema->realpath($carpeta) . '/' . basename($copias[$version]))) {
-        return $original;
-      }
-      $sistema->chmod($copias[$version]);
+    $w = (int) round($trozo * $escala);
+    $h = (int) round($alto * $escala);
+    $lienzo = imagecreatetruecolor($w, $h);
+    imagecopyresampled($lienzo, $foto, 0, 0, (int) (($ancho - $trozo) / 2 / $mitad), 0, $w, $h, (int) ($trozo / $mitad), imagesy($foto));
+    // Con otro nombre hasta que está entera, por si entran dos visitas a la vez.
+    $provisional = $sistema->realpath($carpeta) . '/' . uniqid('tmp', TRUE);
+    if (!imagewebp($lienzo, $provisional, 80) || !rename($provisional, $sistema->realpath($carpeta) . '/' . basename($copia))) {
+      return $uri;
     }
-    return $copias;
+    $sistema->chmod($copia);
+    return $copia;
   }
   catch (\Throwable $e) {
     \Drupal::logger('esn_redesign')->warning('No se pudo aligerar la foto @foto: @error', ['@foto' => $uri, '@error' => $e->getMessage()]);
-    return $original;
+    return $uri;
   }
 }
 

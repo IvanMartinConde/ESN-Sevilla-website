@@ -152,21 +152,41 @@
       return;
     }
     // Las partes oscuras de la portada; el resto es claro.
-    var oscuras = document.querySelectorAll('.esn-destacado, .featured-bottom, .site-footer');
+    var oscuras = document.querySelectorAll('.featured-bottom, .site-footer');
     // El atardecer de los vídeos de TikTok ya es oscuro en su último trozo.
     var atardecer = document.querySelector('.esn-tiktok');
+    // El título y los botones del vídeo.
+    var piezas = seccion.querySelectorAll('.esn-video__textos, .esn-video__mandos');
     var pendiente = false;
+
+    // Al bajar pasan por detrás de la barra: se desvanecen antes de llegar para
+    // que no se mezclen con el menú.
+    function desvanecer(borde) {
+      piezas.forEach(function (pieza) {
+        var hueco = pieza.getBoundingClientRect().top - borde;
+        var alPrincipio = hueco + window.scrollY;
+        var visible = window.scrollY <= 0 ? 1 : Math.max(0, Math.min(1, hueco / Math.max(1, Math.min(90, alPrincipio))));
+        pieza.style.opacity = visible === 1 ? '' : visible.toFixed(2);
+        pieza.style.pointerEvents = visible < 0.2 ? 'none' : '';
+      });
+    }
 
     function mirar() {
       pendiente = false;
       var caja = barra.getBoundingClientRect();
+      desvanecer(caja.bottom);
+      var queda = Math.min(40, seccion.getBoundingClientRect().bottom - caja.bottom);
+      barra.style.setProperty('--barra-sombra', Math.max(queda, 0) + 'px');
       var y = caja.top + caja.height / 2;
       var debajo = function (elemento) {
         var r = elemento.getBoundingClientRect();
         return r.height > 0 && r.top <= y && r.bottom > y;
       };
       var video = debajo(seccion);
-      var oscura = !video && (Array.prototype.some.call(oscuras, debajo) ||
+      // El vídeo ya no llega hasta abajo: cristal oscuro, para que el logo no
+      // caiga sobre lo claro.
+      var acaba = video && queda < 0;
+      var oscura = acaba || !video && (Array.prototype.some.call(oscuras, debajo) ||
         (atardecer && debajo(atardecer) && atardecer.getBoundingClientRect().bottom - y < 170));
       barra.classList.toggle('is-oscura', !!oscura);
       barra.classList.toggle('is-clara', !video && !oscura);
@@ -188,8 +208,8 @@
   function init() {
     var seccion = document.querySelector('.path-frontpage .esn-video');
     if (seccion) {
-      initBarra(seccion);
       initVideo(seccion);
+      initBarra(seccion);
     }
   }
 

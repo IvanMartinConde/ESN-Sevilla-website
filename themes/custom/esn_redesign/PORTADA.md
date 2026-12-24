@@ -17,7 +17,7 @@ conviene actualizar también ese archivo para que no se pierda la referencia.
 5. Acabas de llegar
 6. Cabecera («ESN Sevilla»)
 
-El fondo es el cielo de Sevilla de la mañana (pack ESNcard) a la noche («Dónde
+El fondo es el cielo de Sevilla del amanecer (próximos eventos) a la noche («Dónde
 estamos»), con un dibujo en cada sección: Silvio corriendo por el puente de
 Triana, la Giralda repicando junto a la Catedral, la Plaza de España con su
 fuente y dos barcas remando, y dos flamencas bailando una sevillana delante del sol. Está en `css/fondos.css`, los dibujos en `images/cielo/` y la entrada
@@ -305,24 +305,24 @@ el módulo aparte y sigue en inglés.
 
 No hay que crear nada en Drupal: se despliega con el código
 (`templates/block/block--destacadodelmes.html.twig`, `esn_redesign.theme`,
-`css/hero.css` y `js/custom.js`). Después de desplegar, **vaciar la caché**.
+`css/entrada.css` y `js/custom.js`). Después de desplegar, **vaciar la caché**.
 
 - El bloque «Destacado del mes» sigue en su sitio, pero ya no se usa su
   contenido: muestra solo los **eventos publicados que aún no han pasado**, del
-  más próximo al más lejano. El primero es el que se ve al entrar.
-- Cada diapositiva usa del evento: el **título**, la **fecha** («viernes 16 de
-  abril») y la **Imagen de fondo**. El botón «Ver más» lleva a la página
-  Eventos.
-- Un evento deja de salir al día siguiente de su fecha. Si no queda ninguno,
-  el destacado no se muestra y la portada empieza por el pack ESNcard.
-- Para que la foto se vea bien a pantalla completa, la Imagen de fondo de
-  cada evento debería ser horizontal y de al menos 1600 px de ancho (mejor
-  16:9). Las muy alargadas (como la de Ibiza, 1600×400) se recortan mucho.
+  más próximo al más lejano, cada uno como una entrada. Con varios salen unas
+  flechas para pasar de uno a otro.
+- Cada entrada usa del evento: el **título**, la **fecha** y la **Imagen de
+  fondo**. Lleva a la página Eventos.
+- Un evento deja de salir al día siguiente de su fecha. Si no queda ninguno, el
+  bloque no se muestra y debajo del vídeo empieza el pack ESNcard.
+- La foto se ve casi cuadrada en la entrada: mejor horizontal normal (3:2 o
+  4:3), de unos 1000 px de ancho y con lo importante en el centro. De las muy
+  alargadas (como la de Ibiza, 1600×400) solo se ve el trozo del centro. Sin
+  foto sale un fondo de azulejos.
 - La foto original no se enseña tal cual: la primera vez que sale un evento se
-  crean dos copias ligeras, una para ordenador y otra para móvil, en la carpeta
-  de archivos públicos (`destacado/`). Si se cambia la foto del evento, se
-  crean otras. Se puede vaciar esa carpeta (y después la caché) sin perder
-  nada.
+  crea una copia ligera en la carpeta de archivos públicos (`destacado/`). Si se
+  cambia la foto del evento, se crea otra. Se puede vaciar esa carpeta (y
+  después la caché) sin perder nada.
 
 ## Enlace «Pasar al contenido principal»
 

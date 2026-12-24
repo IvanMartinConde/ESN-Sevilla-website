@@ -66,6 +66,12 @@
   min-width: 0;
 }
 
+/* Se desvanecen al llegar a la barra (js/video.js), menos con el teclado. */
+.esn-video__textos:focus-within,
+.esn-video__mandos:focus-within {
+  opacity: 1 !important;
+}
+
 .esn-video h2 {
   margin: 0;
   font: 900 min(clamp(1.8rem, 3.4vw, 3rem), 10.5vw)/1.05 var(--font-base);
@@ -245,7 +251,7 @@
 
 /* 1. Sobre el vídeo, una sombra que baja. */
 .path-frontpage:has(.esn-video) header#header::before {
-  inset: 0 0 -40px;
+  inset: 0 0 calc(-1 * var(--barra-sombra, 40px)); /* no pasa del vídeo, js/video.js */
   background: linear-gradient(rgba(6, 10, 30, 0.74), rgba(6, 10, 30, 0.52) 55%, transparent);
   opacity: 1;
 }
