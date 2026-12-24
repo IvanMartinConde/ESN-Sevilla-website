@@ -369,7 +369,9 @@ página «ESNCard».
 3. En «Editar resumen», encima del cuerpo, pegar el texto que sale en Google:
 
    `Saca tu ESNcard en Sevilla por 18 €: viajes y actividades, descuentos en Ryanair, FlixBus, Alsa y restaurantes, y tote bag, abanico y abrebotellas de regalo.`
-4. Crear nueva revisión → Guardar, y vaciar la caché.
+4. Cambiar el título de «ESNCard» a «ESNcard»: es el que sale en la pestaña del
+   navegador y en Google.
+5. Crear nueva revisión → Guardar, y vaciar la caché.
 
 Hasta que no se pega, la página se ve como siempre. Para volver atrás: pestaña
 «Revisiones» de esa página.
@@ -385,7 +387,8 @@ El aviso de encima del formulario («en «Region» elige Sevilla…») describe 
 es el formulario hoy: si eventupp.eu lo cambia o lo traduce, hay que retocarlo.
 
 El formulario se carga al acercarse a él o al pulsar el botón (`js/tarjeta.js`):
-su dirección está en `data-formulario`, y también en el enlace de debajo.
+su dirección está en `data-formulario`, y también en el enlace de debajo. Empieza
+bajo, para el primer paso, y crece a 760 px al tocarlo (`.is-abierto`).
 
 Las tres dudas de encima del formulario salen en columnas y, en el móvil,
 plegadas. Para añadir otra, copiar un `<li>` entero. «Read this page in English»

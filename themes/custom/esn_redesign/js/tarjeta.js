@@ -24,6 +24,12 @@
     document.querySelectorAll('a[href="#esn-formulario"]').forEach(function (enlace) {
       enlace.addEventListener('click', cargar);
     });
+    // Al entrar en el formulario se le da el alto que piden los demás pasos.
+    window.addEventListener('blur', function () {
+      if (document.activeElement === formulario) {
+        marco.classList.add('is-abierto');
+      }
+    });
     if ('IntersectionObserver' in window) {
       var vigia = new IntersectionObserver(function (vistos) {
         if (vistos.some(function (v) { return v.isIntersecting; })) {

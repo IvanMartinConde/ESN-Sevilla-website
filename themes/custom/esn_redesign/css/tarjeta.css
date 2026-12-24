@@ -112,6 +112,42 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   color: var(--oro);
 }
 
+.esn-tarjeta .esn-tarjeta__pack {
+  margin: 0.3rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--oro-claro);
+}
+
+.esn-tarjeta .esn-tarjeta__pack strong {
+  font-weight: 700;
+  color: var(--oro);
+}
+
+/* Los regalos: el texto y, al lado, sus fotos en pequeño. */
+.esn-tarjeta .esn-tarjeta__regalo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+}
+
+.esn-tarjeta .esn-tarjeta__fotos {
+  grid-area: 1 / 2 / 3 / 3;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.esn-tarjeta .esn-tarjeta__fotos img {
+  display: block;
+  width: auto;
+  height: 3.1rem;
+}
+
+.esn-tarjeta .esn-tarjeta__fotos img:first-child {
+  height: 4.1rem;
+}
+
 .esn-tarjeta .esn-tarjeta__ventajas a {
   color: inherit;
   text-decoration: underline;
@@ -423,6 +459,10 @@ body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
   border: 0;
 }
 
+.esn-formulario p a[href^='#'] {
+  display: inline-block; /* que no se parta en dos líneas */
+}
+
 .esn-formulario a:focus-visible {
   outline: 3px solid #603e1e;
   outline-offset: 3px;
@@ -434,10 +474,20 @@ body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
 }
 
 .esn-formulario iframe {
+  position: relative;
+  z-index: 1; /* tapa «Cargando el formulario…» en cuanto se pinta */
   display: block;
   width: 100%;
-  height: 760px;
+  height: 540px; /* el primer paso; al entrar crece (.is-abierto) */
   border: 0;
+}
+
+.esn-formulario .is-abierto iframe {
+  height: 760px;
+}
+
+#esn-donde-titulo {
+  scroll-margin-top: 32px;
 }
 
 .esn-formulario__marco {
@@ -477,7 +527,8 @@ body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
   }
 
   .esn-tarjeta__que,
-  .esn-tarjeta__precio {
+  .esn-tarjeta__precio,
+  .esn-tarjeta__pack {
     order: 2;
   }
 
@@ -557,7 +608,11 @@ body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
 
 @media (max-width: 900px) {
   .esn-tarjeta__escena::before {
-    width: 145%; /* que no llegue al precio, que se leería mal */
+    width: 128%; /* que no llegue al precio, que se leería mal */
+  }
+
+  .esn-formulario iframe {
+    height: 620px;
   }
 }
 
@@ -590,7 +645,7 @@ body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
 
   .esn-tarjeta__caja {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-rows: 1fr auto auto auto auto auto 1fr;
     gap: 0 2.5rem;
   }
 
@@ -613,20 +668,25 @@ body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
     font-size: 1.1rem;
   }
 
-  .esn-tarjeta .esn-tarjeta__boton {
+  .esn-tarjeta .esn-tarjeta__pack {
     grid-area: 4 / 1;
+    font-size: 1rem;
+  }
+
+  .esn-tarjeta .esn-tarjeta__boton {
+    grid-area: 5 / 1;
     justify-self: start;
     margin-top: 1rem;
   }
 
   .esn-tarjeta .esn-tarjeta__idioma {
-    grid-area: 5 / 1;
+    grid-area: 6 / 1;
     margin: 0;
     text-align: left;
   }
 
   .esn-tarjeta__escena {
-    grid-area: 1 / 2 / 7 / 3;
+    grid-area: 1 / 2 / 8 / 3;
     justify-self: center;
     width: 100%;
     max-width: 90vh; /* que quepa a lo alto */
@@ -634,7 +694,7 @@ body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
   }
 
   .esn-tarjeta .esn-tarjeta__ventajas {
-    grid-area: 7 / 1 / 8 / 3;
+    grid-area: 8 / 1 / 9 / 3;
     margin: 2.5rem 0 0;
   }
 }
@@ -642,7 +702,8 @@ body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
 /* Móviles muy pequeños: el botón, por encima de Silvio. */
 @media (max-width: 360px) and (max-height: 620px) {
   .esn-tarjeta__escena {
-    margin: 1.4rem 0 1.6rem;
+    width: 86%;
+    margin: 1.4rem auto 1.6rem;
   }
 }
 
@@ -650,6 +711,27 @@ body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
 @media (min-width: 901px) and (max-width: 1239px) {
   .esn-tarjeta {
     padding-top: 9.25rem;
+  }
+
+  /* Columna estrecha: las fotos junto al título y el texto debajo, entero. */
+  .esn-tarjeta .esn-tarjeta__regalo {
+    align-items: center;
+  }
+
+  .esn-tarjeta .esn-tarjeta__regalo > span:not(.esn-tarjeta__fotos) {
+    grid-column: 1 / 3;
+  }
+
+  .esn-tarjeta .esn-tarjeta__fotos {
+    grid-area: 1 / 2;
+  }
+
+  .esn-tarjeta .esn-tarjeta__fotos img {
+    height: 1.9rem;
+  }
+
+  .esn-tarjeta .esn-tarjeta__fotos img:first-child {
+    height: 2.3rem;
   }
 }
 
