@@ -1,8 +1,8 @@
 /**
  * @file
  * Página de Eventos (views-view--eventos-esn.html.twig): los días que quedan
- * para el próximo, las fotos de otros años, la lista de espera y lo que cambia
- * con el día.
+ * para el próximo, las fotos de otros años, la lista de espera, los avisos y lo
+ * que cambia con el día.
  *
  * La página puede venir de la caché de Drupal de hace días: por eso lo que
  * depende de la fecha se ajusta aquí (cada entrada lleva en milisegundos cuándo
@@ -56,8 +56,8 @@
     if (estado && diaDeSevilla(Number(viaje.dataset.inicio)) <= hoy) {
       estado.remove(); // ya es el día
     }
-    // La lista de espera se cierra al salir el viaje.
-    var espera = viaje.querySelector('.esn-viaje__boton--espera');
+    // La lista de espera y los avisos se cierran al salir el viaje.
+    var espera = viaje.querySelector('.esn-viaje__boton--apuntarse');
     if (espera && diaDeSevilla(Number(viaje.dataset.inicio)) < hoy) { espera.remove(); }
     // Si la foto no carga, se ve el azulejo de debajo.
     var foto = viaje.querySelector('img');
@@ -76,8 +76,9 @@
     abrirGaleria(boton.dataset.galeria, boton.dataset.nombre);
   });
 
-  // Lista de espera: es otra página (módulo esn_viajes) que aquí se abre en una
-  // ventana. Si algo falla, el enlace lleva a la página.
+  // Lista de espera y «Quiero que me avisen»: son otras páginas (módulo
+  // esn_viajes) que aquí se abren en una ventana. Si algo falla, el enlace lleva
+  // a la página.
   var ventana = null;
   var pedida = 0;
 
@@ -91,7 +92,7 @@
       if (!formulario) { throw new Error('sin formulario'); }
       // Los errores los pinta la página, fuera del formulario.
       var aviso = otra.querySelector('.messages--error');
-      if (aviso && formulario.querySelector('[name="nombre"]')) {
+      if (aviso && formulario.querySelector('[name="correo"]')) {
         var error = otra.createElement('div');
         error.className = 'esn-lista-espera__error';
         error.setAttribute('role', 'alert');
@@ -115,7 +116,7 @@
     formulario.querySelectorAll('a[target="_blank"]').forEach(function (a) {
       if (window.esnAvisarPestana) { window.esnAvisarPestana(a); }
     });
-    var foco = formulario.querySelector('input.error') || formulario.querySelector('[name="nombre"]');
+    var foco = formulario.querySelector('input.error') || formulario.querySelector('[name="nombre"]') || formulario.querySelector('[name="correo"]');
     if (!foco) {
       foco = formulario.querySelector('.esn-lista-espera__titulo');
       foco.tabIndex = -1;
@@ -144,7 +145,8 @@
       var datos = new FormData(formulario);
       datos.append(boton.name, boton.value);
       boton.setAttribute('aria-disabled', 'true');
-      boton.value = 'Apuntando…';
+      var texto = boton.value;
+      boton.value = 'Un momento…';
       pedir(formulario.action, {method: 'POST', body: datos}).then(function (nuevo) {
         if (turno === pedida) { pintar(nuevo); }
       }).catch(function () {
@@ -154,20 +156,21 @@
         error.textContent = 'No se ha podido enviar. Inténtalo otra vez.';
         formulario.querySelector('.form-actions').before(error);
         boton.removeAttribute('aria-disabled');
-        boton.value = 'Apuntarme';
+        boton.value = texto;
       });
     });
   }
 
   pagina.addEventListener('click', function (evento) {
-    var enlace = evento.target.closest('.esn-viaje__boton--espera');
+    var enlace = evento.target.closest('.esn-viaje__boton--apuntarse');
     if (!enlace || !window.HTMLDialogElement || evento.ctrlKey || evento.metaKey || evento.shiftKey) { return; }
     evento.preventDefault();
     if (!ventana) { crearVentana(); }
     var turno = ++pedida;
     var espera = document.createElement('div');
     espera.className = 'esn-lista-espera';
-    espera.innerHTML = '<h1 class="esn-lista-espera__titulo" id="esn-lista-espera-titulo" tabindex="-1">Lista de espera</h1><p class="esn-lista-espera__texto" role="status">Un momento…</p>';
+    espera.innerHTML = '<h1 class="esn-lista-espera__titulo" id="esn-lista-espera-titulo" tabindex="-1"></h1><p class="esn-lista-espera__texto" role="status">Un momento…</p>';
+    espera.firstChild.textContent = enlace.firstChild.textContent;
     ventana.replaceChildren(espera);
     ventana.showModal();
     pedir(enlace.href).then(function (formulario) {

@@ -14,15 +14,17 @@ use Symfony\Component\HttpFoundation\Response;
 class Listas extends ControllerBase {
 
   /**
-   * Los viajes agotados y los que tienen a alguien apuntado.
+   * Los viajes que no han pasado y los que tienen a alguien apuntado.
    */
   public function todas() {
     $cuantos = \Drupal::database()->query('SELECT nid, COUNT(*) FROM {esn_viajes_espera} GROUP BY nid')->fetchAllKeyed();
     $avisados = \Drupal::database()->query('SELECT nid, COUNT(*) FROM {esn_viajes_espera} WHERE avisado = 1 GROUP BY nid')->fetchAllKeyed();
-    $agotados = \Drupal::entityQuery('node')->accessCheck(TRUE)->condition('type', 'evento')->condition('field_agotado', 1)->execute();
+    $avisos = \Drupal::database()->query('SELECT nid, COUNT(*) FROM {esn_viajes_avisos} GROUP BY nid')->fetchAllKeyed();
+    $enviados = \Drupal::database()->query('SELECT nid, COUNT(*) FROM {esn_viajes_avisos} WHERE enviado > 0 GROUP BY nid')->fetchAllKeyed();
+    $proximos = \Drupal::entityQuery('node')->accessCheck(TRUE)->condition('type', 'evento')->condition('field_fecha_del_evento', gmdate('Y-m-d\TH:i:s', strtotime('-1 day')), '>=')->execute();
 
     $viajes = [];
-    foreach (Node::loadMultiple(array_unique(array_merge(array_keys($cuantos), array_values($agotados)))) as $node) {
+    foreach (Node::loadMultiple(array_unique(array_merge(array_keys($cuantos), array_keys($avisos), array_values($proximos)))) as $node) {
       $dias = esn_viajes_dias($node);
       $viajes[] = [$dias ? $dias[0]->getTimestamp() : 0, $node];
     }
@@ -36,19 +38,33 @@ class Listas extends ControllerBase {
       $filas[] = [
         $node->label(),
         $cuando ? \Drupal::service('date.formatter')->format($cuando, 'custom', 'd/m/Y', 'Europe/Madrid') : '',
-        $cuantos[$nid] ?? 0,
-        $avisados[$nid] ?? 0,
-        ['data' => ['#type' => 'link', '#title' => 'Ver la lista', '#url' => Url::fromRoute('esn_viajes.lista', ['node' => $nid]), '#attributes' => ['aria-label' => 'Ver la lista de ' . $node->label()]]],
+        $this->enlace($node, 'esn_viajes.lista', 'Lista de espera', $cuantos[$nid] ?? 0, $avisados[$nid] ?? 0, 'avisados'),
+        $this->enlace($node, 'esn_viajes.avisos', 'Avisos', $avisos[$nid] ?? 0, $enviados[$nid] ?? 0, 'enviados'),
       ];
     }
     return [
       '#cache' => ['max-age' => 0],
-      'titulo' => ['#type' => 'html_tag', '#tag' => 'h2', '#value' => 'Listas de espera'],
+      'titulo' => ['#type' => 'html_tag', '#tag' => 'h2', '#value' => 'Listas de espera y avisos'],
       'tabla' => [
         '#type' => 'table',
-        '#header' => ['Viaje', 'Fecha', 'Apuntados', 'Avisados', ''],
+        '#header' => ['Viaje', 'Fecha', 'Lista de espera', 'Quieren que les avisen'],
         '#rows' => $filas,
-        '#empty' => 'No hay ningún viaje agotado ni nadie apuntado.',
+        '#empty' => 'No hay ningún viaje próximo.',
+      ],
+    ];
+  }
+
+  /**
+   * «3 personas (1 avisados)», que lleva a su lista.
+   */
+  protected function enlace(NodeInterface $node, $ruta, $que, $total, $hechos, $hecho) {
+    $texto = \Drupal::translation()->formatPlural($total, '1 persona', '@count personas') . ($hechos ? " ($hechos $hecho)" : '');
+    return [
+      'data' => [
+        '#type' => 'link',
+        '#title' => $texto,
+        '#url' => Url::fromRoute($ruta, ['node' => $node->id()]),
+        '#attributes' => ['aria-label' => "$que de " . $node->label() . ": $texto"],
       ],
     ];
   }

@@ -180,7 +180,7 @@ function _esn_redesign_pagina_eventos(array &$variables) {
  *
  * Un evento deja de salir al día siguiente de celebrarse. Las casillas
  * «Día de vuelta», «Fecha por confirmar», «Agotado» y «Fotos de otros años», y
- * la lista de espera, son del módulo esn_viajes; sin él, no salen.
+ * la lista de espera y los avisos, son del módulo esn_viajes; sin él, no salen.
  *
  * @param \Drupal\node\Entity\Node[] $nodos
  *   Eventos.
@@ -195,7 +195,7 @@ function _esn_redesign_eventos_proximos(array $nodos) {
   $formato = \Drupal::service('date.formatter');
   $urls = \Drupal::service('file_url_generator');
 
-  $con_espera = \Drupal::moduleHandler()->moduleExists('esn_viajes');
+  $con_modulo = \Drupal::moduleHandler()->moduleExists('esn_viajes');
 
   // La traducción de Drupal pone los meses en mayúscula.
   $trozo = function ($fecha, $parte) use ($formato) {
@@ -236,6 +236,7 @@ function _esn_redesign_eventos_proximos(array $nodos) {
     $enlace = $node->get('field_enlace_eventup')->first();
     $enlace = $enlace && !$enlace->isEmpty() ? $enlace->getUrl()->toString() : NULL;
     $agotado = (bool) $valor($node, 'field_agotado');
+    $apuntarse = $con_modulo && $dia >= $hoy;
 
     $eventos[] = [
       'id' => $node->id(),
@@ -254,8 +255,9 @@ function _esn_redesign_eventos_proximos(array $nodos) {
       'fin' => $vuelta->modify('+1 day')->getTimestamp() * 1000,
       'enlace' => $enlace,
       'agotado' => $agotado,
-      // Hasta el día de la salida.
-      'espera' => $agotado && $dia >= $hoy && $con_espera ? \Drupal\Core\Url::fromRoute('esn_viajes.espera', ['node' => $node->id()])->toString() : NULL,
+      // Lista de espera y «Quiero que me avisen», hasta el día de la salida.
+      'espera' => $apuntarse && $agotado ? \Drupal\Core\Url::fromRoute('esn_viajes.espera', ['node' => $node->id()])->toString() : NULL,
+      'aviso' => $apuntarse && !$agotado && !$enlace ? \Drupal\Core\Url::fromRoute('esn_viajes.aviso', ['node' => $node->id()])->toString() : NULL,
       'galeria' => $valor($node, 'field_galeria'),
       'imagen' => $foto ? $urls->generateString($foto) : NULL,
     ];

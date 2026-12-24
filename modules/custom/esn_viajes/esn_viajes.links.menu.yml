@@ -1,5 +1,5 @@
 esn_viajes.listas:
-  title: 'Listas de espera'
-  description: 'Quién se ha apuntado a los viajes agotados.'
+  title: 'Listas de espera y avisos'
+  description: 'Quién espera plaza o que le avisen de un viaje.'
   parent: system.admin_content
   route_name: esn_viajes.listas

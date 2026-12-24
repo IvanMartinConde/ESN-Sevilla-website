@@ -3,7 +3,7 @@
 /**
  * @file
  * Viajes de ESN Sevilla: ayuda en el formulario de los eventos y listas de
- * espera de los viajes agotados.
+ * espera de los viajes agotados y avisos por correo cuando salen las entradas.
  *
  * La página y los botones los pinta el tema (esn_redesign, plantilla
  * views-view--eventos-esn.html.twig).
@@ -21,6 +21,11 @@ use Drupal\node\NodeInterface;
 const ESN_VIAJES_DIAS_LISTA = 30;
 
 /**
+ * Veces que se intenta mandar un aviso antes de darlo por imposible.
+ */
+const ESN_VIAJES_INTENTOS = 3;
+
+/**
  * Implements hook_form_BASE_FORM_ID_alter() for node_form.
  */
 function esn_viajes_form_node_form_alter(array &$form, FormStateInterface $form_state) {
@@ -28,7 +33,7 @@ function esn_viajes_form_node_form_alter(array &$form, FormStateInterface $form_
     return;
   }
   $form['field_enlace_eventup']['ayuda'] = [
-    '#markup' => '<p><strong>Déjalo vacío hasta que salgan las entradas.</strong> Mientras tanto se verá «Entradas próximamente». Al pegar aquí el enlace, el botón cambia solo a «Comprar entrada».</p>',
+    '#markup' => '<p><strong>Déjalo vacío hasta que salgan las entradas.</strong> Mientras tanto se verá «Entradas próximamente» y «Quiero que me avisen». Al pegar aquí el enlace, el botón cambia solo a «Comprar entrada».</p>',
     '#weight' => -10,
   ];
 
@@ -37,6 +42,18 @@ function esn_viajes_form_node_form_alter(array &$form, FormStateInterface $form_
   if (isset($form['field_agotado']) && !$node->isNew() && $lista->access()) {
     $lista = Link::createFromRoute('Ver la lista de espera (' . count(esn_viajes_apuntados($node->id())) . ')', 'esn_viajes.lista', ['node' => $node->id()]);
     $form['field_agotado']['lista'] = ['#type' => 'item', 'enlace' => $lista->toRenderable(), '#weight' => 10];
+
+    $pendientes = count(esn_viajes_pendientes($node->id()));
+    $form['field_enlace_eventup']['avisos'] = [
+      '#type' => 'item',
+      'texto' => [
+        '#markup' => $pendientes
+          ? '<strong>' . \Drupal::translation()->formatPlural($pendientes, '1 persona ha pedido', '@count personas han pedido') . ' que les avisemos.</strong> Al guardar con el enlace se les manda el correo solo. Comprueba antes que es el enlace bueno. '
+          : 'Nadie está esperando el aviso de las entradas. ',
+      ],
+      'enlace' => Link::createFromRoute('Ver los avisos', 'esn_viajes.avisos', ['node' => $node->id()])->toRenderable(),
+      '#weight' => 10,
+    ];
   }
 }
 
@@ -59,10 +76,146 @@ function esn_viajes_dias(NodeInterface $node) {
 }
 
 /**
- * Quién está en la lista de espera de un viaje, por orden de llegada.
+ * La fecha de un viaje para leerla en una frase.
  */
-function esn_viajes_apuntados($nid) {
-  return \Drupal::database()->select('esn_viajes_espera', 'e')
+function esn_viajes_fecha(NodeInterface $node) {
+  $texto = $node->hasField('field_fecha_texto') ? trim((string) $node->get('field_fecha_texto')->value) : '';
+  $dias = esn_viajes_dias($node);
+  if ($texto !== '' || !$dias) {
+    return $texto;
+  }
+  $trozo = function (\DateTimeImmutable $dia, $parte) {
+    return mb_strtolower(\Drupal::service('date.formatter')->format($dia->getTimestamp(), 'custom', $parte, 'Europe/Madrid', 'es'));
+  };
+  [$salida, $vuelta] = $dias;
+  if ($salida == $vuelta) {
+    return $trozo($salida, 'l') . ' ' . $trozo($salida, 'j') . ' de ' . $trozo($salida, 'F');
+  }
+  $mes = $trozo($salida, 'n') === $trozo($vuelta, 'n') ? '' : ' de ' . $trozo($salida, 'F');
+  return 'del ' . $trozo($salida, 'j') . $mes . ' al ' . $trozo($vuelta, 'j') . ' de ' . $trozo($vuelta, 'F');
+}
+
+/**
+ * Si se pueden comprar ya las entradas de un viaje.
+ */
+function esn_viajes_a_la_venta(NodeInterface $node) {
+  $dias = esn_viajes_dias($node);
+  return $dias
+    && $node->isPublished()
+    && !$node->get('field_enlace_eventup')->isEmpty()
+    && !($node->hasField('field_agotado') && $node->get('field_agotado')->value)
+    && $dias[0] >= new \DateTimeImmutable('today', $dias[0]->getTimezone());
+}
+
+/**
+ * Los avisos de un viaje que faltan por mandar.
+ */
+function esn_viajes_pendientes($nid) {
+  return array_filter(esn_viajes_apuntados($nid, 'esn_viajes_avisos'), function ($aviso) {
+    return !$aviso->enviado && $aviso->intentos < ESN_VIAJES_INTENTOS;
+  });
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for node.
+ *
+ * Al guardar un viaje a la venta, los avisos salen al terminar de guardar. Los
+ * que no quepan en ese rato salen con el cron.
+ */
+function esn_viajes_node_update(NodeInterface $node) {
+  if ($node->bundle() !== 'evento' || !esn_viajes_a_la_venta($node)) {
+    return;
+  }
+  $pendientes = count(esn_viajes_pendientes($node->id()));
+  if ($pendientes) {
+    \Drupal::messenger()->addStatus(\Drupal::translation()->formatPlural($pendientes, 'Se está avisando por correo a 1 persona.', 'Se está avisando por correo a @count personas.'));
+    drupal_register_shutdown_function('esn_viajes_mandar_pendientes', 15);
+  }
+}
+
+/**
+ * Manda los avisos pendientes de los viajes que están a la venta.
+ *
+ * @param int $segundos
+ *   Tiempo máximo. Lo que falte queda para la próxima vez.
+ */
+function esn_viajes_mandar_pendientes($segundos) {
+  // De uno en uno: si coinciden el cron y un guardado, nadie recibe dos.
+  $cerrojo = \Drupal::lock();
+  if (!$cerrojo->acquire('esn_viajes_avisos', $segundos + 60)) {
+    return;
+  }
+  $fin = microtime(TRUE) + $segundos;
+  $db = \Drupal::database();
+  $almacen = \Drupal::entityTypeManager()->getStorage('node');
+  foreach ($db->query('SELECT DISTINCT nid FROM {esn_viajes_avisos} WHERE enviado = 0')->fetchCol() as $nid) {
+    $node = $almacen->loadUnchanged($nid);
+    if (!$node || !esn_viajes_a_la_venta($node)) {
+      continue;
+    }
+    foreach (esn_viajes_pendientes($nid) as $aviso) {
+      if (microtime(TRUE) > $fin) {
+        break 2;
+      }
+      // Se apunta antes de mandarlo: si algo se corta a medias, mejor que
+      // falte un correo que mandar el mismo dos veces.
+      $db->update('esn_viajes_avisos')->fields(['enviado' => time()])->condition('id', $aviso->id)->execute();
+      if (!esn_viajes_mandar_aviso($node, $aviso->correo, $aviso->clave)) {
+        $db->update('esn_viajes_avisos')->fields(['enviado' => 0, 'intentos' => $aviso->intentos + 1])->condition('id', $aviso->id)->execute();
+      }
+    }
+  }
+  $cerrojo->release('esn_viajes_avisos');
+}
+
+/**
+ * Manda a un correo el aviso de que ya hay entradas.
+ */
+function esn_viajes_mandar_aviso(NodeInterface $node, $correo, $clave, $prueba = FALSE) {
+  try {
+    $mensaje = \Drupal::service('plugin.manager.mail')->mail('esn_viajes', 'aviso', $correo, 'es', [
+      'node' => $node,
+      'clave' => $clave,
+      'prueba' => $prueba,
+    ]);
+    return !empty($mensaje['result']);
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('esn_viajes')->error('No se pudo mandar un aviso de entradas: @error', ['@error' => $e->getMessage()]);
+    return FALSE;
+  }
+}
+
+/**
+ * Implements hook_mail().
+ *
+ * Solo texto: así llega igual con cualquier configuración de correo.
+ */
+function esn_viajes_mail($key, &$message, $params) {
+  if ($key !== 'aviso') {
+    return;
+  }
+  $node = $params['node'];
+  $fecha = esn_viajes_fecha($node);
+  $comprar = Url::fromRoute('esn_viajes.comprar', ['node' => $node->id()], ['absolute' => TRUE])->toString(TRUE)->getGeneratedUrl();
+  $quitar = Url::fromRoute('esn_viajes.borrar_aviso', ['clave' => $params['clave']], ['absolute' => TRUE])->toString(TRUE)->getGeneratedUrl();
+
+  $message['subject'] = ($params['prueba'] ? '[Prueba] ' : '') . 'Entradas a la venta: ' . $node->label();
+  $message['headers']['List-Unsubscribe'] = "<$quitar>";
+  $message['body'] = [
+    '¡Hola!',
+    'Ya están a la venta las entradas de ' . $node->label() . ($fecha ? " ($fecha)" : '') . '.',
+    "Compra la tuya aquí:\n$comprar",
+    "¡Nos vemos allí!\nESN Sevilla",
+    "Recibes este correo porque pediste que te avisáramos. Si ya no quieres el aviso:\n$quitar",
+  ];
+}
+
+/**
+ * Quién está apuntado a un viaje, por orden de llegada.
+ */
+function esn_viajes_apuntados($nid, $tabla = 'esn_viajes_espera') {
+  return \Drupal::database()->select($tabla, 'e')
     ->fields('e')
     ->condition('nid', $nid)
     ->orderBy('id')
@@ -73,17 +226,29 @@ function esn_viajes_apuntados($nid) {
 /**
  * Implements hook_cron().
  *
- * Borra las listas de los viajes que acabaron hace más de 30 días.
+ * Manda los avisos que queden y borra las listas de los viajes que acabaron
+ * hace más de 30 días.
  */
 function esn_viajes_cron() {
+  esn_viajes_mandar_pendientes(45);
+
   $limite = new \DateTimeImmutable('today -' . ESN_VIAJES_DIAS_LISTA . ' days', new \DateTimeZone('Europe/Madrid'));
-  $nids = \Drupal::database()->query('SELECT DISTINCT nid FROM {esn_viajes_espera}')->fetchCol();
+  $nids = \Drupal::database()->query('SELECT nid FROM {esn_viajes_espera} UNION SELECT nid FROM {esn_viajes_avisos}')->fetchCol();
   foreach ($nids as $nid) {
     $node = Node::load($nid);
     $dias = $node ? esn_viajes_dias($node) : [];
     if (!$dias || $dias[1] < $limite) {
-      \Drupal::database()->delete('esn_viajes_espera')->condition('nid', $nid)->execute();
+      esn_viajes_borrar_listas($nid);
     }
+  }
+}
+
+/**
+ * Borra a todos los apuntados de un viaje.
+ */
+function esn_viajes_borrar_listas($nid) {
+  foreach (['esn_viajes_espera', 'esn_viajes_avisos'] as $tabla) {
+    \Drupal::database()->delete($tabla)->condition('nid', $nid)->execute();
   }
 }
 
@@ -92,19 +257,19 @@ function esn_viajes_cron() {
  */
 function esn_viajes_node_delete(NodeInterface $node) {
   if ($node->bundle() === 'evento') {
-    \Drupal::database()->delete('esn_viajes_espera')->condition('nid', $node->id())->execute();
+    esn_viajes_borrar_listas($node->id());
   }
 }
 
 /**
  * Implements hook_honeypot_form_protections_alter().
  *
- * En la lista de espera se queda solo la casilla trampa: la espera de unos
+ * Al apuntarse se queda solo la casilla trampa: la espera de unos
  * segundos falla con quien rellena solo el formulario, y castiga a todos los
  * que comparten conexión.
  */
 function esn_viajes_honeypot_form_protections_alter(array &$options, array $form) {
-  if (($form['#form_id'] ?? '') === 'esn_viajes_espera') {
+  if (in_array($form['#form_id'] ?? '', ['esn_viajes_espera', 'esn_viajes_aviso', 'esn_viajes_borrar_aviso'])) {
     $options = array_diff($options, ['time_restriction']);
   }
 }

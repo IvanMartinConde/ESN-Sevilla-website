@@ -1,6 +1,6 @@
 name: 'ESN Sevilla: viajes'
 type: module
-description: 'Casillas de los eventos (vuelta, fecha por confirmar, agotado, fotos), listas de espera y los viajes del segundo cuatrimestre de 2027.'
+description: 'Casillas de los eventos (vuelta, fecha por confirmar, agotado, fotos), listas de espera, avisos por correo y los viajes del segundo cuatrimestre de 2027.'
 package: 'ESN Sevilla'
 core_version_requirement: ^9.5 || ^10
 dependencies:

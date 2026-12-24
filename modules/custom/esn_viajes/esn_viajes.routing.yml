@@ -11,11 +11,50 @@ esn_viajes.espera:
       node:
         type: entity:node
 
+esn_viajes.aviso:
+  path: '/evento/{node}/avisadme'
+  defaults:
+    _form: '\Drupal\esn_viajes\Form\Aviso'
+    _title_callback: '\Drupal\esn_viajes\Form\Aviso::titulo'
+  requirements:
+    _custom_access: '\Drupal\esn_viajes\Form\Aviso::acceso'
+    node: \d+
+  options: *evento
+
+esn_viajes.comprar:
+  path: '/evento/{node}/comprar'
+  defaults:
+    _controller: '\Drupal\esn_viajes\Controller\Comprar::ir'
+  requirements:
+    _entity_access: 'node.view'
+    _entity_bundles: 'node:evento'
+    node: \d+
+  options: *evento
+
+esn_viajes.borrar_aviso:
+  path: '/aviso/{clave}/quitar'
+  defaults:
+    _form: '\Drupal\esn_viajes\Form\BorrarAviso'
+    _title: 'Quitar el aviso'
+  requirements:
+    _access: 'TRUE'
+    clave: '[A-Za-z0-9_-]{6,64}'
+
+esn_viajes.avisos:
+  path: '/admin/content/listas-de-espera/{node}/avisos'
+  defaults:
+    _form: '\Drupal\esn_viajes\Form\Avisos'
+    _title: 'Avisos'
+  requirements:
+    _permission: 'ver listas de espera'
+    node: \d+
+  options: *evento
+
 esn_viajes.listas:
   path: '/admin/content/listas-de-espera'
   defaults:
     _controller: '\Drupal\esn_viajes\Controller\Listas::todas'
-    _title: 'Listas de espera'
+    _title: 'Listas de espera y avisos'
   requirements:
     _permission: 'ver listas de espera'
 

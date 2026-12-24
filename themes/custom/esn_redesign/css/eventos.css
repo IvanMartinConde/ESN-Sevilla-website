@@ -183,7 +183,7 @@
   transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease;
 }
 
-.esn-viaje .esn-viaje__boton--espera {
+.esn-viaje .esn-viaje__boton--apuntarse {
   background: var(--white);
   box-shadow: inset 0 0 0 2px var(--esn-dark-blue);
 }
@@ -213,11 +213,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .esn-viaje .esn-viaje__boton--espera:hover {
+  .esn-viaje .esn-viaje__boton--apuntarse:hover {
     background: #eef0fb;
   }
 
-  .esn-viaje .esn-viaje__boton:not(.esn-viaje__boton--espera):hover {
+  .esn-viaje .esn-viaje__boton:not(.esn-viaje__boton--apuntarse):hover {
     background: #ffa31a;
   }
 
@@ -395,8 +395,8 @@
   }
 }
 
-/* ---------- Lista de espera ----------
-   Es una página (módulo esn_viajes) que js/eventos.js abre en una ventana. */
+/* ---------- Lista de espera y avisos ----------
+   Son páginas (módulo esn_viajes) que js/eventos.js abre en una ventana. */
 .esn-lista-espera {
   box-sizing: border-box;
   max-width: 460px;

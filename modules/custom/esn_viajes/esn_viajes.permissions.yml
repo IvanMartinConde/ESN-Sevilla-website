@@ -1,4 +1,4 @@
 ver listas de espera:
-  title: 'Ver las listas de espera de los viajes'
+  title: 'Ver las listas de espera y los avisos de los viajes'
   description: 'Nombres y correos de quien se ha apuntado. Solo para quien los gestione.'
   restrict access: true

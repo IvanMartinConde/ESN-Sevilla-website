@@ -362,7 +362,7 @@ El próximo evento en grande con los días que quedan y los demás, mes a mes
 (`templates/views/views-view--eventos-esn.html.twig`, `css/eventos.css`,
 `js/eventos.js` y `_esn_redesign_eventos_proximos()` en `esn_redesign.theme`).
 
-Pasos en producción:
+Pasos en producción (antes, los puntos 1 y 2 de «Avisos por correo», más abajo):
 
 1. Copia de seguridad de la base de datos y desplegar el código (tema y
    `modules/custom/esn_viajes`).
@@ -375,8 +375,9 @@ Pasos en producción:
 Lo que se hace en Drupal con cada viaje:
 
 - **Cuando salgan las entradas**, pegar el enlace de compra en **Enlace
-  EventUp**. Hasta entonces sale «Entradas próximamente»; al pegarlo, aparece
-  el botón «Comprar entrada».
+  EventUp**. Hasta entonces sale «Entradas próximamente» y el botón
+  «Quiero que me avisen»; al pegarlo, aparece «Comprar entrada» y se avisa por
+  correo a quien lo pidió.
 - **Agotado**: en lugar del botón de compra sale **Lista de espera**.
 - **Día de vuelta**: solo si dura más de un día («12–14»).
 - **Fecha por confirmar**: lo que se lee en lugar de la fecha («A finales de
@@ -393,16 +394,53 @@ Los viajes pasados desaparecen solos al día siguiente.
 - El botón sale solo al marcar «Agotado» y se quita al desmarcarlo o cuando ya ha
   salido el viaje. Pide nombre y correo, y cada correo se apunta una sola vez por
   viaje.
-- Las listas están en **Contenido → Listas de espera** (y en el formulario de
+- Las listas están en **Contenido → Listas de espera y avisos** (y en el formulario de
   cada viaje, junto a «Agotado»). Se puede marcar a quién se ha avisado, quitar a
   alguien y descargarla para Excel. La web no escribe a nadie por su cuenta.
 - Las ven los administradores. Para que las vea otro rol: **Usuarios → Permisos →
-  «Ver las listas de espera de los viajes»**.
+  «Ver las listas de espera y los avisos de los viajes»**.
 - Cada lista se borra sola 30 días después del viaje (con el cron de Drupal).
 - **Antes de publicarlo**, comprobar que la política de privacidad menciona estos
   datos: nombre y correo, para avisar de plazas libres, 30 días.
 - Si `esn_viajes` ya estaba activado de antes, ejecutar `/update.php` para crear
-  la tabla. Al activarlo por primera vez no hace falta.
+  las tablas. Al activarlo por primera vez no hace falta.
+
+### Avisos por correo («Quiero que me avisen»)
+
+- Al guardar un viaje con su **Enlace EventUp**, sale un correo a cada persona
+  que lo pidió: uno solo, con el enlace de compra y otro para borrarse. Al lado
+  del enlace, el formulario dice a cuántas personas se va a escribir.
+- El enlace del correo pasa por la web (`/evento/…/comprar`), así que si se
+  corrige el de EventUp, los correos ya enviados llevan al bueno.
+- Se manda lo que da tiempo en unos 15 segundos; el resto, y los que fallen
+  (hasta 3 intentos), con el cron de Drupal.
+- Los datos se borran 30 días después del viaje. La política de privacidad
+  también tiene que mencionar este uso del correo.
+
+Pasos en producción. El 1 y el 2, **antes de activar el módulo**, porque al
+activarlo los botones ya salen en la web:
+
+1. **Política de privacidad**: que mencione la lista de espera y los avisos.
+2. **Cuenta que envía** (`/admin/config/system/smtp`; en el menú, **Configuración →
+   Sistema**, el apartado de SMTP). Afecta a todos los correos de la web.
+   - *SMTP server*, *SMTP port* y *Use encrypted protocol*: los da el proveedor
+     del correo. Lo habitual es el puerto 587 con *Use TLS* o el 465 con *Use SSL*.
+   - *Username* y *Password*: la dirección completa de la cuenta y su contraseña.
+     Si el correo es de Google, una «contraseña de aplicación», no la normal.
+   - *E-mail from address*: la misma dirección. *E-mail from name*: ESN Sevilla.
+   - *E-mail address to reroute all emails to*: vacío.
+   - *Set SMTP as the default mailsystem*: **On**.
+   - Al final, escribir una dirección propia en *E-mail address to send a test
+     e-mail to* y guardar. Tiene que llegar, y no a spam.
+3. **Activar el módulo** (pasos de «Página de Eventos»).
+4. **Cron**: en `/admin/config/system/cron`, copiar la dirección para ejecutarlo
+   desde fuera (`https://esnsevilla.org/cron/…`; no compartirla). En Plesk, **Tareas
+   programadas → Añadir tarea → Obtener una URL**, pegarla y ponerla cada 5
+   minutos (en estilo cron, `*/5 * * * *`).
+5. **Prueba final**: en **Contenido → Listas de espera y avisos**, entrar en los
+   avisos de un viaje y pulsar **Enviarme una prueba**. Llega al correo de la
+   cuenta con la que se ha entrado. Mirar que los dos enlaces empiezan por
+   `https://esnsevilla.org`.
 
 ## Página ESNcard (`/esncard`)
 
