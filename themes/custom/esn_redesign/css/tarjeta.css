@@ -328,10 +328,6 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   background: #f5f7fb;
 }
 
-.esn-formulario .esn-formulario__codigo {
-  margin-top: 1.75rem;
-}
-
 @media (max-width: 900px) {
   .esn-tarjeta {
     min-height: 0;
