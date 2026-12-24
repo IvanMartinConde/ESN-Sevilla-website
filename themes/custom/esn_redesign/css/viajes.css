@@ -84,8 +84,8 @@
 }
 
 .esn-viajes .esn-viajes__viaje {
-  /* Medida de la foto abierta: el espacio libre repartido entre las nueve. */
-  --abierta: calc((100cqw - 8 * var(--hueco)) * var(--crece) / (var(--crece) + 8));
+  /* Medida de la foto abierta: el espacio libre repartido entre las diez. */
+  --abierta: calc((100cqw - 9 * var(--hueco)) * var(--crece) / (var(--crece) + 9));
   position: relative;
   flex: 1 1 0;
   min-width: 0;
@@ -234,8 +234,8 @@
   /* Las alturas son mínimas: con la letra ampliada en el móvil, cada fila
      crece con su nombre en vez de cortarlo. */
   .esn-viajes .esn-viajes__lista {
-    --alto: 960px;
-    --cerrada: calc((var(--alto) - 8 * var(--hueco)) / (var(--crece) + 8));
+    --alto: 1024px;
+    --cerrada: calc((var(--alto) - 9 * var(--hueco)) / (var(--crece) + 9));
     flex-direction: column;
     height: auto;
     container-type: normal;
@@ -349,7 +349,7 @@
   }
 
   .esn-viajes .esn-viajes__lista {
-    --alto: 850px;
+    --alto: 918px;
   }
 
   .esn-viajes .esn-viajes__nombre {

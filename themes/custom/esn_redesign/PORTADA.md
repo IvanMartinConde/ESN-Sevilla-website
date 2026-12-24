@@ -119,9 +119,9 @@ del móvil pueden llevar la ubicación.
 **Añadir un viaje o una actividad.** Crear su carpeta con las fotos y una
 `portada.webp` (1000×690), añadirlo a `galeria.json` y copiar un `<li>` en el
 bloque cambiando `data-viaje` (el nombre de la carpeta), la imagen y el nombre.
-El ancho de las fotos está calculado para **nueve** viajes: si cambia el
-número, cambiar los `8` de `--abierta` en `css/viajes.css` (son los viajes
-menos uno).
+El ancho de las fotos está calculado para **diez** viajes: si cambia el
+número, cambiar los `9` de `--abierta` y `--cerrada` en `css/viajes.css`
+(son los viajes menos uno).
 
 ## Fotos escondidas en los dibujos
 
