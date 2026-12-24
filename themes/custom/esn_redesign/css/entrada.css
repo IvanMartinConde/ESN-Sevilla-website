@@ -133,7 +133,7 @@
   visibility: hidden;
   /* La sombra va fuera del papel, para que siga las muescas. */
   filter: drop-shadow(0 10px 18px rgba(46, 49, 146, 0.16));
-  transition: opacity 0.45s ease, visibility 0.45s;
+  transition: opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.3s;
 }
 
 .esn-entrada.is-activa {

@@ -80,18 +80,19 @@
 }
 
 .esn-video h2 a {
+  padding-right: 1.3em; /* sitio de la flecha */
   color: inherit;
   text-decoration: none;
   border: 0;
 }
 
-/* La flecha del final, pegada a la última palabra. */
+/* La flecha del final, pegada a la última palabra: va suelta y el hueco lo
+   guarda el enlace, así nunca baja sola a otra línea. */
 .esn-video h2 a::after {
   content: '\00a0→';
-  position: relative;
-  left: 0;
+  position: absolute;
   color: var(--esn-orange);
-  transition: left 0.25s ease-out;
+  transition: transform 0.2s ease-out;
 }
 
 .esn-video p {
@@ -170,7 +171,7 @@
 
 @media (hover: hover) {
   .esn-video h2 a:hover::after {
-    left: 6px;
+    transform: translateX(6px);
   }
 
   .esn-video__boton:hover {

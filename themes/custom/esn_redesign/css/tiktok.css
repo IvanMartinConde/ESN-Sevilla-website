@@ -116,7 +116,7 @@
   top: 9px;
   left: 50%;
   margin-left: calc(var(--ancho) / -2);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease-out;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease-out;
 }
 
 .esn-tiktok.is-arrastrando .esn-tiktok__video {
@@ -251,7 +251,7 @@
   line-height: 1.2;
   white-space: nowrap;
   text-decoration: none;
-  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  transition: transform 0.15s ease-out;
 }
 
 .esn-tiktok .esn-tiktok__seguir::before {
@@ -276,7 +276,7 @@
   background: #ffffff;
   color: var(--esn-dark-blue);
   cursor: pointer;
-  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  transition: transform 0.15s ease-out;
 }
 
 .esn-tiktok .esn-tiktok__flecha::before {
@@ -296,9 +296,15 @@
   .esn-tiktok .esn-tiktok__seguir:hover,
   .esn-tiktok .esn-tiktok__aviso a:hover,
   .esn-tiktok .esn-tiktok__flecha:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+    transform: scale(1.05);
   }
+}
+
+/* Al pulsar se hunden un poco, como los demás botones de la portada. */
+.esn-tiktok .esn-tiktok__seguir:active,
+.esn-tiktok .esn-tiktok__aviso a:active,
+.esn-tiktok .esn-tiktok__flecha:active {
+  transform: scale(0.97);
 }
 
 .esn-tiktok .esn-tiktok__seguir:focus-visible,
@@ -329,5 +335,11 @@
   .esn-tiktok *::before,
   .esn-tiktok *::after {
     transition: none !important;
+  }
+
+  .esn-tiktok .esn-tiktok__seguir,
+  .esn-tiktok .esn-tiktok__aviso a,
+  .esn-tiktok .esn-tiktok__flecha {
+    transform: none !important;
   }
 }

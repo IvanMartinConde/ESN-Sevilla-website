@@ -96,8 +96,10 @@ header.header::before,
   transition: transform 0.2s ease;
 }
 
-.site-branding__logo img:hover {
-  transform: scale(1.02);
+@media (hover: hover) and (pointer: fine) {
+  .site-branding__logo img:hover {
+    transform: scale(1.02);
+  }
 }
 
 /* Banderas GTranslate */
@@ -241,7 +243,7 @@ header.header::before,
   font-weight: 500 !important;
   color: #475569 !important;
   text-decoration: none !important;
-  transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.15s ease !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
 /* Hover en las opciones del submenú */
@@ -249,7 +251,6 @@ header.header::before,
 #header ul.menu li ul.menu li a:hover {
   background-color: #f1f5f9 !important;
   color: var(--esn-cyan-dark) !important;
-  padding-left: 1.45rem !important;
 }
 
 /* 5. Soporte para submenús de nivel 3 (por ejemplo si un submenú tiene otro dentro) */

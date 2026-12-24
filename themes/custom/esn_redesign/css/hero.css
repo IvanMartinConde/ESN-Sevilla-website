@@ -204,15 +204,24 @@
   transition: transform 0.2s ease-out, color 0.2s ease;
 }
 
-.social-btn:hover {
-  transform: translateY(-3px);
+/* Bartik cambia el color de los enlaces al tocarlos. */
+.social-btn:hover,
+.social-btn:focus {
+  color: var(--esn-dark-blue);
 }
 
-/* Colores específicos de marca al pasar el ratón */
-.social-btn.ig:hover { color: #e4405f; }
-.social-btn.tt:hover { color: #000000; }
-.social-btn.wa:hover { color: #128c4b; }
-.social-btn.fb:hover { color: #1877f2; }
+/* Solo con ratón: en pantallas táctiles se quedaría puesto tras tocar. */
+@media (hover: hover) and (pointer: fine) {
+  .social-btn:hover {
+    transform: translateY(-3px);
+  }
+
+  /* Colores específicos de marca al pasar el ratón */
+  .social-btn.ig:hover { color: #e4405f; }
+  .social-btn.tt:hover { color: #000000; }
+  .social-btn.wa:hover { color: #128c4b; }
+  .social-btn.fb:hover { color: #1877f2; }
+}
 
 /* En móvil, que nada quede recortado por los contenedores. */
 @media (max-width: 768px) {
