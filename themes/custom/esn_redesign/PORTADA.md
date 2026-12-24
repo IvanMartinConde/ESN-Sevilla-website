@@ -60,6 +60,13 @@ bajar cambia entre blanco y oscuro según la sección que tiene debajo: las
 oscuras están en `initBarra()` de `js/video.js`. Si se añade una sección oscura,
 hay que ponerla ahí.
 
+## La estrella que sigue al cursor
+
+`js/cursor.js`, con el estilo al final de `css/movimiento.css`. Solo en la
+portada, con ratón y sin «reducir movimiento». Se esconde al dejar el ratón
+quieto, para no tapar lo que se lee, y encima de los mapas y vídeos de fuera.
+Para tenerla en toda la web, quitar la condición `path-frontpage`.
+
 ## Pack ESNcard
 
 Archivo: `bloques/pack-esncard.html`

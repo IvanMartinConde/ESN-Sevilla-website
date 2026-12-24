@@ -26,6 +26,7 @@ global-styling:
     js/tiktok.js: {}
     js/idiomas.js: {}
     js/video.js: {}
+    js/cursor.js: {}
 
 # CSS que antes estaba guardado en la base de datos con el módulo Asset Injector.
 # Se carga después de global-styling y en el mismo orden que antes,

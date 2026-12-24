@@ -44,3 +44,40 @@
     overflow-x: auto !important;
   }
 }
+
+/* ---------- La estrella de ESN que sigue al cursor (js/cursor.js) ----------
+   Su centro coincide con la punta de la flecha. */
+.esn-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.esn-cursor.is-visible {
+  opacity: 1;
+}
+
+.esn-cursor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: scale 0.25s ease-out;
+}
+
+/* Sobre algo que se puede pulsar, más pequeña para no tapar el texto. */
+.esn-cursor.is-enlace img {
+  scale: 0.65;
+}
+
+@media print {
+  .esn-cursor {
+    display: none;
+  }
+}
