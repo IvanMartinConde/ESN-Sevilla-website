@@ -7,7 +7,7 @@
   'use strict';
 
   // Partes que pueden ser oscuras; se mira su color de fondo en cada página.
-  var CANDIDATAS = '.featured-bottom, .site-footer';
+  var CANDIDATAS = '.esn-tarjeta, .featured-bottom, .site-footer';
 
   function init() {
     var barra = document.querySelector('#header');

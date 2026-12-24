@@ -1,0 +1,92 @@
+/**
+ * @file
+ * La tarjeta holográfica de la página ESNcard: entra girando, se inclina hacia
+ * el ratón o sigue al dedo, y los reflejos se deslizan con el giro. En reposo no
+ * hace nada. El estilo está en css/tarjeta.css.
+ */
+(function () {
+  'use strict';
+  var hero = document.querySelector('.esn-tarjeta');
+  if (!hero) { return; }
+  var escena = hero.querySelector('.esn-tarjeta__escena');
+  var carta = hero.querySelector('.esn-tarjeta__carta');
+  var cara = hero.querySelector('.esn-tarjeta__cara');
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // El canto: láminas doradas apiladas, para que tenga grosor.
+  for (var i = 8; i > 0; i--) {
+    var canto = document.createElement('span');
+    canto.className = 'esn-tarjeta__canto';
+    canto.style.transform = 'translateZ(' + (-i) + 'px)';
+    carta.insertBefore(canto, cara);
+  }
+  var dibujo = hero.querySelector('.esn-tarjeta__dibujo');
+  function lamina(tipo, donde) {
+    var d = document.createElement('span');
+    d.className = 'esn-tarjeta__foil esn-tarjeta__foil--' + tipo;
+    donde.appendChild(d);
+    return d;
+  }
+  var nacar = lamina('nacar', dibujo);
+  var estrellas = lamina('estrellas', dibujo).appendChild(document.createElement('i'));
+  var luz = lamina('luz', cara);
+  var brillo = lamina('brillo', cara);
+
+  // Postura de reposo, y muelle sin rebote hacia la que toque.
+  var REPOSO = {x: 7, y: -17};
+  var meta = {x: REPOSO.x, y: REPOSO.y};
+  var ahora = {x: 16, y: -46};
+  var vel = {x: 0, y: 0};
+  var RIGIDEZ = 60;
+  var FRENO = 2 * Math.sqrt(RIGIDEZ);
+  var antes = 0;
+  var pedido = 0;
+
+  function pintar() {
+    var g = ahora.y;
+    carta.style.transform = 'rotateX(' + ahora.x.toFixed(2) + 'deg) rotateY(' + g.toFixed(2) + 'deg) rotateZ(2deg)';
+    var paso = (g * 1.1 + ahora.x * 0.7);
+    nacar.style.transform = 'translate3d(' + (paso * 0.45).toFixed(2) + '%,0,0)';
+    estrellas.style.transform = 'translate3d(' + (-paso * 0.8).toFixed(2) + '%,0,0)';
+    luz.style.transform = 'translate3d(' + (paso * 1.05).toFixed(2) + '%,0,0)';
+    brillo.style.transform = 'translate3d(' + (paso * 1.05 + 6).toFixed(2) + '%,0,0)';
+  }
+  function cuadro(t) {
+    var dt = Math.min(0.032, antes ? (t - antes) / 1000 : 0.016);
+    antes = t;
+    var parado = true;
+    ['x', 'y'].forEach(function (e) {
+      vel[e] += ((meta[e] - ahora[e]) * RIGIDEZ - vel[e] * FRENO) * dt;
+      ahora[e] += vel[e] * dt;
+      if (Math.abs(vel[e]) > 0.02 || Math.abs(meta[e] - ahora[e]) > 0.02) { parado = false; }
+    });
+    pintar();
+    pedido = parado ? 0 : window.requestAnimationFrame(cuadro);
+    if (parado) { antes = 0; }
+  }
+  function mover() { if (!pedido) { pedido = window.requestAnimationFrame(cuadro); } }
+
+  if (quieto.matches) { ahora.x = REPOSO.x; ahora.y = REPOSO.y; pintar(); return; }
+  pintar();
+  mover();
+
+  // Ratón: mira hacia el cursor. Dedo: sigue al dedo en horizontal.
+  hero.addEventListener('pointermove', function (e) {
+    var r = escena.getBoundingClientRect();
+    var px = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width * 0.75)));
+    var py = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height * 0.9)));
+    if (e.pointerType !== 'mouse' && !escena.contains(e.target)) { return; }
+    meta.y = px * 24;
+    meta.x = -py * 15;
+    mover();
+  }, {passive: true});
+  function soltar() { meta.x = REPOSO.x; meta.y = REPOSO.y + giro(); mover(); }
+  hero.addEventListener('pointerleave', soltar);
+  hero.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') { soltar(); } });
+  hero.addEventListener('pointercancel', soltar);
+
+  // En el móvil, además, gira un poco al bajar por la página.
+  var tactil = window.matchMedia('(hover: none)').matches;
+  function giro() { return tactil ? Math.min(1, window.scrollY / (hero.offsetHeight * 0.5)) * 34 : 0; }
+  if (tactil) { window.addEventListener('scroll', function () { if (window.scrollY < hero.offsetHeight) { meta.y = REPOSO.y + giro(); mover(); } }, {passive: true}); }
+})();

@@ -20,6 +20,7 @@ global-styling:
       css/entrada.css: {}
       css/video.css: {}
       css/nubes.css: {}
+      css/tarjeta.css: {}
       css/barra.css: {}
 
   js:
@@ -32,6 +33,7 @@ global-styling:
     js/nubes.js: {}
     js/barra.js: {}
     js/cursor.js: {}
+    js/tarjeta.js: {}
 
 # CSS que antes estaba guardado en la base de datos con el módulo Asset Injector.
 # Se carga después de global-styling y en el mismo orden que antes,

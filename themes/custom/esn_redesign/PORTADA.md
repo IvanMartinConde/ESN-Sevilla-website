@@ -356,6 +356,32 @@ No hay que crear nada en Drupal: se despliega con el código
   cambia la foto del evento, se crea otra. Se puede vaciar esa carpeta (y
   después la caché) sin perder nada.
 
+## Página ESNcard (`/esncard`)
+
+Archivo: `bloques/pagina-esncard.html`. No es un bloque: es el cuerpo de la
+página «ESNCard».
+
+**En producción:**
+
+1. Subir el código.
+2. Contenido → «ESNCard» → Editar → en el cuerpo, formato *Full HTML* y *Código
+   fuente*: borrar lo que hay y pegar `bloques/pagina-esncard.html`. Crear nueva
+   revisión → Guardar.
+3. Vaciar la caché.
+
+Hasta que no se pega, la página se ve como siempre. Para volver atrás: pestaña
+«Revisiones» de esa página.
+
+Arriba está la tarjeta de Silvio (`images/esncard-pack/esncard.webp`, la misma
+del pack) y al bajar, el formulario de eventupp.eu. Los colores están al
+principio de `.esn-tarjeta` en `css/tarjeta.css`: marrón `#603e1e`, oro claro
+`#f1d9a8` y oro `#ffc34d`. El giro está en `js/tarjeta.js`: entra una vez, se
+inclina hacia el ratón o sigue al dedo, y en reposo no hace nada; con «reducir
+movimiento» se queda quieta.
+
+Si cambia el precio, está dos veces en ese archivo, y también en los bloques
+«Pack ESNcard» y «Acabas de llegar».
+
 ## Enlace «Pasar al contenido principal»
 
 Se despliega con el código; después, **vaciar la caché**. Sale al pulsar el

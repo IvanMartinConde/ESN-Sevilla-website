@@ -1,0 +1,409 @@
+/* ==========================================================================
+   PÁGINA ESNCARD
+   La tarjeta holográfica en grande y, al bajar, el formulario. El contenido es
+   el cuerpo de la página «ESNCard» (bloques/pagina-esncard.html); el giro y los
+   reflejos los mueve js/tarjeta.js.
+   ========================================================================== */
+
+/* De lado a lado y desde arriba: la barra va encima (css/barra.css). */
+body:has(.esn-tarjeta) :is(#main-wrapper, #main, #content, #content > .section, .region-content),
+body:has(.esn-tarjeta) #block-esn-redesign-content :is(.content, .node, .node__content, .field--name-body) {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body:has(.esn-tarjeta) #block-esn-redesign-content {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.esn-tarjeta) {
+    scroll-behavior: smooth;
+  }
+}
+
+.esn-tarjeta {
+  --marron: #603e1e;
+  --oro-claro: #f1d9a8;
+  --oro: #ffc34d;
+  position: relative;
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 124px 0 64px;
+  overflow: hidden;
+  background: var(--marron);
+  color: var(--oro-claro);
+  font-family: var(--font-base);
+  isolation: isolate;
+}
+
+.esn-tarjeta__caja {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+  width: 85%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.esn-tarjeta .esn-tarjeta__titulo {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--oro-claro);
+}
+
+.esn-tarjeta .esn-tarjeta__precio {
+  margin: 0.9rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--oro-claro);
+}
+
+.esn-tarjeta .esn-tarjeta__precio strong {
+  font-weight: 800;
+  color: var(--oro);
+}
+
+.esn-tarjeta .esn-tarjeta__ventajas {
+  margin: 2rem 0 2.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.esn-tarjeta .esn-tarjeta__ventajas li {
+  margin: 0;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(241, 217, 168, 0.35);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--oro-claro);
+}
+
+.esn-tarjeta .esn-tarjeta__ventajas li:last-child {
+  border-bottom: 1px solid rgba(241, 217, 168, 0.35);
+}
+
+.esn-tarjeta .esn-tarjeta__ventajas strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--oro);
+}
+
+.esn-tarjeta .esn-tarjeta__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1.9rem;
+  border-radius: 9999px;
+  background: var(--oro);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #3a230d;
+  text-decoration: none;
+  border: 0;
+  transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease;
+}
+
+.esn-tarjeta .esn-tarjeta__boton::after {
+  content: '↓';
+}
+
+.esn-tarjeta .esn-tarjeta__boton:active {
+  transform: scale(0.97);
+}
+
+.esn-tarjeta .esn-tarjeta__boton:focus-visible {
+  outline: 3px solid var(--oro-claro);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-tarjeta .esn-tarjeta__boton:hover {
+    background: #ffd27a;
+  }
+}
+
+/* La escena: resplandor y rayos de la estrella de ESN detrás de la carta. */
+.esn-tarjeta__texto,
+.esn-tarjeta__texto > * {
+  position: relative;
+  z-index: 1;
+}
+
+.esn-tarjeta__escena {
+  position: relative;
+  z-index: 0;
+  perspective: 1300px;
+  animation: esn-tarjeta-aparece 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* La luz se enciende; el giro de la entrada lo hace js/tarjeta.js. */
+@keyframes esn-tarjeta-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+.esn-tarjeta__escena::before,
+.esn-tarjeta__escena::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+.esn-tarjeta__escena::before {
+  width: 170%;
+  background: radial-gradient(closest-side, rgba(255, 195, 77, 0.95), rgba(255, 195, 77, 0.62) 34%, rgba(255, 195, 77, 0.24) 58%, rgba(255, 195, 77, 0.06) 80%, transparent);
+}
+
+.esn-tarjeta__escena::after {
+  width: 142%;
+  background: url("../images/esncard-pack/estrella-lineas.svg") center / contain no-repeat;
+  opacity: 0.75;
+  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent 98%);
+  mask: radial-gradient(closest-side, #000 55%, transparent 98%);
+}
+
+.esn-tarjeta__carta {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 760 / 484;
+  transform-style: preserve-3d;
+  transform: rotateX(7deg) rotateY(-17deg) rotateZ(2deg);
+  touch-action: pan-y;
+}
+
+.esn-tarjeta__canto,
+.esn-tarjeta__cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 4.6% / 7.2%;
+}
+
+.esn-tarjeta__canto {
+  background: #c98f2c;
+}
+
+.esn-tarjeta__canto:first-child {
+  box-shadow: 0 34px 60px 4px rgba(42, 22, 5, 0.6);
+}
+
+.esn-tarjeta__cara {
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #ffe7ad, #ffc34d 30%, #f1d9a8 48%, #d99a2b 70%, #ffdf97);
+}
+
+/* El dibujo, dentro de un marco dorado como el de las cartas. */
+.esn-tarjeta__dibujo {
+  position: absolute;
+  inset: 2.6% 1.65%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 3.6% / 5.8%;
+  box-shadow: 0 0 0 1px rgba(122, 78, 16, 0.55);
+}
+
+.esn-tarjeta .esn-tarjeta__dibujo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  margin: 0;
+}
+
+/* Los reflejos: láminas mayores que la carta que se deslizan al girarla. */
+.esn-tarjeta__foil {
+  position: absolute;
+  inset: -60%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.esn-tarjeta__foil--nacar {
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  background: repeating-linear-gradient(115deg, #ffd3e2 0, #ffe9b0 5%, #c9f5d9 10%, #b5e6ff 15%, #d9ccff 20%, #ffd3e2 25%);
+}
+
+.esn-tarjeta__foil--estrellas {
+  mix-blend-mode: hard-light;
+  opacity: 0.55;
+  inset: 0;
+  -webkit-mask: url("../images/esncard-pack/trama-estrellas.svg") 0 0 / 15% auto;
+  mask: url("../images/esncard-pack/trama-estrellas.svg") 0 0 / 15% auto;
+}
+
+.esn-tarjeta__foil--estrellas i {
+  position: absolute;
+  inset: -60%;
+  will-change: transform;
+  background: repeating-linear-gradient(115deg, #ff5fa2 0, #ffc34d 4%, #5fe08f 8%, #43c1ff 12%, #a884ff 16%, #ff5fa2 20%);
+}
+
+.esn-tarjeta__foil--luz {
+  mix-blend-mode: soft-light;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.95) 49%, #fff 50%, rgba(255, 255, 255, 0.95) 51%, transparent 60%);
+}
+
+.esn-tarjeta__foil--brillo {
+  mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent 44%, rgba(255, 226, 160, 0.5) 50%, transparent 56%);
+}
+
+/* Formulario */
+.esn-formulario {
+  width: 85%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 0 24px;
+  font-family: var(--font-base);
+  color: #1e293b;
+}
+
+.esn-formulario h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-base);
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  color: #0f172a;
+}
+
+.esn-formulario p {
+  max-width: 68ch;
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.esn-formulario ul {
+  margin: 1.25rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  max-width: 68ch;
+}
+
+.esn-formulario li {
+  margin: 0;
+  font-size: 1.05rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid #e0d3bd;
+  line-height: 1.55;
+}
+
+.esn-formulario li:last-child {
+  border-bottom: 1px solid #e0d3bd;
+}
+
+.esn-formulario iframe {
+  display: block;
+  width: 100%;
+  height: 760px;
+  border: 0;
+  border-radius: 16px;
+  background: #f5f7fb;
+}
+
+.esn-formulario .esn-formulario__codigo {
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 900px) {
+  .esn-tarjeta {
+    min-height: 0;
+    padding: 92px 0 48px;
+  }
+
+  .esn-tarjeta__caja {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .esn-tarjeta__texto {
+    display: contents;
+  }
+
+  .esn-tarjeta__titulo {
+    order: 1;
+  }
+
+  .esn-tarjeta__precio {
+    order: 2;
+  }
+
+  .esn-tarjeta__escena {
+    order: 3;
+    margin: 2.25rem 0 2.5rem;
+    perspective: 900px;
+  }
+
+  .esn-tarjeta__boton {
+    order: 4;
+    justify-content: center;
+  }
+
+  .esn-tarjeta .esn-tarjeta__ventajas {
+    order: 5;
+    margin: 2rem 0 0;
+  }
+
+  .esn-formulario {
+    width: calc(100% - 24px);
+    padding-top: 48px;
+  }
+}
+
+/* El cristal de la barra, marrón. */
+:root body[class]:has(.esn-tarjeta) header#header::after {
+  background: rgba(62, 38, 15, 0.62);
+}
+
+@media (max-width: 900px) {
+  .esn-tarjeta__escena::before {
+    width: 190%;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .esn-tarjeta__escena {
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .esn-tarjeta .esn-tarjeta__boton {
+    justify-self: center;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .esn-tarjeta {
+    padding-top: 152px;
+  }
+}
