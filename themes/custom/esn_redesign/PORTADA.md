@@ -379,6 +379,9 @@ principio de `.esn-tarjeta` en `css/tarjeta.css`: marrón `#603e1e`, oro claro
 inclina hacia el ratón o sigue al dedo, y en reposo no hace nada; con «reducir
 movimiento» se queda quieta.
 
+El aviso de encima del formulario («en «Region» elige Sevilla…») describe cómo
+es el formulario hoy: si eventupp.eu lo cambia o lo traduce, hay que retocarlo.
+
 Si cambia el precio, está dos veces en ese archivo, y también en los bloques
 «Pack ESNcard» y «Acabas de llegar».
 
