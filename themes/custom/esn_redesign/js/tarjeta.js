@@ -38,8 +38,32 @@
     }
   }
 
+  // Las dudas: abiertas en columnas y, en el móvil, plegadas.
+  var dudas = document.querySelectorAll('.esn-formulario__dudas details');
+  var estrecha = window.matchMedia('(max-width: 900px)');
+  function plegar() {
+    dudas.forEach(function (duda) {
+      duda.open = !estrecha.matches;
+      duda.querySelector('summary').tabIndex = estrecha.matches ? 0 : -1;
+    });
+  }
+  dudas.forEach(function (duda) {
+    duda.querySelector('summary').addEventListener('click', function (e) {
+      if (!estrecha.matches) { e.preventDefault(); }
+    });
+  });
+  plegar();
+  estrecha.addEventListener('change', plegar);
+
   var hero = document.querySelector('.esn-tarjeta');
   if (!hero) { return; }
+
+  // «Read this page in English» pulsa el botón de la barra (js/idiomas.js).
+  var ingles = hero.querySelector('.esn-tarjeta__idioma');
+  var selector = document.querySelector('.esn-idiomas [data-idioma="en"]');
+  if (ingles && selector) {
+    ingles.addEventListener('click', function () { selector.click(); });
+  }
   var escena = hero.querySelector('.esn-tarjeta__escena');
   var carta = hero.querySelector('.esn-tarjeta__carta');
   var cara = hero.querySelector('.esn-tarjeta__cara');

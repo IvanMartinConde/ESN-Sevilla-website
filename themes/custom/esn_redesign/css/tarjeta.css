@@ -66,6 +66,14 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   color: var(--oro-claro);
 }
 
+.esn-tarjeta .esn-tarjeta__que {
+  margin: 0.8rem 0 0;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--oro-claro);
+  text-wrap: balance;
+}
+
 .esn-tarjeta .esn-tarjeta__precio {
   margin: 0.9rem 0 0;
   font-size: 1.25rem;
@@ -104,6 +112,50 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   color: var(--oro);
 }
 
+.esn-tarjeta .esn-tarjeta__ventajas a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(241, 217, 168, 0.6);
+  text-underline-offset: 0.2em;
+  border: 0;
+}
+
+.esn-tarjeta .esn-tarjeta__ventajas a:focus-visible,
+.esn-tarjeta .esn-tarjeta__idioma:focus-visible {
+  outline: 3px solid var(--oro-claro);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Cambia el idioma con el selector de la barra (js/tarjeta.js); con la página
+   ya traducida no hace falta. */
+.esn-tarjeta .esn-tarjeta__idioma {
+  display: block;
+  min-height: 44px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-base);
+  font-size: 1rem;
+  text-align: left;
+  color: var(--oro-claro);
+  text-decoration: underline;
+  text-decoration-color: rgba(241, 217, 168, 0.6);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+body:has(.esn-idiomas:not([data-actual="es"])) .esn-tarjeta__idioma {
+  display: none !important;
+}
+
+@media (scripting: none) {
+  .esn-tarjeta .esn-tarjeta__idioma {
+    display: none;
+  }
+}
+
 .esn-tarjeta .esn-tarjeta__boton {
   display: inline-flex;
   align-items: center;
@@ -136,6 +188,12 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
 @media (hover: hover) and (pointer: fine) {
   .esn-tarjeta .esn-tarjeta__boton:hover {
     background: #ffd27a;
+  }
+
+  .esn-tarjeta .esn-tarjeta__ventajas a:hover,
+  .esn-tarjeta .esn-tarjeta__idioma:hover {
+    color: var(--oro);
+    text-decoration-color: currentColor;
   }
 }
 
@@ -277,14 +335,15 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   background: linear-gradient(115deg, transparent 44%, rgba(255, 226, 160, 0.5) 50%, transparent 56%);
 }
 
-/* Formulario */
+/* Formulario: el oro se va aclarando hasta el blanco del resto de la página. */
 .esn-formulario {
-  width: 85%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 72px 0 24px;
+  --tinta: #3a230d;
+  --linea: rgba(96, 62, 30, 0.28);
+  padding: 72px max(7.5%, calc((100% - 1100px) / 2)) 56px;
+  border-top: 6px solid #ffc34d;
+  background: linear-gradient(#f8e9c8, #fdf6e6 38%, #fff);
   font-family: var(--font-base);
-  color: #1e293b;
+  color: var(--tinta);
 }
 
 .esn-formulario h2 {
@@ -294,7 +353,7 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   font-weight: 800;
   letter-spacing: -0.5px;
   line-height: 1.15;
-  color: #0f172a;
+  color: #603e1e;
 }
 
 .esn-formulario p {
@@ -302,29 +361,62 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   margin: 0 0 0.75rem;
   font-size: 1.05rem;
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
-.esn-formulario ul {
-  margin: 1.25rem 0 2rem;
+/* Las dudas: tres columnas y, en el móvil, plegadas (js/tarjeta.js). */
+.esn-formulario .esn-formulario__dudas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  margin: 1.75rem 0 2rem;
   padding: 0;
   list-style: none;
-  max-width: 68ch;
 }
 
-.esn-formulario li {
+.esn-formulario .esn-formulario__dudas li {
   margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--linea);
+}
+
+/* Bartik las pinta como cajas grises. */
+.esn-formulario details,
+.esn-formulario summary {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-shadow: none;
+  color: inherit;
+}
+
+.esn-formulario summary {
   font-size: 1.05rem;
-  padding: 0.85rem 0;
-  border-top: 1px solid #e0d3bd;
+  font-weight: 700;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.esn-formulario summary::-webkit-details-marker {
+  display: none;
+}
+
+.esn-formulario summary:focus-visible {
+  outline: 3px solid #603e1e;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.esn-formulario details p {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
-.esn-formulario li:last-child {
-  border-bottom: 1px solid #e0d3bd;
-}
-
 .esn-formulario a {
-  color: var(--esn-dark-blue);
+  color: #603e1e;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -332,7 +424,7 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
 }
 
 .esn-formulario a:focus-visible {
-  outline: 3px solid var(--esn-dark-blue);
+  outline: 3px solid #603e1e;
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -351,7 +443,8 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
 .esn-formulario__marco {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
+  border: 5px solid #ffc34d; /* el marco dorado de la tarjeta */
+  border-radius: 20px;
   background: #f5f7fb;
 }
 
@@ -383,6 +476,7 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
     order: 1;
   }
 
+  .esn-tarjeta__que,
   .esn-tarjeta__precio {
     order: 2;
   }
@@ -398,14 +492,61 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
     justify-content: center;
   }
 
+  .esn-tarjeta .esn-tarjeta__idioma {
+    order: 4;
+    text-align: center;
+  }
+
   .esn-tarjeta .esn-tarjeta__ventajas {
     order: 5;
-    margin: 2rem 0 0;
+    margin: 1.25rem 0 0;
   }
 
   .esn-formulario {
-    width: calc(100% - 24px);
-    padding-top: 48px;
+    padding: 48px 20px 40px;
+  }
+
+  .esn-formulario__marco {
+    margin: 0 -8px;
+  }
+
+  .esn-formulario .esn-formulario__dudas {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 1.25rem 0;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .esn-formulario .esn-formulario__dudas li {
+    padding: 0;
+  }
+
+  .esn-formulario summary {
+    display: grid;
+    grid-template-columns: 1fr 0.7rem;
+    gap: 1rem;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.6rem 0.2rem 0.6rem 0;
+    cursor: pointer;
+  }
+
+  /* Flecha hacia abajo; abierta, hacia arriba. */
+  .esn-formulario summary::after {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid #603e1e;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-20%) rotate(45deg);
+    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .esn-formulario details[open] summary::after {
+    transform: translateY(20%) rotate(225deg);
+  }
+
+  .esn-formulario details p {
+    margin: 0 0 1rem;
   }
 }
 
@@ -449,7 +590,7 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
 
   .esn-tarjeta__caja {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-rows: 1fr auto auto auto auto 1fr;
     gap: 0 2.5rem;
   }
 
@@ -460,6 +601,10 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   .esn-tarjeta .esn-tarjeta__titulo {
     grid-area: 2 / 1;
     font-size: 2.4rem;
+  }
+
+  .esn-tarjeta .esn-tarjeta__que {
+    display: none;
   }
 
   .esn-tarjeta .esn-tarjeta__precio {
@@ -474,8 +619,14 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
     margin-top: 1rem;
   }
 
+  .esn-tarjeta .esn-tarjeta__idioma {
+    grid-area: 5 / 1;
+    margin: 0;
+    text-align: left;
+  }
+
   .esn-tarjeta__escena {
-    grid-area: 1 / 2 / 6 / 3;
+    grid-area: 1 / 2 / 7 / 3;
     justify-self: center;
     width: 100%;
     max-width: 90vh; /* que quepa a lo alto */
@@ -483,7 +634,7 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   }
 
   .esn-tarjeta .esn-tarjeta__ventajas {
-    grid-area: 6 / 1 / 7 / 3;
+    grid-area: 7 / 1 / 8 / 3;
     margin: 2.5rem 0 0;
   }
 }
@@ -493,4 +644,40 @@ body:has(.esn-tarjeta) #block-esn-redesign-content {
   .esn-tarjeta__escena {
     margin: 1.4rem 0 1.6rem;
   }
+}
+
+/* La barra tiene dos filas: que no tape el título. */
+@media (min-width: 901px) and (max-width: 1239px) {
+  .esn-tarjeta {
+    padding-top: 9.25rem;
+  }
+}
+
+/* Pantallas bajas: que el botón entre sin bajar. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .esn-tarjeta .esn-tarjeta__ventajas {
+    margin: 1rem 0;
+  }
+
+  .esn-tarjeta .esn-tarjeta__ventajas li {
+    padding: 0.5rem 0;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 700px) {
+  .esn-tarjeta .esn-tarjeta__que {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .esn-tarjeta .esn-tarjeta__idioma {
+    font-size: 0.85rem;
+  }
+}
+
+/* Google se come los espacios junto a lo que no traduce. */
+html[class*='translated-'] .esn-formulario p .notranslate,
+html[class*='translated-'] .esn-tarjeta p .notranslate {
+  margin: 0 0.25em;
 }

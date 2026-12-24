@@ -387,7 +387,12 @@ es el formulario hoy: si eventupp.eu lo cambia o lo traduce, hay que retocarlo.
 El formulario se carga al acercarse a él o al pulsar el botón (`js/tarjeta.js`):
 su dirección está en `data-formulario`, y también en el enlace de debajo.
 
-Si cambia el precio, está dos veces en ese archivo y en el resumen, y también en los bloques
+Las tres dudas de encima del formulario salen en columnas y, en el móvil,
+plegadas. Para añadir otra, copiar un `<li>` entero. «Read this page in English»
+pulsa el botón de idioma de la barra y se oculta con la página ya traducida.
+
+Si cambia el precio, está dos veces en ese archivo (y una el del pack con
+camiseta, 25 €) y en el resumen, y también en los bloques
 «Pack ESNcard» y «Acabas de llegar».
 
 ## Enlace «Pasar al contenido principal»
