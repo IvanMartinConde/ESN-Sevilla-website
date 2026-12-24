@@ -47,13 +47,13 @@ la barra clara encima.
 
 **El vídeo** es un MP4 propio, no el de YouTube (saldrían encima sus botones y
 habría que esperar a que se acepten las cookies). Se indica en la primera línea
-del bloque: `<section class="esn-video" data-video="themes/custom/…/ancona-50s.mp4"
-data-video-movil="…/ancona-50s-movil.mp4">`. Sin esos datos se ve solo la foto, sin
+del bloque: `<section class="esn-video" data-video="themes/custom/…/sevilla-60s.mp4"
+data-video-movil="…/sevilla-60s-movil.mp4">`. Sin esos datos se ve solo la foto, sin
 botones. Arranca en silencio, que es lo único que permiten los navegadores; con
 «reducir movimiento» o el ahorro de datos espera a que se pulse el botón, y se
-para al bajar. Son 50 segundos del aftermovie de Ancona, del 17 al 67 (la fiesta
-en la calle), a 1080p y, para el móvil, a 720p; las dos fotos son su primer
-fotograma. Para cambiarlo: los dos vídeos, las dos fotos, el título, el texto y
+para al bajar. Es un minuto del aftermovie de Sevilla 2024: la fiesta en la calle
+(de 0:08 a 0:50) y el flamenco (de 1:33 a 1:50), a 1080p y, para el móvil, a 720p;
+las dos fotos son de ese mismo vídeo. Para cambiarlo: los dos vídeos, las dos fotos, el título, el texto y
 el enlace.
 
 **La barra** es la misma en toda la web (`css/barra.css` y `js/barra.js`) y
