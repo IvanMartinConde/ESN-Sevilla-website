@@ -283,6 +283,10 @@ Era un modelo 3D de 15 MB que bloqueaba la página al montarse. Ahora es una
 imagen animada de medio mega (`images/silvio-baile.webp`), grabada desde ese
 modelo; con «reducir movimiento» sale quieto (`images/silvio-quieto.webp`).
 
+Encima lleva la burbuja de WhatsApp, que abre el Linktree de ESN Sevilla y se
+aparta con él. El enlace está en el mismo bloque, en el primer `<a>`; el dibujo
+es `images/whatsapp.svg`.
+
 **En producción:** editar el bloque **«SILVIO 3D»**, marcar *Crear nueva
 revisión*, abrir *Código fuente* y cambiar todo el contenido (también la línea
 `<script>` de Model Viewer) por el de `bloques/silvio.html`. Mientras no se

@@ -105,6 +105,48 @@
   }
 }
 
+/* Burbuja de WhatsApp, encima de Silvio: se aparta con él. */
+.esn-mascot-widget .esn-whatsapp {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  border-radius: 50%;
+  background:
+    url('../images/whatsapp.svg') center / auto 38px no-repeat,
+    linear-gradient(135deg, #25d366, #128c7e);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-mascot-widget .esn-whatsapp:hover {
+    transform: scale(1.06);
+  }
+}
+
+.esn-mascot-widget .esn-whatsapp:active {
+  transform: scale(0.96);
+  transition-duration: 0.12s;
+}
+
+.esn-mascot-widget .esn-whatsapp:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .esn-mascot-widget .esn-whatsapp {
+    bottom: calc(100% + 10px);
+    width: 56px;
+    height: 56px;
+    margin-left: -28px;
+    background-size: auto 31px, auto;
+  }
+}
+
 /* Quitar cualquier subrayado o borde heredado del enlace */
 .esn-mascot-link,
 .esn-mascot-link:hover,
