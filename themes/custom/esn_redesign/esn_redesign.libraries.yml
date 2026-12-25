@@ -26,6 +26,7 @@ global-styling:
       css/video.css: {}
       css/nubes.css: {}
       css/tarjeta.css: {}
+      css/quienes.css: {}
       css/barra.css: {}
 
   js:
@@ -39,6 +40,7 @@ global-styling:
     js/barra.js: {}
     js/cursor.js: {}
     js/tarjeta.js: {}
+    js/quienes.js: {}
     js/eventos.js: {}
     js/locales.js: {}
 

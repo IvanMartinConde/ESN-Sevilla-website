@@ -41,13 +41,13 @@ html {
   color: var(--barra-tinta);
 }
 
-/* Encima del vídeo, y de la tarjeta de la página ESNcard, no ocupa sitio. */
-:root body:has(.esn-video, .esn-tarjeta) header#header.header {
+/* Encima del vídeo, y de la tarjeta de la página ESNcard y de Quiénes somos, no ocupa sitio. */
+:root body:has(.esn-video, .esn-tarjeta, .esn-quienes) header#header.header {
   position: fixed !important;
 }
 
 :root body[class] header#header.is-oscura,
-:root body:has(.esn-video, .esn-tarjeta) header#header:not(.is-clara) {
+:root body:has(.esn-video, .esn-tarjeta, .esn-quienes) header#header:not(.is-clara) {
   --barra-tinta: var(--white);
   --barra-suave: rgba(255, 255, 255, 0.6);
 }
@@ -95,7 +95,7 @@ html {
 }
 
 :root body[class] header#header.is-oscura .section::before,
-:root body:has(.esn-video, .esn-tarjeta) header#header:not(.is-clara) .section::before {
+:root body:has(.esn-video, .esn-tarjeta, .esn-quienes) header#header:not(.is-clara) .section::before {
   opacity: 0;
 }
 
@@ -114,7 +114,7 @@ html {
 }
 
 :root body[class] #header.is-oscura .site-branding__logo img,
-:root body:has(.esn-video, .esn-tarjeta) #header:not(.is-clara) .site-branding__logo img {
+:root body:has(.esn-video, .esn-tarjeta, .esn-quienes) #header:not(.is-clara) .site-branding__logo img {
   filter: brightness(0) invert(1);
 }
 
@@ -140,7 +140,7 @@ html {
   }
 
   :root body[class] #header.is-oscura .esn-idiomas__boton:hover,
-  :root body:has(.esn-video, .esn-tarjeta) #header:not(.is-clara) .esn-idiomas__boton:hover {
+  :root body:has(.esn-video, .esn-tarjeta, .esn-quienes) #header:not(.is-clara) .esn-idiomas__boton:hover {
     color: var(--esn-dark-blue);
   }
 }

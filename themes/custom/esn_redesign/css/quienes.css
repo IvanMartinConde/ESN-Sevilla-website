@@ -1,0 +1,399 @@
+/* ===================================================
+   QUIÉNES SOMOS (/who): una recreativa
+   Negro, letra de puntos amarilla y la foto de cada persona.
+   El contenido es el cuerpo de la página (bloques/quienes-somos.html). Al bajar,
+   js/quienes.js encoge la foto de grupo hasta una tarjeta que acompaña a la
+   lista y enseña el retrato de quien queda a su altura. Sin JavaScript, cada
+   retrato sale al lado de su nombre.
+   Los tamaños de letra van de 8 en 8 px (0.5rem): así los puntos salen nítidos.
+   =================================================== */
+@font-face {
+  font-family: 'ESN Arcade';
+  src: url('../fonts/esn-arcade.woff') format('woff');
+  font-display: swap;
+}
+
+/* De lado a lado y desde arriba: la barra va encima (css/barra.css). */
+body:has(.esn-quienes) :is(#main-wrapper, #main, #content, #content > .section, .region-content, #block-esn-redesign-content),
+body:has(.esn-quienes) #block-esn-redesign-content :is(.content, .node, .node__content, .field--name-body) {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body:has(.esn-quienes) .field--name-field-titulopagina {
+  display: none;
+}
+
+.esn-quienes {
+  --negro: #000;
+  --amarillo: #ffd800;
+  --carta: 256px; /* las fotos son 4:5 (512x640) */
+  --alto: 320px;
+  position: relative;
+  padding: 9rem 0 3rem;
+  background: var(--negro);
+  color: var(--amarillo);
+  font-family: 'ESN Arcade', ui-monospace, monospace;
+  font-size: 1rem;
+  line-height: 1.75;
+  isolation: isolate;
+}
+
+.esn-quienes :is(h1, h2, p, ul, li, figure, a, span) {
+  font-family: inherit;
+}
+
+.esn-quienes__caja {
+  width: 85%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.esn-quienes .esn-quienes__titulo {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: 400;
+  line-height: 1.375;
+  color: var(--amarillo);
+}
+
+.esn-quienes .esn-quienes__que {
+  max-width: 44em;
+  margin: 1.25rem 0 3rem;
+  font-size: 1rem;
+  line-height: 2;
+  color: var(--amarillo);
+}
+
+.esn-quienes__cuerpo {
+  position: relative;
+}
+
+/* ---------- La foto de grupo ---------- */
+.esn-quienes .esn-quienes__foto {
+  aspect-ratio: 16 / 9;
+  margin: 0;
+}
+
+.esn-quienes__foto img,
+.esn-quienes__grupo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 64%;
+}
+
+/* ---------- Las listas ---------- */
+.esn-quienes .esn-quienes__grupo-nombre {
+  margin: 0;
+  padding: 4rem 0 1.25rem;
+  border: 0;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--amarillo);
+}
+
+.esn-quienes .esn-quienes__lista {
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid rgba(255, 216, 0, 0.28);
+  list-style: none;
+}
+
+.esn-quienes .esn-quienes__persona {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  align-items: center;
+  min-height: 88px;
+  margin: 0;
+  padding: 0 0 0 2.5rem;
+  border-bottom: 2px solid rgba(255, 216, 0, 0.28);
+  list-style: none;
+}
+
+.esn-quienes__nombre {
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.esn-quienes__datos {
+  display: grid;
+  justify-items: end;
+}
+
+.esn-quienes .esn-quienes__datos a {
+  padding: 0.5rem 0;
+  border: 0;
+  color: var(--amarillo);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.esn-quienes .esn-quienes__datos a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* Sin JavaScript, el retrato va en la fila. */
+.esn-quienes__persona > img {
+  grid-column: 2;
+  grid-row: 1;
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.esn-quienes__persona:has(> img) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.esn-quienes__persona:has(> img) .esn-quienes__datos {
+  grid-column: 3;
+}
+
+.esn-quienes.is-viva .esn-quienes__persona > img {
+  display: none;
+}
+
+/* ---------- La tarjeta que acompaña ---------- */
+.esn-quienes__riel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.esn-quienes__pantalla {
+  position: sticky;
+  top: max(116px, 46vh - var(--alto) / 2);
+  top: max(116px, 46svh - var(--alto) / 2);
+  height: var(--alto);
+}
+
+.esn-quienes__grupo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.esn-quienes__grupo img {
+  position: absolute;
+  inset: 0;
+}
+
+/* La foto, cada vez con menos píxeles. */
+.esn-quienes__grupo img + img {
+  image-rendering: pixelated;
+  visibility: hidden;
+}
+
+.esn-quienes__grupo[data-paso='1'] img:nth-child(2),
+.esn-quienes__grupo[data-paso='2'] img:nth-child(3),
+.esn-quienes__grupo[data-paso='3'] img:nth-child(4) {
+  visibility: visible;
+}
+
+.esn-quienes__carta {
+  position: absolute;
+  top: 0;
+  left: 47%;
+  width: var(--carta);
+  height: var(--alto);
+}
+
+/* Marco de puntos: sin esquinas, como en los juegos. */
+.esn-quienes__carta.is-cerrada {
+  box-shadow: 0 -4px 0 var(--amarillo), 0 4px 0 var(--amarillo), -4px 0 0 var(--amarillo), 4px 0 0 var(--amarillo);
+}
+
+.esn-quienes__carta img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.esn-quienes__carta img.is-antes {
+  visibility: visible;
+}
+
+.esn-quienes__carta img.is-ahora {
+  z-index: 1;
+  visibility: visible;
+}
+
+/* Quien está en la tarjeta: en blanco y con la flecha de «elige jugador». */
+.esn-quienes.is-viva :is(.esn-quienes__nombre, .esn-quienes__datos, .esn-quienes__datos a) {
+  transition: color 0.15s ease;
+}
+
+.esn-quienes .esn-quienes__persona.is-activa :is(.esn-quienes__nombre, .esn-quienes__datos, .esn-quienes__datos a) {
+  color: #fff;
+}
+
+.esn-quienes__persona.is-activa::before {
+  content: '▶' / '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  translate: 0 -50%;
+}
+
+/* La última fila también llega a la altura de la tarjeta. */
+.esn-quienes.is-viva .esn-quienes__cuerpo {
+  padding-bottom: calc(var(--alto) / 2 - 44px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .esn-quienes__carta img.is-ahora {
+    animation: esn-quienes-sale 0.16s steps(5, end);
+  }
+
+  .esn-quienes__persona.is-activa::before {
+    animation: esn-quienes-flecha 1s steps(1, end) infinite;
+  }
+}
+
+@keyframes esn-quienes-sale {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes esn-quienes-flecha {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+
+/* ---------- Tableta y móvil: el cargo debajo del nombre y la tarjeta a la derecha ---------- */
+@media (max-width: 1239px) {
+  .esn-quienes {
+    --carta: 192px;
+    --alto: 240px;
+    padding-top: 8.5rem;
+  }
+
+  .esn-quienes .esn-quienes__titulo {
+    font-size: 3rem;
+  }
+
+  .esn-quienes .esn-quienes__persona,
+  .esn-quienes .esn-quienes__persona:has(> img) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem 1rem;
+    align-content: center;
+    min-height: 96px;
+    padding-block: 1rem;
+  }
+
+  .esn-quienes.is-viva :is(.esn-quienes__persona, .esn-quienes__grupo-nombre) {
+    padding-right: calc(var(--carta) + 1rem);
+  }
+
+  .esn-quienes.is-viva .esn-quienes__persona.esn-quienes__persona {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .esn-quienes .esn-quienes__persona .esn-quienes__datos {
+    grid-column: 1;
+    justify-items: start;
+  }
+
+  .esn-quienes__persona > img {
+    grid-row: 1 / span 2;
+  }
+
+  .esn-quienes__carta {
+    right: 0;
+    left: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .esn-quienes {
+    --carta: 128px;
+    --alto: 160px;
+    padding-top: 7rem;
+  }
+
+  .esn-quienes__caja {
+    width: calc(100% - 40px);
+  }
+
+  .esn-quienes .esn-quienes__titulo {
+    font-size: 2.5rem;
+  }
+
+  .esn-quienes .esn-quienes__que {
+    margin: 1rem 0 2rem;
+  }
+
+  .esn-quienes .esn-quienes__foto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .esn-quienes .esn-quienes__grupo-nombre {
+    padding-top: 3.5rem;
+    font-size: 1.25rem;
+  }
+
+  .esn-quienes .esn-quienes__persona,
+  .esn-quienes .esn-quienes__persona:has(> img) {
+    padding-left: 1.5rem;
+  }
+
+  .esn-quienes.is-viva :is(.esn-quienes__persona, .esn-quienes__grupo-nombre) {
+    padding-right: calc(var(--carta) + 0.75rem);
+  }
+
+  .esn-quienes.is-viva .esn-quienes__grupo-nombre {
+    padding-right: var(--carta);
+  }
+
+  .esn-quienes__nombre,
+  .esn-quienes__persona.is-activa::before {
+    font-size: 1rem;
+  }
+
+  .esn-quienes__datos {
+    font-size: 0.75rem;
+  }
+
+  .esn-quienes .esn-quienes__datos a {
+    padding: 0.7rem 0;
+  }
+}
+
+/* «Voluntarios» tiene que caber entero al lado de la tarjeta. */
+@media (max-width: 429px) {
+  .esn-quienes .esn-quienes__grupo-nombre {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 389px) {
+  .esn-quienes .esn-quienes__grupo-nombre {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .esn-quienes {
+    --carta: 96px;
+    --alto: 120px;
+  }
+}

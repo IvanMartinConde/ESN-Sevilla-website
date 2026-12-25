@@ -578,6 +578,34 @@ Si cambia el precio, está dos veces en ese archivo (y una el del pack con
 camiseta, 25 €) y en el resumen, y también en los bloques
 «Pack ESNcard» y «Acabas de llegar».
 
+## Quiénes somos (`/who`)
+
+Archivo: `bloques/quienes-somos.html`. Es el cuerpo de la página «Quiénes somos».
+
+**En producción** (si se importa la base de datos local, ya va hecho):
+
+1. Subir el código.
+2. Contenido → «Quiénes somos» → Editar → en el cuerpo, formato *Full HTML* y
+   *Código fuente*: pegar `bloques/quienes-somos.html` → Guardar.
+3. Estructura → Diseño de bloques: deshabilitar «Junta Directiva», «Miembros
+   Activos ESN Sevilla» y «Miembros de Honor ESN Sevilla».
+4. Vaciar la caché.
+
+**Quitar a alguien:** borrar su `<li>` entero. **Cambiar un cargo:** está en el
+`<li>` de cada persona, dentro de «Junta directiva». **Añadir a alguien:** copiar un
+`<li>`, cambiar nombre y enlace, y poner su foto en `images/quienes/`: vertical,
+de 512 × 640 píxeles, en WebP y sin datos de ubicación. Voluntarios va por orden
+alfabético.
+
+Al bajar, `js/quienes.js` encoge la foto de grupo (`grupo-1400.webp` y tres
+copias pixeladas) hasta la tarjeta, que enseña la foto de quien está a su
+altura, bajo el ratón o con el foco. Con «reducir movimiento» la foto no se
+mueve; sin JavaScript cada foto sale en su fila.
+
+La letra, `fonts/esn-arcade.woff`, está dibujada para esta página: solo tiene
+mayúsculas, números, tildes y signos. Para que se vea nítida, los tamaños van de
+8 en 8 px. Estilo: `css/quienes.css`.
+
 ## Enlace «Pasar al contenido principal»
 
 Se despliega con el código; después, **vaciar la caché**. Sale al pulsar el
