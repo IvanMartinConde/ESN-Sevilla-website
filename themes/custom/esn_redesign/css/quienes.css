@@ -88,6 +88,122 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
   object-position: 50% 64%;
 }
 
+/* ---------- «Choose your fighter» ----------
+   Va debajo de la foto. Con JavaScript se queda un rato bajo la tarjeta,
+   mientras pasan caras, y se va antes de que llegue la lista. */
+.esn-quienes__escena {
+  --rotulo: min(100%, 47.5rem);
+  padding-top: 3rem;
+}
+
+.esn-quienes .esn-quienes__lema {
+  position: relative;
+  width: var(--rotulo);
+  margin: 0 0 0 calc(47% + var(--carta) / 2 - var(--rotulo) / 2); /* centrado con la tarjeta */
+  line-height: 0;
+}
+
+.esn-quienes__lema img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.esn-quienes__lema img:first-child {
+  width: 74%;
+}
+
+.esn-quienes__lema img + img {
+  margin-top: -2.5%;
+}
+
+/* La franja roja, de lado a lado, por detrás de «Fighter». */
+.esn-quienes__lema::before {
+  content: '';
+  position: absolute;
+  bottom: 17%;
+  left: -100vw;
+  width: 300vw;
+  height: 34%;
+  border-block: 4px solid var(--amarillo);
+  background: #a30d18;
+}
+
+.esn-quienes.is-viva {
+  overflow-x: clip; /* no «hidden»: rompería la tarjeta */
+}
+
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__escena {
+  --pausa: 110vh; /* lo que se queda quieto el rótulo */
+  margin-bottom: -7rem; /* la lista llega justo cuando se va */
+}
+
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__escena::after {
+  content: '';
+  display: block;
+  height: var(--pausa);
+}
+
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema {
+  position: sticky;
+  top: calc(max(116px, 46vh - var(--alto) / 2) + var(--alto) + 3rem);
+  top: calc(max(116px, 46svh - var(--alto) / 2) + var(--alto) + 3rem);
+}
+
+/* Entra desde los lados y sale más deprisa por el contrario. */
+.esn-quienes.is-viva:not(.is-quieta) :is(.esn-quienes__lema img, .esn-quienes__lema::before) {
+  opacity: 0;
+  transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.14s linear;
+}
+
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema::before {
+  transform: scaleX(0);
+  transform-origin: 34% 50%;
+}
+
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema img {
+  transform: translateX(-3rem);
+}
+
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema img + img {
+  transform: translateX(3rem);
+}
+
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema.is-dentro :is(img, img + img),
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema.is-dentro::before {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s linear;
+}
+
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema.is-dentro img:first-child {
+  transition-delay: 0.06s;
+}
+
+.esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema.is-dentro img + img {
+  transition-delay: 0.12s;
+}
+
+/* Pantallas bajas: el rótulo tiene que caber debajo de la tarjeta. */
+@media (min-width: 701px) and (max-height: 820px) {
+  .esn-quienes__escena {
+    --rotulo: min(100%, 32rem);
+    padding-top: 2rem;
+  }
+
+  .esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema {
+    top: calc(max(116px, 46vh - var(--alto) / 2) + var(--alto) + 2rem);
+    top: calc(max(116px, 46svh - var(--alto) / 2) + var(--alto) + 2rem);
+  }
+}
+
+@media (min-width: 701px) and (max-height: 700px) {
+  .esn-quienes__escena {
+    --rotulo: min(100%, 26rem);
+  }
+}
+
 /* ---------- Las listas ---------- */
 .esn-quienes .esn-quienes__grupo-nombre {
   margin: 0;
@@ -235,6 +351,66 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
   visibility: visible;
 }
 
+/* La parrilla: todas las caras alrededor de la tarjeta mientras está el rótulo. */
+.esn-quienes__parrilla {
+  --hueco: 6px;
+  position: absolute;
+  top: 0;
+  left: calc(47% - 14px - 5 * 64px - 4 * var(--hueco));
+  display: grid;
+  grid-template-columns: repeat(5, 64px) calc(var(--carta) + 28px - 2 * var(--hueco)) repeat(5, 64px);
+  grid-auto-rows: 1fr;
+  gap: var(--hueco);
+  height: var(--alto);
+  visibility: hidden;
+}
+
+.esn-quienes__casilla {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 0;
+  background: #2a2300;
+  font-size: 2rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+
+.esn-quienes__casilla:nth-child(10n + 1) { grid-column: 1; }
+.esn-quienes__casilla:nth-child(10n + 6) { grid-column: 7; }
+
+.esn-quienes__casilla img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6; /* sobre fondo oscuro: más ligero que un filtro */
+}
+
+.esn-quienes__parrilla.is-dentro {
+  visibility: visible;
+}
+
+.esn-quienes__parrilla.is-dentro .esn-quienes__casilla {
+  opacity: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.2s linear calc(var(--i) * 14ms);
+}
+
+.esn-quienes__casilla.is-elegida {
+  box-shadow: 0 0 0 4px var(--amarillo);
+  z-index: 1;
+  overflow: visible;
+}
+
+.esn-quienes__casilla.is-elegida img {
+  opacity: 1;
+}
+
 /* Quien está en la tarjeta: en blanco y con la flecha de «elige jugador». */
 .esn-quienes.is-viva :is(.esn-quienes__nombre, .esn-quienes__datos, .esn-quienes__datos a) {
   transition: color 0.15s ease;
@@ -321,6 +497,24 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
     right: 0;
     left: auto;
   }
+
+  .esn-quienes .esn-quienes__lema {
+    margin: 0 auto;
+  }
+
+  .esn-quienes__parrilla {
+    --hueco: 4px;
+    --casilla: calc((var(--alto) - 4 * var(--hueco)) / 5 * 0.86);
+    right: calc(var(--carta) + 14px);
+    left: auto;
+    grid-template-columns: repeat(8, var(--casilla));
+    grid-template-rows: repeat(5, 1fr);
+  }
+
+  .esn-quienes__casilla.esn-quienes__casilla {
+    grid-column: auto;
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 700px) {
@@ -362,6 +556,15 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
 
   .esn-quienes.is-viva .esn-quienes__grupo-nombre {
     padding-right: var(--carta);
+  }
+
+  .esn-quienes__parrilla {
+    --hueco: 2px;
+    right: calc(var(--carta) + 10px);
+  }
+
+  .esn-quienes__casilla.is-elegida {
+    box-shadow: 0 0 0 2px var(--amarillo);
   }
 
   .esn-quienes__nombre,

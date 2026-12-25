@@ -595,12 +595,20 @@ Archivo: `bloques/quienes-somos.html`. Es el cuerpo de la página «Quiénes som
 `<li>` de cada persona, dentro de «Junta directiva». **Añadir a alguien:** copiar un
 `<li>`, cambiar nombre y enlace, y poner su foto en `images/quienes/`: vertical,
 de 512 × 640 píxeles, en WebP y sin datos de ubicación. Voluntarios va por orden
-alfabético.
+alfabético. Para la parrilla de caras conviene otra más cerrada, de 128 × 160, con
+el mismo nombre en `images/quienes/mini/`; si falta, se usa la grande.
 
 Al bajar, `js/quienes.js` encoge la foto de grupo (`grupo-1400.webp` y tres
 copias pixeladas) hasta la tarjeta, que enseña la foto de quien está a su
 altura, bajo el ratón o con el foco. Con «reducir movimiento» la foto no se
 mueve; sin JavaScript cada foto sale en su fila.
+
+Entre la foto y la lista sale «Choose your fighter» (`choose-your.svg` y
+`fighter.svg`, letras dibujadas para esta página) con todas las caras alrededor de
+la tarjeta. Al pasar el ratón por una se ve en grande; al pulsarla, la página va a
+su fila; la casilla «?» elige al azar. La parrilla la monta el JavaScript con las
+personas de la lista: no hay que añadirlas en dos sitios. Lo que dura parado es
+`--pausa`, en `css/quienes.css`.
 
 La letra, `fonts/esn-arcade.woff`, está dibujada para esta página: solo tiene
 mayúsculas, números, tildes y signos. Para que se vea nítida, los tamaños van de
