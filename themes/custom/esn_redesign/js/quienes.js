@@ -62,10 +62,18 @@
   function medir() {
     if (quieto) { riel.style.top = escena.offsetTop + escena.offsetHeight + 24 + 'px'; }
     var base = cuerpo.getBoundingClientRect().top;
+    // Lo que hay que mover tarjeta y caras, juntas, para que queden en el centro.
+    var centro = 0;
+    if (parrilla) {
+      var izquierda = Math.min(parrilla.offsetLeft, carta.offsetLeft);
+      var derecha = Math.max(parrilla.offsetLeft + parrilla.offsetWidth, carta.offsetLeft + carta.offsetWidth);
+      centro = Math.round((cuerpo.offsetWidth - izquierda - derecha) / 2);
+      pagina.style.setProperty('--centro', centro + 'px');
+    }
     medidas = {
       ancho: foto.offsetWidth,
       alto: foto.offsetHeight,
-      x: carta.offsetLeft,
+      x: carta.offsetLeft + centro,
       w: carta.offsetWidth,
       h: carta.offsetHeight,
       lema: lema.offsetHeight,
@@ -196,6 +204,8 @@
     if (grupo) {
       var q = (bajado - m.alto + m.h) / m.pausa; // de 0 a 1 mientras el rótulo está quieto
       lema.classList.toggle('is-dentro', q < 0.94 && lema.getBoundingClientRect().top + m.lema * 0.6 < window.innerHeight);
+      carta.classList.toggle('is-centrada', q < 0.94);
+      grupo.style.opacity = q < 0.94 ? '' : 0; // se queda en el centro: sin tarjeta encima se vería
       if (q < 0.94) {
         var cara = q < 0.2 ? -1 : sorteo[Math.min(sorteo.length - 1, Math.floor((q - 0.2) / 0.7 * sorteo.length))];
         poner(p < 1 ? -1 : senalada > -1 ? senalada : cara, -1);

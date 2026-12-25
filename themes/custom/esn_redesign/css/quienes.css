@@ -99,7 +99,7 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
 .esn-quienes .esn-quienes__lema {
   position: relative;
   width: var(--rotulo);
-  margin: 0 0 0 calc(47% + var(--carta) / 2 - var(--rotulo) / 2); /* centrado con la tarjeta */
+  margin: 0 auto;
   line-height: 0;
 }
 
@@ -201,6 +201,18 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
 @media (min-width: 701px) and (max-height: 700px) {
   .esn-quienes__escena {
     --rotulo: min(100%, 26rem);
+  }
+}
+
+@media (min-width: 701px) and (max-height: 640px) {
+  .esn-quienes__escena {
+    --rotulo: min(100%, 22rem);
+    padding-top: 1.25rem;
+  }
+
+  .esn-quienes.is-viva:not(.is-quieta) .esn-quienes__lema {
+    top: calc(max(116px, 46vh - var(--alto) / 2) + var(--alto) + 1.25rem);
+    top: calc(max(116px, 46svh - var(--alto) / 2) + var(--alto) + 1.25rem);
   }
 }
 
@@ -326,6 +338,14 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
   left: 47%;
   width: var(--carta);
   height: var(--alto);
+  transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Con el rótulo, tarjeta y caras van en el centro de la página; después la
+   tarjeta vuelve a su sitio, entre los nombres y los cargos. */
+.esn-quienes__carta.is-centrada,
+.esn-quienes__parrilla {
+  transform: translateX(var(--centro, 0));
 }
 
 /* Marco de puntos: sin esquinas, como en los juegos. */
@@ -496,10 +516,6 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
   .esn-quienes__carta {
     right: 0;
     left: auto;
-  }
-
-  .esn-quienes .esn-quienes__lema {
-    margin: 0 auto;
   }
 
   .esn-quienes__parrilla {
