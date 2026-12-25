@@ -224,7 +224,16 @@ despliegan con el código.
    <p>Somos la asociación de estudiantes internacionales de Sevilla. Desde 1992 acompañamos a los más de 2000 Erasmus que llegan cada año a la ciudad.</p>
    ```
 
-   No tocar el resto (botón «¿Quiénes somos?» y redes).
+   Cambiar también la línea del botón, `<h3><a href="who">¿Quiénes somos?</a></h3>`,
+   por esta, y no tocar las redes:
+
+   ```html
+   <h3><a href="who"><span class="hero-caras"><img alt="" height="120" loading="lazy" src="themes/custom/esn_redesign/images/equipo/manuel-serrano.webp" width="120"><img alt="" height="120" loading="lazy" src="themes/custom/esn_redesign/images/equipo/daniel-jimenez.webp" width="120"><img alt="" height="120" loading="lazy" src="themes/custom/esn_redesign/images/equipo/marina-gonzalez.webp" width="120"><img alt="" height="120" loading="lazy" src="themes/custom/esn_redesign/images/equipo/daniela-fontes.webp" width="120"></span>Conoce al equipo</a></h3>
+   ```
+
+   Las caras están en `images/equipo/` (cuadradas, 120 × 120, WebP). Para cambiar a
+   alguien, se sube su cara ahí y se cambia el nombre del archivo en la línea. En
+   móviles muy estrechos la cuarta no sale, para que quepa.
 3. Marcar «Crear nueva revisión» (así se puede volver al texto anterior) y
    guardar.
 

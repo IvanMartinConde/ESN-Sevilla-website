@@ -145,6 +145,37 @@
   transform: translateX(3px);
 }
 
+/* «Conoce al equipo»: cuatro caras delante del texto. */
+.region-highlighted #textocabecera h3 a:has(.hero-caras) {
+  gap: 0.6rem;
+  min-height: 50px;
+  padding: 0 1.4rem 0 5px;
+  white-space: nowrap;
+}
+
+.hero-caras {
+  display: inline-flex;
+}
+
+.hero-caras img {
+  width: 40px;
+  height: 40px;
+  max-width: none;
+  margin: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--esn-dark-blue);
+}
+
+.hero-caras img + img {
+  margin-left: -7px;
+}
+
+@media (max-width: 360px) {
+  .hero-caras img:last-child {
+    display: none;
+  }
+}
+
 .region-highlighted #textocabecera a:focus-visible {
   outline: 3px solid var(--esn-dark-blue);
   outline-offset: 3px;
