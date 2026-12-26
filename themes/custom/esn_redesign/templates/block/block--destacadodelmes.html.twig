@@ -3,8 +3,9 @@
  * @file
  * Próximos eventos de la portada, cada uno como una entrada: la foto, el
  * título y la fecha en el talón (ver _esn_redesign_eventos_proximos()). Van del
- * más cercano al más lejano; con varios, se pasa de uno a otro con las flechas
- * (js/custom.js). El estilo está en css/entrada.css.
+ * más cercano al más lejano: siempre se ve el primero y, con varios, se pasa de
+ * uno a otro con las flechas (js/custom.js). Los días que quedan y la ventana de
+ * los avisos los pone js/eventos.js. El estilo está en css/entrada.css.
  * Sin eventos próximos, el bloque no se muestra.
  */
 #}
@@ -27,7 +28,7 @@
     {% endif %}
     <div class="esn-destacado__lista">
       {% for evento in eventos %}
-        <article class="esn-entrada{{ loop.first ? ' is-activa' }}" data-fin="{{ evento.fin }}">
+        <article class="esn-entrada{{ loop.first ? ' is-activa' }}" data-inicio="{{ evento.inicio }}" data-fin="{{ evento.fin }}">
           <div class="esn-entrada__papel">
             <div class="esn-entrada__foto">
               {% if evento.imagen %}
@@ -36,7 +37,24 @@
             </div>
             <div class="esn-entrada__datos">
               <h3 class="esn-entrada__titulo">{{ evento.titulo }}</h3>
-              <a class="esn-entrada__boton" href="{{ url_eventos }}#evento-{{ evento.id }}">Ver más<span class="visually-hidden"> sobre {{ evento.titulo }}</span></a>
+              {% if not evento.por_confirmar %}
+                <p class="esn-entrada__quedan" hidden></p>
+              {% endif %}
+              {% if evento.agotado %}
+                <p class="esn-entrada__estado"><strong>Agotado</strong></p>
+              {% elseif not evento.enlace and not evento.por_confirmar %}
+                <p class="esn-entrada__estado esn-entrada__estado--venta">Entradas próximamente</p>
+              {% endif %}
+              <div class="esn-entrada__acciones">
+                {% if evento.enlace and not evento.agotado %}
+                  <a class="esn-entrada__boton" href="{{ evento.enlace }}">Comprar entrada<span class="visually-hidden"> para {{ evento.titulo }}</span></a>
+                {% elseif evento.espera %}
+                  <a class="esn-entrada__boton esn-entrada__boton--apuntarse" href="{{ evento.espera }}" rel="nofollow">Lista de espera<span class="visually-hidden"> para {{ evento.titulo }}</span></a>
+                {% elseif evento.aviso %}
+                  <a class="esn-entrada__boton esn-entrada__boton--apuntarse" href="{{ evento.aviso }}" rel="nofollow">Quiero que me avisen<span class="visually-hidden"> cuando salgan las entradas de {{ evento.titulo }}</span></a>
+                {% endif %}
+                <a class="esn-entrada__mas" href="{{ url_eventos }}#evento-{{ evento.id }}">Ver más<span class="visually-hidden"> sobre {{ evento.titulo }}</span></a>
+              </div>
             </div>
             {% if evento.por_confirmar %}
               <p class="esn-entrada__talon">{{ evento.por_confirmar }}</p>

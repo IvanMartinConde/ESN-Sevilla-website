@@ -55,6 +55,7 @@
     }
     var piezas = document.querySelectorAll([
       '.esn-pack > *',
+      '.esn-ahorro > *',
       '.esn-viajes__titulo',
       '.esn-viajes__viaje',
       '.esn-pasos__titulo',
@@ -463,7 +464,6 @@
     });
 
     var actual = 0;
-    var temporizador = null;
 
     // Las que no se ven tienen visibility: hidden, así que ni el teclado ni los
     // lectores de pantalla entran en ellas.
@@ -486,41 +486,13 @@
       return;
     }
 
-    // Pasa solo cada 6 s; se para con el ratón o el teclado encima y con
-    // "reducir movimiento" activado. En cuanto se usa una flecha, ya no pasa
-    // solo: manda quien está mirando.
-    var solo = true;
-    function parar() {
-      clearInterval(temporizador);
-      temporizador = null;
-    }
-    function arrancar() {
-      parar();
-      if (solo && !reduceMotion.matches) {
-        temporizador = setInterval(function () {
-          mostrar(actual + 1);
-        }, 6000);
-      }
-    }
-
+    // No pasa solo: se queda en el más cercano hasta que se usa una flecha.
     mandos.addEventListener('click', function (evento) {
       var flecha = evento.target.closest('.esn-destacado__flecha');
       if (flecha) {
-        solo = false;
-        parar();
         mostrar(actual + Number(flecha.getAttribute('data-paso')));
       }
     });
-    bloque.addEventListener('mouseenter', parar);
-    bloque.addEventListener('mouseleave', arrancar);
-    bloque.addEventListener('focusin', parar);
-    bloque.addEventListener('focusout', function (evento) {
-      if (!bloque.contains(evento.relatedTarget)) {
-        arrancar();
-      }
-    });
-    reduceMotion.addEventListener('change', arrancar);
-    arrancar();
   }
 
   if (document.readyState === 'loading') {

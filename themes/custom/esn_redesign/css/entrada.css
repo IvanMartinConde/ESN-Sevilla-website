@@ -179,7 +179,6 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 1.6rem;
   min-width: 0;
   padding: 2.25rem clamp(1.5rem, 3vw, 2.75rem);
 }
@@ -207,19 +206,62 @@
   font-weight: 700;
   color: var(--esn-dark-blue);
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: transform 0.15s ease-out, background-color 0.2s ease;
 }
 
-/* Se puede pulsar en cualquier parte de la entrada. */
-.esn-entrada .esn-entrada__boton::before {
+/* Lista de espera y «Quiero que me avisen»: en hueco, que no es comprar. */
+.esn-entrada .esn-entrada__boton--apuntarse {
+  background: var(--white);
+  box-shadow: inset 0 0 0 2px var(--esn-dark-blue);
+}
+
+.esn-entrada .esn-entrada__quedan {
+  margin: 0.7rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--esn-dark-blue);
+}
+
+.esn-entrada .esn-entrada__estado {
+  margin: 0.35rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: #475569;
+}
+
+.esn-entrada__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  margin-top: 1.4rem;
+}
+
+.esn-entrada .esn-entrada__mas {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* «Ver más» se puede pulsar en cualquier parte de la entrada; el botón queda
+   por encima. */
+.esn-entrada .esn-entrada__mas::before {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-.esn-entrada .esn-entrada__boton::after {
-  content: '→';
-  transition: transform 0.2s ease;
+.esn-entrada .esn-entrada__boton {
+  position: relative;
+  z-index: 1;
 }
 
 .esn-entrada__talon {
@@ -250,7 +292,8 @@
 }
 
 .esn-destacado__flecha:focus-visible,
-.esn-entrada .esn-entrada__boton:focus-visible {
+.esn-entrada .esn-entrada__boton:focus-visible,
+.esn-entrada .esn-entrada__mas:focus-visible {
   outline: 3px solid var(--esn-dark-blue);
   outline-offset: 3px;
 }
@@ -261,13 +304,22 @@
     color: var(--white);
   }
 
-  .esn-entrada__papel:hover .esn-entrada__boton {
+  .esn-entrada .esn-entrada__boton:hover {
     background: #ffa31a;
   }
 
-  .esn-entrada__papel:hover .esn-entrada__boton::after {
-    transform: translateX(3px);
+  .esn-entrada .esn-entrada__boton--apuntarse:hover {
+    background: var(--esn-dark-blue);
+    color: var(--white);
   }
+
+  .esn-entrada .esn-entrada__mas:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+.esn-entrada .esn-entrada__boton:active {
+  transform: scale(0.97);
 }
 
 /* ---------- Móvil: la entrada de pie, con el talón abajo ---------- */
@@ -307,8 +359,11 @@
       radial-gradient(circle 13px at 100% calc(100% - var(--talon)), transparent 97%, #000) right / 51% 100% no-repeat;
   }
 
+  .esn-entrada__acciones {
+    margin-top: 1.1rem;
+  }
+
   .esn-entrada__datos {
-    gap: 1.1rem;
     padding: 1.5rem 1.35rem 1.75rem;
   }
 
@@ -359,8 +414,7 @@
 
   .esn-entrada,
   .esn-destacado__flecha,
-  .esn-entrada .esn-entrada__boton,
-  .esn-entrada .esn-entrada__boton::after {
+  .esn-entrada .esn-entrada__boton {
     transition: none;
   }
 }

@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Pack ESNcard de la portada (su texto se edita en el bloque) y, debajo, unos
+ * cuantos descuentos: los de _esn_redesign_descuentos_portada()
+ * (esn_redesign.theme). El estilo de los descuentos está en css/ahorro.css.
+ */
+#}
+<div{{ attributes.addClass('block') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  <div{{ content_attributes.addClass('content') }}>
+    {{ content }}
+    {% if descuentos %}
+      <section class="esn-ahorro" aria-labelledby="esn-ahorro-titulo">
+        <div class="esn-ahorro__cabecera">
+          <h2 class="esn-ahorro__titulo" id="esn-ahorro-titulo">Lo que te ahorras con la ESNcard</h2>
+          <a class="esn-ahorro__boton" href="{{ url_descuentos }}">Ver todos los descuentos</a>
+        </div>
+        <ul class="esn-ahorro__lista">
+          {% for descuento in descuentos %}
+            <li class="esn-ahorro__cupon">
+              {% if descuento.signo %}
+                <span class="esn-ahorro__cifra">{{ descuento.cifra }}<small>&nbsp;{{ descuento.signo }}</small></span>
+              {% else %}
+                <span class="esn-ahorro__cifra esn-ahorro__cifra--texto">{{ descuento.cifra }}</span>
+              {% endif %}
+              <a class="esn-ahorro__quien" href="{{ descuento.url }}">{{ descuento.nombre }}</a>
+              <span class="esn-ahorro__en">{{ descuento.en }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </div>
+</div>

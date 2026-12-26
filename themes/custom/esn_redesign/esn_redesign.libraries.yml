@@ -18,6 +18,7 @@ global-styling:
       css/tiktok.css: {}
       css/fondos.css: {}
       css/entrada.css: {}
+      css/ahorro.css: {}
       css/eventos.css: {}
       css/descuentos.css: {}
       css/locales.css: {}

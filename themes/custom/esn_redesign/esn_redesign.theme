@@ -39,6 +39,13 @@ function esn_redesign_preprocess_views_view(array &$variables) {
     _esn_redesign_pagina_causas($variables);
     return;
   }
+  if ($variables['view']->id() === 'frontpage') {
+    // La lista de contenidos que Drupal pone en la portada: sale vacía, con un
+    // «Página 1 ››» suelto. Todo lo de la portada son bloques.
+    $variables['rows'] = [];
+    $variables['pager'] = [];
+    return;
+  }
   if ($variables['view']->id() !== 'mapa') {
     return;
   }
@@ -145,6 +152,11 @@ function esn_redesign_preprocess_block(array &$variables) {
   // nombre interno del menú, «Supperfish (ESN)».
   if (($variables['plugin_id'] ?? '') === 'system_menu_block:supperfish') {
     $variables['label'] = $variables['configuration']['label'] = 'Menú principal';
+    return;
+  }
+
+  if (($variables['elements']['#id'] ?? '') === 'packesncard') {
+    _esn_redesign_descuentos_portada($variables);
     return;
   }
 
@@ -300,23 +312,46 @@ function _esn_redesign_pagina_descuentos(array &$variables) {
     if (!$con_casillas) {
       continue;
     }
-    $nids = \Drupal::entityQuery('node')
-      ->accessCheck(TRUE)
-      ->condition('type', $tipo)
-      ->condition('status', 1)
-      ->condition('field_descuento_destacado', 1)
-      ->exists('field_descuento_corto')
-      ->sort('title')
-      ->range(0, 3)
-      ->execute();
-    foreach (Node::loadMultiple($nids) as $nodo) {
-      $datos['ejemplos'][] = _esn_redesign_descuento($nodo);
-    }
+    $datos['ejemplos'] = _esn_redesign_descuentos_destacados($tipo, 3);
   }
   unset($datos);
 
   $variables['tipos'] = array_values($tipos);
   $variables['url_esncard'] = \Drupal\Core\Url::fromUri('internal:/esncard')->toString();
+}
+
+/**
+ * Descuentos de la portada, debajo del pack ESNcard
+ * (block--packesncard.html.twig): dos de cada tipo de los de la página de
+ * Descuentos, primero los de viajar.
+ */
+function _esn_redesign_descuentos_portada(array &$variables) {
+  $variables['descuentos'] = [];
+  if (!\Drupal::moduleHandler()->moduleExists('esn_descuentos')) {
+    return;
+  }
+  foreach (['partner_internacional', 'partner_nacional', 'partners'] as $tipo) {
+    $variables['#cache']['tags'][] = 'node_list:' . $tipo;
+    $variables['descuentos'] = array_merge($variables['descuentos'], _esn_redesign_descuentos_destacados($tipo, 2));
+  }
+  $variables['url_descuentos'] = \Drupal\Core\Url::fromUri('internal:/menu_descuentos')->toString();
+}
+
+/**
+ * Los descuentos de un tipo con la casilla «Destacar en la página de
+ * Descuentos» marcada, por orden alfabético.
+ */
+function _esn_redesign_descuentos_destacados($tipo, $cuantos) {
+  $nids = \Drupal::entityQuery('node')
+    ->accessCheck(TRUE)
+    ->condition('type', $tipo)
+    ->condition('status', 1)
+    ->condition('field_descuento_destacado', 1)
+    ->exists('field_descuento_corto')
+    ->sort('title')
+    ->range(0, $cuantos)
+    ->execute();
+  return array_map('_esn_redesign_descuento', array_values(Node::loadMultiple($nids)));
 }
 
 /**

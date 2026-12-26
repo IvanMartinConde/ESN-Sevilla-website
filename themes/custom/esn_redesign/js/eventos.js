@@ -2,7 +2,8 @@
  * @file
  * Página de Eventos (views-view--eventos-esn.html.twig): los días que quedan
  * para el próximo, las fotos de otros años, la lista de espera, los avisos y lo
- * que cambia con el día.
+ * que cambia con el día. En los próximos eventos de la portada
+ * (block--destacadodelmes.html.twig), los días, la lista de espera y los avisos.
  *
  * La página puede venir de la caché de Drupal de hace días: por eso lo que
  * depende de la fecha se ajusta aquí (cada entrada lleva en milisegundos cuándo
@@ -11,30 +12,12 @@
 (function () {
   'use strict';
   var pagina = document.querySelector('.esn-eventos');
-  if (!pagina) { return; }
+  var portada = document.querySelector('.esn-destacado');
+  if (!pagina && !portada) { return; }
 
   var DIA = 24 * 60 * 60 * 1000;
   var BASE = 'themes/custom/esn_redesign/images/viajes/galeria/';
   var ahora = Date.now();
-  var hueco = pagina.querySelector('.esn-eventos__proximo');
-
-  // Los pasados se quitan, y el primero que quede sube al hueco grande.
-  pagina.querySelectorAll('.esn-viaje').forEach(function (viaje) {
-    if (Number(viaje.dataset.fin) <= ahora) { viaje.remove(); }
-  });
-  var proximo = pagina.querySelector('.esn-viaje');
-  if (proximo && proximo.parentNode !== hueco) {
-    proximo.classList.add('esn-viaje--proximo');
-    hueco.appendChild(proximo);
-  }
-  pagina.querySelectorAll('.esn-eventos__mes').forEach(function (mes) {
-    if (!mes.querySelector('.esn-viaje')) { mes.remove(); }
-  });
-  if (!proximo) {
-    hueco.remove();
-    pagina.querySelector('.esn-eventos__vacio').hidden = false;
-    return;
-  }
 
   // Los días se cuentan por fechas de Sevilla, no por horas.
   function diaDeSevilla(ms) {
@@ -44,37 +27,85 @@
     return Date.UTC(p.year, p.month - 1, p.day);
   }
   var hoy = diaDeSevilla(ahora);
-  var quedan = proximo.querySelector('.esn-viaje__quedan');
-  if (quedan) {
-    var dias = Math.round((diaDeSevilla(Number(proximo.dataset.inicio)) - hoy) / DIA);
-    quedan.textContent = dias > 1 ? 'Quedan ' + dias + ' días' : dias === 1 ? '¡Es mañana!' : dias === 0 ? '¡Es hoy!' : 'Ya en marcha';
-    quedan.hidden = false;
+
+  function loQueQueda(inicio) {
+    var dias = Math.round((diaDeSevilla(Number(inicio)) - hoy) / DIA);
+    return dias > 1 ? 'Quedan ' + dias + ' días' : dias === 1 ? '¡Es mañana!' : dias === 0 ? '¡Es hoy!' : 'Ya en marcha';
   }
 
-  pagina.querySelectorAll('.esn-viaje').forEach(function (viaje) {
-    var estado = viaje.querySelector('.esn-viaje__estado--venta');
-    if (estado && diaDeSevilla(Number(viaje.dataset.inicio)) <= hoy) {
-      estado.remove(); // ya es el día
-    }
-    // La lista de espera y los avisos se cierran al salir el viaje.
-    var espera = viaje.querySelector('.esn-viaje__boton--apuntarse');
-    if (espera && diaDeSevilla(Number(viaje.dataset.inicio)) < hoy) { espera.remove(); }
-    // Si la foto no carga, se ve el azulejo de debajo.
-    var foto = viaje.querySelector('img');
-    if (foto) {
-      foto.addEventListener('error', function () { foto.remove(); });
-      if (foto.complete && foto.currentSrc && !foto.naturalWidth) { foto.remove(); }
-    }
-  });
+  // El día de la salida ya no hay «Entradas próximamente», y al día siguiente se
+  // cierran la lista de espera y los avisos.
+  function ponerAlDia(evento, clase) {
+    var dia = diaDeSevilla(Number(evento.dataset.inicio));
+    var estado = evento.querySelector(clase + '__estado--venta');
+    if (estado && dia <= hoy) { estado.remove(); }
+    var apuntarse = evento.querySelector(clase + '__boton--apuntarse');
+    if (apuntarse && dia < hoy) { apuntarse.remove(); }
+  }
 
-  // Las mismas galerías de la portada (js/viajes.js).
-  var abrirGaleria = null;
-  pagina.addEventListener('click', function (evento) {
-    var boton = evento.target.closest('.esn-viaje__fotos');
-    if (!boton || !window.esnCrearGaleria) { return; }
-    abrirGaleria = abrirGaleria || window.esnCrearGaleria(BASE);
-    abrirGaleria(boton.dataset.galeria, boton.dataset.nombre);
-  });
+  if (portada) {
+    portada.querySelectorAll('.esn-entrada').forEach(function (entrada) {
+      var quedan = entrada.querySelector('.esn-entrada__quedan');
+      if (quedan) {
+        quedan.textContent = loQueQueda(entrada.dataset.inicio);
+        quedan.hidden = false;
+      }
+      ponerAlDia(entrada, '.esn-entrada');
+    });
+  }
+
+  // Devuelve el próximo, o nada si no queda ninguno.
+  function ordenarPagina() {
+    var hueco = pagina.querySelector('.esn-eventos__proximo');
+    // Los pasados se quitan, y el primero que quede sube al hueco grande.
+    pagina.querySelectorAll('.esn-viaje').forEach(function (viaje) {
+      if (Number(viaje.dataset.fin) <= ahora) { viaje.remove(); }
+    });
+    var proximo = pagina.querySelector('.esn-viaje');
+    if (proximo && proximo.parentNode !== hueco) {
+      proximo.classList.add('esn-viaje--proximo');
+      hueco.appendChild(proximo);
+    }
+    pagina.querySelectorAll('.esn-eventos__mes').forEach(function (mes) {
+      if (!mes.querySelector('.esn-viaje')) { mes.remove(); }
+    });
+    if (!proximo) {
+      hueco.remove();
+      pagina.querySelector('.esn-eventos__vacio').hidden = false;
+      return null;
+    }
+
+    var quedan = proximo.querySelector('.esn-viaje__quedan');
+    if (quedan) {
+      quedan.textContent = loQueQueda(proximo.dataset.inicio);
+      quedan.hidden = false;
+    }
+
+    pagina.querySelectorAll('.esn-viaje').forEach(function (viaje) {
+      ponerAlDia(viaje, '.esn-viaje');
+      // Si la foto no carga, se ve el azulejo de debajo.
+      var foto = viaje.querySelector('img');
+      if (foto) {
+        foto.addEventListener('error', function () { foto.remove(); });
+        if (foto.complete && foto.currentSrc && !foto.naturalWidth) { foto.remove(); }
+      }
+    });
+    return proximo;
+  }
+
+  var proximo = pagina && ordenarPagina();
+  if (pagina && !proximo) { return; }
+
+  if (pagina) {
+    // Las mismas galerías de la portada (js/viajes.js).
+    var abrirGaleria = null;
+    pagina.addEventListener('click', function (evento) {
+      var boton = evento.target.closest('.esn-viaje__fotos');
+      if (!boton || !window.esnCrearGaleria) { return; }
+      abrirGaleria = abrirGaleria || window.esnCrearGaleria(BASE);
+      abrirGaleria(boton.dataset.galeria, boton.dataset.nombre);
+    });
+  }
 
   // Lista de espera y «Quiero que me avisen»: son otras páginas (módulo
   // esn_viajes) que aquí se abren en una ventana. Si algo falla, el enlace lleva
@@ -195,8 +226,8 @@
     });
   }
 
-  pagina.addEventListener('click', function (evento) {
-    var enlace = evento.target.closest('.esn-viaje__boton--apuntarse');
+  (pagina || portada).addEventListener('click', function (evento) {
+    var enlace = evento.target.closest('.esn-viaje__boton--apuntarse, .esn-entrada__boton--apuntarse');
     if (!enlace || !window.HTMLDialogElement || evento.ctrlKey || evento.metaKey || evento.shiftKey) { return; }
     evento.preventDefault();
     if (!ventana) { crearVentana(); }
@@ -216,5 +247,5 @@
 
   // Desde la portada se llega a un evento concreto (#evento-123): si ha subido
   // al hueco grande, el navegador ya había saltado a otro sitio.
-  if (location.hash === '#' + proximo.id) { proximo.scrollIntoView(); }
+  if (proximo && location.hash === '#' + proximo.id) { proximo.scrollIntoView(); }
 })();

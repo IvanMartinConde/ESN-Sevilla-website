@@ -99,6 +99,18 @@ código. Los gestos de los objetos están en `js/custom.js` y el diseño en
 Las rutas de las imágenes y del botón son relativas: funcionan porque el
 bloque solo se muestra en la portada.
 
+### «Lo que te ahorras con la ESNcard»
+
+Los seis cupones de debajo del pack salen solos: dos descuentos internacionales,
+dos nacionales y dos locales, de los que tienen marcada la casilla «Destacar en la
+página de Descuentos» (los dos primeros de cada tipo por orden alfabético). Se
+cambian marcando o desmarcando esa casilla en cada descuento.
+
+Es solo código (`templates/block/block--packesncard.html.twig`, `css/ahorro.css` y
+`_esn_redesign_descuentos_portada()`). El bloque del pack tiene que llamarse
+`packesncard` (su nombre interno en Diseño de bloques); si se importa la base de
+datos local, ya va así.
+
 ## «Viaja con ESN Sevilla» (acordeón de viajes)
 
 Archivo: `bloques/viajes.html`
@@ -350,12 +362,16 @@ el módulo aparte y sigue en inglés.
 
 No hay que crear nada en Drupal: se despliega con el código
 (`templates/block/block--destacadodelmes.html.twig`, `esn_redesign.theme`,
-`css/entrada.css` y `js/custom.js`). Después de desplegar, **vaciar la caché**.
+`css/entrada.css`, `js/custom.js` y `js/eventos.js`). Después de desplegar, **vaciar la caché**.
 
 - El bloque «Destacado del mes» sigue en su sitio, pero ya no se usa su
   contenido: muestra solo los **eventos publicados que aún no han pasado**, del
-  más próximo al más lejano, cada uno como una entrada. Con varios salen unas
-  flechas para pasar de uno a otro.
+  más próximo al más lejano, cada uno como una entrada. **Siempre se ve el más
+  cercano**: no pasa solo; con varios salen unas flechas para ver los demás.
+- Lleva los días que quedan y el botón que toque: «Comprar entrada», «Lista de
+  espera» o «Quiero que me avisen» (los dos últimos se abren en una ventana, sin
+  salir de la portada). Es lo mismo que en la página de Eventos y se cambia
+  igual, en cada evento.
 - Cada entrada usa del evento: el **título**, la **fecha** y la **Imagen de
   fondo**. Lleva a ese mismo evento en la página Eventos.
 - Un evento deja de salir al día siguiente de su fecha. Si no queda ninguno, el
