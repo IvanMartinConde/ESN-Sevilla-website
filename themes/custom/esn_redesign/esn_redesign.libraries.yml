@@ -27,6 +27,8 @@ global-styling:
       css/nubes.css: {}
       css/tarjeta.css: {}
       css/quienes.css: {}
+      css/que-es-esn.css: {}
+      css/causas.css: {}
       css/barra.css: {}
 
   js:
@@ -41,6 +43,7 @@ global-styling:
     js/cursor.js: {}
     js/tarjeta.js: {}
     js/quienes.js: {}
+    js/causas.js: {}
     js/eventos.js: {}
     js/locales.js: {}
 

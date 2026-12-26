@@ -623,6 +623,36 @@ La letra, `fonts/esn-arcade.woff`, está dibujada para esta página: solo tiene
 mayúsculas, números, tildes y signos. Para que se vea nítida, los tamaños van de
 8 en 8 px. Estilo: `css/quienes.css`.
 
+## ESN (`/esn`)
+
+Archivo: `bloques/pagina-esn.html`. Es el cuerpo de la página «¿Qué es ESN?».
+
+**En producción** (si se importa la base de datos local, ya va hecho): subir el
+código, pegar ese archivo en el cuerpo de la página (*Full HTML*, *Código fuente*)
+y vaciar la caché.
+
+Las cifras, los principios, la visión y los valores se cambian en ese texto. Los
+dibujos los pone `css/que-es-esn.css` por orden: tienen que ser 8 principios (uno
+por brazo de la estrella) y 7 valores (uno por farolillo).
+
+## Causas (`/causas`)
+
+Sale de los contenidos de tipo «Causas», uno por azulejo: el nombre es su campo
+Título, y el texto y la foto, su cuerpo (la foto es la primera imagen). Se editan
+desde Drupal, sin tocar código. Los dibujos de los azulejos están en
+`images/causas/`, con el nombre de la causa; si se añade una causa sin dibujo, usa
+su campo Imagen. Los colores van por nombre en `css/causas.css`.
+
+Plantilla: `templates/views/views-view--causas.html.twig`. Al pulsar un azulejo,
+`js/causas.js` enseña su texto y pone la causa en la dirección
+(`/causas#cultura`), así que se puede enlazar.
+
+**En producción** (si se importa la base de datos local, ya va hecho): en
+Configuración → Redirecciones de URL, mandar `node/125` a `node/130`, las páginas
+antiguas de cada causa, a `causas#cultura`, `causas#educacion-y-juventud`,
+`causas#salud-y-bienestar`, `causas#inclusion-social`,
+`causas#empleabilidad-y-habilidades` y `causas#sostenibilidad`, en ese orden.
+
 ## Enlace «Pasar al contenido principal»
 
 Se despliega con el código; después, **vaciar la caché**. Sale al pulsar el

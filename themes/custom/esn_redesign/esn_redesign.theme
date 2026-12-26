@@ -5,6 +5,8 @@
  * Funciones del tema ESN Sevilla Redesign.
  */
 
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Render\Markup;
 use Drupal\node\Entity\Node;
 
 /**
@@ -31,6 +33,10 @@ function esn_redesign_preprocess_views_view(array &$variables) {
   }
   if ($variables['view']->id() === 'partners_internacionales') {
     _esn_redesign_descuentos_internacionales($variables);
+    return;
+  }
+  if ($variables['view']->id() === 'causas') {
+    _esn_redesign_pagina_causas($variables);
     return;
   }
   if ($variables['view']->id() !== 'mapa') {
@@ -162,6 +168,51 @@ function esn_redesign_preprocess_block(array &$variables) {
   // por eso el JS también quita los eventos ya pasados.
   $variables['#cache']['tags'][] = 'node_list';
   $variables['#cache']['max-age'] = max(60, (clone $hoy)->modify('+1 day')->getTimestamp() - time());
+}
+
+/**
+ * Página de Causas (/causas): cada contenido de tipo «Causas», con su nombre, su
+ * foto (la primera imagen del texto) y su texto. El dibujo del azulejo es el de
+ * images/causas/ que se llame como la causa; si no hay, su campo Imagen.
+ */
+function _esn_redesign_pagina_causas(array &$variables) {
+  $carpeta = \Drupal::service('extension.list.theme')->getPath('esn_redesign') . '/images/causas/';
+  $causas = [];
+  foreach ($variables['view']->result as $fila) {
+    $nodo = $fila->_entity;
+    $nombre = trim((string) $nodo->get('field_titulopagina')->value) ?: $nodo->label();
+    $ancla = Html::getClass(\Drupal::transliteration()->transliterate($nombre, 'es'));
+
+    $documento = Html::load((string) $nodo->get('body')->processed);
+    $foto = '';
+    foreach (iterator_to_array($documento->getElementsByTagName('img')) as $imagen) {
+      $foto = $foto ?: $imagen->getAttribute('src');
+      $imagen->parentNode->removeChild($imagen);
+    }
+    // Fuera los párrafos que se quedan vacíos y los estilos escritos a mano.
+    foreach (['p', 'div'] as $etiqueta) {
+      foreach (iterator_to_array($documento->getElementsByTagName($etiqueta)) as $elemento) {
+        if (trim($elemento->textContent, " \t\n\r\0\x0B\xC2\xA0") === '') {
+          $elemento->parentNode->removeChild($elemento);
+        }
+      }
+    }
+    foreach (iterator_to_array($documento->getElementsByTagName('*')) as $elemento) {
+      $elemento->removeAttribute('style');
+    }
+
+    $imagen = $nodo->get('field_image')->entity;
+    $causas[] = [
+      'nombre' => $nombre,
+      'ancla' => $ancla,
+      'foto' => $foto,
+      'texto' => Markup::create(Html::serialize($documento)),
+      'dibujo' => file_exists(DRUPAL_ROOT . '/' . $carpeta . $ancla . '.webp') ? base_path() . $carpeta . $ancla . '.webp' : '',
+      'icono' => $imagen ? $imagen->createFileUrl() : '',
+    ];
+  }
+  $variables['causas'] = $causas;
+  $variables['#cache']['tags'][] = 'node_list:causas';
 }
 
 /**

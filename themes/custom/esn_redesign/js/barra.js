@@ -21,6 +21,8 @@
     var piezas = video ? video.querySelectorAll('.esn-video__textos, .esn-video__mandos') : [];
     var atardecer = document.querySelector('.path-frontpage .esn-tiktok');
     var oscuras = Array.prototype.filter.call(document.querySelectorAll(CANDIDATAS), esOscura);
+    // Los valores de la página ESN: empiezan al atardecer y enseguida es de noche.
+    var noche = document.querySelector('.esn-que__valores');
     var pendiente = false;
 
     // Su primer color opaco (de un degradado, el de arriba) es oscuro.
@@ -77,7 +79,8 @@
       }
       if (!sobreVideo) {
         oscura = oscuras.some(debajo) ||
-          !!atardecer && debajo(atardecer) && atardecer.getBoundingClientRect().bottom - y < 170;
+          !!atardecer && debajo(atardecer) && atardecer.getBoundingClientRect().bottom - y < 170 ||
+          !!noche && debajo(noche) && y - noche.getBoundingClientRect().top > 110;
       }
       barra.classList.toggle('is-oscura', oscura);
       barra.classList.toggle('is-clara', !sobreVideo && !oscura);

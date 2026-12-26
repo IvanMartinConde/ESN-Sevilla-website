@@ -1,0 +1,534 @@
+/* ===================================================
+   QUÉ ES ESN (/esn)
+   El cielo de la portada, de la mañana a la noche: la avioneta de Silvio, el
+   puente de Triana, la Plaza de España y los farolillos de la Feria.
+   El contenido es el cuerpo de la página (bloques/pagina-esn.html). Aquí se
+   añaden los dibujos: images/cielo/ (los de la portada) e images/esn/.
+   =================================================== */
+
+/* De lado a lado: el tema base deja márgenes alrededor del contenido. */
+body:has(.esn-que) :is(#main-wrapper, #main, #content, #content > .section, .region-content, #block-esn-redesign-content),
+body:has(.esn-que) #block-esn-redesign-content :is(.content, .node, .node__content, .field--name-body) {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: inherit;
+}
+
+body:has(.esn-que) .field--name-field-titulopagina {
+  display: none;
+}
+
+.esn-que {
+  --lado: max(7.5%, (100% - 1160px) / 2);
+  font-family: var(--font-base);
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.esn-que :is(h1, h2, p, ul, li, dl, dt, dd) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+}
+
+.esn-que ul {
+  list-style: none;
+}
+
+.esn-que h1 {
+  font: 900 clamp(2.1rem, 4.6vw, 3.8rem)/1.05 var(--font-base);
+  letter-spacing: -0.03em;
+  color: var(--esn-dark-blue);
+}
+
+.esn-que h2 {
+  font: 900 2.3rem/1.1 var(--font-base);
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.esn-que > section {
+  position: relative;
+  padding-right: var(--lado);
+  padding-left: var(--lado);
+}
+
+/* Cada franja sube un píxel: sin rendijas claras entre un color y el siguiente. */
+.esn-que > section + section {
+  margin-top: -1px;
+}
+
+/* ---------- Mañana: qué es y sus tres niveles ---------- */
+.esn-que__cielo {
+  padding-top: 4.2rem;
+  padding-bottom: 245px;
+  background:
+    url('../images/cielo/triana.svg') center bottom -1px / 1920px auto repeat-x,
+    url('../images/cielo/nubes.svg') calc(50% + 330px) 10px / 1920px auto repeat-x,
+    linear-gradient(#ffe6d2, #f3eef0 34%, #c2e6fa 66%, #e6f4fb);
+}
+
+.esn-que__cabecera {
+  position: relative;
+  margin-bottom: 3.4rem;
+}
+
+.esn-que__cabecera p {
+  max-width: 44ch;
+  margin-top: 0.6rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.esn-que__cabecera .esn-que__entradilla {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+}
+
+/* La avioneta (vuela dentro de su SVG) y la estela que deja desde el texto. */
+.esn-que__cabecera::before,
+.esn-que__cabecera::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.esn-que__cabecera::before {
+  top: 66px;
+  right: 265px;
+  width: min(390px, 100% - 265px - 34rem);
+  aspect-ratio: 390 / 200;
+  background: url('../images/esn/estela.svg') center / contain no-repeat;
+}
+
+.esn-que__cabecera::after {
+  top: 6px;
+  right: -10px;
+  width: 270px;
+  aspect-ratio: 340 / 178;
+  background: url('../images/cielo/avioneta.svg') center / contain no-repeat;
+}
+
+.esn-que__niveles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.esn-que__niveles li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.7rem 1.8rem 1.4rem;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(46, 49, 146, 0.14);
+}
+
+.esn-que__niveles h2 {
+  font-size: 1.75rem;
+  color: var(--esn-dark-blue);
+}
+
+.esn-que__niveles dl {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.esn-que__niveles dl div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid #dde3f1;
+}
+
+.esn-que__niveles dd {
+  order: -1; /* la cifra delante de lo que cuenta */
+  font: 400 2.3rem/1.1 'kelson', var(--font-base);
+  color: var(--esn-dark-blue);
+}
+
+.esn-que__niveles dt {
+  font-size: 1.02rem;
+  font-weight: 400;
+  color: #334155;
+}
+
+.esn-que__niveles p {
+  margin: 0.8rem 0 0.4rem;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.esn-que__niveles a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  border: 0;
+  font-weight: 700;
+  color: var(--esn-dark-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.esn-que a:hover {
+  color: var(--esn-cyan-dark);
+}
+
+.esn-que a:focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Siesta: los ocho principios, uno por brazo de la estrella ---------- */
+.esn-que__principios {
+  padding-top: 3.6rem;
+  padding-bottom: 3rem;
+  background: linear-gradient(#e6f4fb, #fff0d8 30%, #ffdcae);
+}
+
+.esn-que__principios ul {
+  --u: 3.6px; /* tamaño de la estrella: un brazo mide 15 x 40 y acaba a 50 del centro */
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px minmax(0, 1fr);
+  grid-template-rows: repeat(4, 130px);
+  grid-auto-flow: column;
+  margin-top: 0.2rem;
+}
+
+/* Los hilos de puntos que van de cada brazo a su texto. */
+.esn-que__principios ul::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../images/esn/hilos.svg') center / 460px 520px no-repeat;
+  pointer-events: none;
+}
+
+.esn-que__principios li {
+  align-self: center;
+  grid-column: 1;
+  padding-right: 1rem;
+  font-size: 1.13rem;
+  line-height: 1.42;
+  color: #33261a;
+  text-align: right;
+  text-wrap: balance;
+}
+
+.esn-que__principios li:nth-child(n + 5) {
+  grid-column: 3;
+  padding: 0 0 0 1rem;
+  text-align: left;
+}
+
+.esn-que :is(.esn-que__principios, .esn-que__vision) strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.esn-que__principios li:nth-child(1) { --giro: -22.5deg; --color: #28abe3; }
+.esn-que__principios li:nth-child(2) { --giro: -67.5deg; --color: #e32185; }
+.esn-que__principios li:nth-child(3) { --giro: -112.5deg; --color: #ef7b24; }
+.esn-que__principios li:nth-child(4) { --giro: -157.5deg; --color: #28abe3; }
+.esn-que__principios li:nth-child(5) { --giro: 22.5deg; --color: #7dbb48; }
+.esn-que__principios li:nth-child(6) { --giro: 67.5deg; --color: #e32185; }
+.esn-que__principios li:nth-child(7) { --giro: 112.5deg; --color: #ef7b24; }
+.esn-que__principios li:nth-child(8) { --giro: 157.5deg; --color: #7dbb48; }
+
+.esn-que__principios li::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--centro, 50%) - 50 * var(--u));
+  left: calc(50% - 7.5 * var(--u));
+  width: calc(15 * var(--u));
+  height: calc(40 * var(--u));
+  background: var(--color);
+  -webkit-mask: url('../images/esn/brazo.svg') center / 100% 100% no-repeat;
+  mask: url('../images/esn/brazo.svg') center / 100% 100% no-repeat;
+  transform: rotate(var(--giro));
+  transform-origin: 50% calc(50 * var(--u));
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease;
+}
+
+/* Al pasar por un principio (o por su brazo) se destaca el suyo. */
+@media (hover: hover) and (pointer: fine) {
+  .esn-que__principios ul:has(li:hover) li:not(:hover)::before {
+    opacity: 0.3;
+  }
+
+  .esn-que__principios li:hover::before {
+    transform: rotate(var(--giro)) translateY(-8px);
+  }
+}
+
+/* ---------- Tarde: la visión, bajo la Plaza de España ---------- */
+.esn-que__vision {
+  padding-top: 350px;
+  padding-bottom: 4.5rem;
+  background:
+    url('../images/cielo/plaza.svg') center 20px / 1920px auto repeat-x,
+    linear-gradient(#ffdcae, #ffbf9b 60%, #f79f97);
+}
+
+.esn-que__vision p {
+  margin-top: 0.9rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.95rem);
+  line-height: 1.42;
+  color: #2b1f33;
+  text-wrap: pretty;
+}
+
+.esn-que .esn-que__vision strong {
+  color: var(--esn-dark-blue);
+}
+
+/* ---------- Noche: los valores, en farolillos de la Feria ---------- */
+.esn-que__valores {
+  padding-top: 4rem;
+  padding-bottom: 4.5rem;
+  background:
+    url('../images/cielo/noche.svg') center top / 1920px auto no-repeat,
+    linear-gradient(#f79f97, #5a4292 170px, #2e3192 70%, #1d1f5e);
+}
+
+.esn-que__valores h2 {
+  color: #fff;
+}
+
+.esn-que__valores ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: 0.6rem;
+}
+
+.esn-que__valores ul::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 70px;
+  background: url('../images/esn/cable.svg') center / 100% 100% no-repeat;
+}
+
+/* --cae: a qué altura del cable cuelga cada uno. */
+.esn-que__valores li {
+  position: relative;
+  padding: var(--cae) 0.5rem 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: #fff;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.esn-que__valores li::before {
+  content: '';
+  display: block;
+  width: 140px;
+  height: 134px;
+  margin: 0 calc(50% - 70px) 0.7rem;
+  background: var(--farolillo) center / contain no-repeat;
+  transform-origin: 50% 0;
+  animation: esn-farolillo 5s ease-in-out infinite alternate;
+}
+
+.esn-que__valores li:nth-child(1) { --cae: 19px; --farolillo: url('../images/esn/farolillo-rojo.svg'); }
+.esn-que__valores li:nth-child(2) { --cae: 42px; --farolillo: url('../images/esn/farolillo-verde-blanco.svg'); }
+.esn-que__valores li:nth-child(3) { --cae: 55px; --farolillo: url('../images/esn/farolillo-albero.svg'); }
+.esn-que__valores li:nth-child(4) { --cae: 60px; --farolillo: url('../images/esn/farolillo-azul.svg'); }
+.esn-que__valores li:nth-child(5) { --cae: 55px; --farolillo: url('../images/esn/farolillo-rosa-blanco.svg'); }
+.esn-que__valores li:nth-child(6) { --cae: 42px; --farolillo: url('../images/esn/farolillo-verde.svg'); }
+.esn-que__valores li:nth-child(7) { --cae: 19px; --farolillo: url('../images/esn/farolillo-rojo-albero.svg'); }
+
+/* Se mecen poco y sin ir todos a la vez. */
+.esn-que__valores li:nth-child(3n + 2)::before {
+  animation-duration: 6.2s;
+  animation-delay: -2.4s;
+}
+
+.esn-que__valores li:nth-child(3n)::before {
+  animation-duration: 5.6s;
+  animation-delay: -4.1s;
+}
+
+@keyframes esn-farolillo {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* ---------- Tableta ---------- */
+@media (max-width: 1080px) {
+  .esn-que__cabecera::before {
+    display: none;
+  }
+
+  .esn-que__cabecera::after {
+    top: -10px;
+    width: 220px;
+  }
+
+  .esn-que__niveles {
+    gap: 1rem;
+  }
+
+  .esn-que__niveles li {
+    padding: 1.4rem 1.3rem 1rem;
+  }
+
+  /* La estrella arriba y los principios debajo, cada uno con su color. */
+  .esn-que__principios ul {
+    --u: 2.8px;
+    --centro: calc(52 * var(--u));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: 1.2rem 2.5rem;
+    padding-top: calc(112 * var(--u));
+  }
+
+  .esn-que__principios ul::before {
+    display: none;
+  }
+
+  .esn-que__principios li,
+  .esn-que__principios li:nth-child(n + 5) {
+    grid-column: auto;
+    align-self: start;
+    padding: 0 0 0 1rem;
+    border-left: 4px solid var(--color);
+    text-align: left;
+    text-wrap: wrap;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Dos farolillos por fila: cada mitad del cable va en uno. */
+  .esn-que__valores ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .esn-que__valores ul::before {
+    display: none;
+  }
+
+  .esn-que__valores li {
+    --cae: 28px !important;
+  }
+
+  .esn-que__valores li::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 42px;
+    background: url('../images/esn/cable.svg') left top / 200% 100% no-repeat;
+  }
+
+  .esn-que__valores li:nth-child(even)::after {
+    background-position-x: right;
+  }
+
+  .esn-que__valores li:last-child {
+    --cae: 34px !important;
+    grid-column: 1 / -1;
+  }
+
+  .esn-que__valores li:last-child::after {
+    background-size: 100% 100%;
+  }
+
+  .esn-que__valores ul {
+    isolation: isolate;
+  }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 700px) {
+  .esn-que h2 {
+    font-size: 1.9rem;
+  }
+
+  .esn-que__cielo {
+    padding-top: 2.4rem;
+    padding-bottom: 170px;
+    background-size: 1200px auto, 1400px auto, auto;
+  }
+
+  .esn-que__cabecera {
+    margin-bottom: 1.8rem;
+  }
+
+  .esn-que__cabecera .esn-que__entradilla {
+    font-size: 1.12rem;
+  }
+
+  .esn-que__cabecera::after {
+    position: static;
+    display: block;
+    width: 190px;
+    margin: 1.2rem 4% 0 auto;
+  }
+
+  .esn-que__niveles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .esn-que__principios {
+    padding-top: 2.4rem;
+  }
+
+  .esn-que__principios ul {
+    --u: 2.3px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 1rem;
+  }
+
+  .esn-que__vision {
+    padding-top: 215px;
+    padding-bottom: 3rem;
+    background-size: 1150px auto, auto;
+  }
+
+  .esn-que__valores {
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .esn-que__valores li {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esn-que__cabecera::after {
+    background-image: url('../images/cielo/avioneta-quieta.svg');
+  }
+
+  .esn-que__valores li::before {
+    animation: none;
+  }
+
+  .esn-que__principios li:hover::before {
+    transform: rotate(var(--giro));
+  }
+}

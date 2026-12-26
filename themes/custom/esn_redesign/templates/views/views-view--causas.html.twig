@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Página de Causas (/causas): un panel con un azulejo por causa y, debajo, la
+ * foto y el texto de cada una. Salen de los contenidos de tipo «Causas», así que
+ * se editan desde Drupal: _esn_redesign_pagina_causas() (esn_redesign.theme).
+ * El estilo está en css/causas.css.
+ */
+#}
+<div class="esn-causas">
+  <h1 class="esn-causas__titulo">Causas</h1>
+  <p class="esn-causas__entradilla">Los seis temas por los que trabaja ESN. Elige uno para leerlo.</p>
+
+  <div class="esn-causas__panel" aria-label="Causas">
+    {% for c in causas %}
+      <a class="esn-causas__azulejo es-{{ c.ancla }}" href="#{{ c.ancla }}">
+        {% if c.dibujo %}
+          <span class="esn-causas__icono" style="--icono: url('{{ c.dibujo }}')"></span>
+        {% elseif c.icono %}
+          <img src="{{ c.icono }}" alt="">
+        {% endif %}
+        <span>{{ c.nombre }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  {% for c in causas %}
+    <article class="esn-causas__causa es-{{ c.ancla }}" id="{{ c.ancla }}">
+      <h2>{{ c.nombre }}</h2>
+      {% if c.foto %}
+        <img class="esn-causas__foto" src="{{ c.foto }}" width="697" height="465" alt="" loading="lazy">
+      {% endif %}
+      <div class="esn-causas__texto">{{ c.texto }}</div>
+    </article>
+  {% endfor %}
+</div>
