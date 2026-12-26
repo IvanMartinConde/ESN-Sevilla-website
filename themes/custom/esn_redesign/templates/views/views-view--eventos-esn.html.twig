@@ -56,7 +56,10 @@
 <div{{ attributes.addClass('esn-eventos') }}>
   {{ title_prefix }}
   {{ title_suffix }}
-  <h1 class="esn-eventos__titulo">Próximos viajes y eventos</h1>
+  <div class="esn-eventos__cabecera">
+    <h1 class="esn-eventos__titulo">Próximos viajes y eventos</h1>
+    {% include '@esn_redesign/misc/autobus-silvio.html.twig' only %}
+  </div>
   {% if proximo %}
     <div class="esn-eventos__proximo">
       {{ _self.entrada(proximo, true) }}

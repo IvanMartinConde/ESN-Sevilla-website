@@ -402,6 +402,12 @@ Lo que se hace en Drupal con cada viaje:
 
 Los viajes pasados desaparecen solos al día siguiente.
 
+El autobús con Silvio que pasa junto al título está dibujado en
+`templates/misc/autobus-silvio.html.twig` y se mueve desde `css/eventos.css`
+(`--ciclo` es lo que tarda en volver a pasar). Lleva el nombre de LEMUS, la empresa
+de autobuses con la que colabora ESN Sevilla. Es solo código: no hay que tocar
+nada en Drupal.
+
 ### Lista de espera
 
 - El botón sale solo al marcar «Agotado» y se quita al desmarcarlo o cuando ya ha

@@ -21,6 +21,7 @@
 
 .esn-eventos {
   box-sizing: border-box;
+  overflow-x: clip; /* la carretera del autobús llega al borde; clip no rompe los meses fijos */
   padding: 4.5rem max(7.5%, (100% - 1160px) / 2) 5rem;
   background:
     url('../images/cielo/nubes.svg') center top 20px / var(--dibujo) repeat-x,
@@ -36,6 +37,230 @@
   color: var(--esn-dark-blue);
   text-align: left;
   text-wrap: balance;
+}
+
+/* ---------- El autobús de Silvio, al lado del título ----------
+   templates/misc/autobus-silvio.html.twig. Un ciclo de 13 s: llega, para junto
+   al título, arranca y sale por la derecha de la pantalla. Empieza ya parado.
+   Todo comparte --ciclo para que las ruedas giren solo cuando avanza. */
+.esn-eventos__cabecera {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  /* Hasta el borde de la pantalla: lo que mide el margen de .esn-eventos. */
+  margin-right: calc(-1 * max(8.8236%, (100vw - 1160px) / 2));
+}
+
+.esn-eventos__cabecera .esn-eventos__titulo {
+  flex: none;
+}
+
+.esn-bus {
+  --ciclo: 13s;
+  --bus: 200px;
+  position: relative;
+  flex: 1;
+  height: calc(var(--bus) * 0.56 + 3px);
+  margin-top: -3.6rem; /* asoma por encima del título sin bajar la página */
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 40px);
+  mask: linear-gradient(90deg, transparent, #000 40px);
+  pointer-events: none;
+}
+
+/* La carretera. */
+.esn-bus::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--esn-dark-blue);
+  opacity: 0.35;
+}
+
+.esn-bus__viaje {
+  position: absolute;
+  inset: 0 0 2px;
+}
+
+.esn-bus__dibujo {
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  width: var(--bus);
+  height: auto;
+  overflow: visible;
+}
+
+.esn-bus__humo {
+  opacity: 0;
+}
+
+.esn-bus__bufanda {
+  transform: rotate(-82deg) scaleX(0.68);
+  transform-origin: 143px 81px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .esn-bus__viaje {
+    animation: esn-bus-viaje var(--ciclo) -3s infinite;
+  }
+
+  .esn-bus__rueda {
+    animation: esn-bus-rueda var(--ciclo) -3s infinite;
+  }
+
+  .esn-bus__bufanda {
+    animation: esn-bus-bufanda var(--ciclo) -3s ease-in-out infinite;
+  }
+
+  .esn-bus__humo {
+    animation: esn-bus-humo var(--ciclo) -3s ease-out infinite;
+  }
+
+  .esn-bus__silvio {
+    transform-origin: 152px 88px;
+    animation: esn-bus-silvio 2.2s ease-in-out infinite alternate;
+  }
+
+  .esn-bus__caja {
+    animation: esn-bus-motor 0.45s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes esn-bus-viaje {
+  0% {
+    transform: translateX(calc(-1 * var(--bus) - var(--lado, 30px)));
+    animation-timing-function: cubic-bezier(0.22, 0.7, 0.35, 1);
+  }
+
+  20%,
+  40% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.75, 0.6);
+  }
+
+  64%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes esn-bus-rueda {
+  0% {
+    transform: rotate(-1080deg);
+    animation-timing-function: cubic-bezier(0.22, 0.7, 0.35, 1);
+  }
+
+  20%,
+  40% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.75, 0.6);
+  }
+
+  64%,
+  100% {
+    transform: rotate(2160deg);
+  }
+}
+
+/* Con el viento de la marcha vuela; parado, cuelga. */
+@keyframes esn-bus-bufanda {
+  0%,
+  12% {
+    transform: rotate(0deg);
+  }
+
+  21%,
+  41% {
+    transform: rotate(-82deg) scaleX(0.68);
+  }
+
+  48% {
+    transform: rotate(6deg);
+  }
+
+  52% {
+    transform: rotate(-5deg);
+  }
+
+  56% {
+    transform: rotate(6deg);
+  }
+
+  60%,
+  100% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes esn-bus-humo {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translate(8px, 4px);
+  }
+
+  42% {
+    opacity: 0.95;
+  }
+
+  52%,
+  100% {
+    opacity: 0;
+    transform: translate(-34px, -12px);
+  }
+}
+
+@keyframes esn-bus-silvio {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes esn-bus-motor {
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .esn-eventos__cabecera {
+    margin-right: -4.348%;
+  }
+
+  .esn-bus {
+    --bus: 160px;
+    margin-top: -2.5rem;
+  }
+}
+
+/* En el móvil no cabe al lado: pasa justo debajo del título. */
+@media (max-width: 768px) {
+  .esn-eventos__cabecera {
+    --lado: max(14px, (100vw - 440px) / 2);
+    display: block;
+    margin-inline: calc(-1 * var(--lado));
+  }
+
+  .esn-eventos__cabecera .esn-eventos__titulo {
+    padding-inline: var(--lado);
+  }
+
+  .esn-bus {
+    --bus: 150px;
+    margin: 0.4rem 0 0;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .esn-bus__dibujo {
+    left: var(--lado);
+  }
 }
 
 .esn-eventos .esn-eventos__vacio {
