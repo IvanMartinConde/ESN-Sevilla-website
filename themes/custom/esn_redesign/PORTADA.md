@@ -680,7 +680,9 @@ Entre la foto y la lista sale «Choose your fighter» (`choose-your.svg` y
 `fighter.svg`, letras dibujadas para esta página) con todas las caras alrededor de
 la tarjeta. Al pasar el ratón por una se ve en grande; al pulsarla, la página va a
 su fila; la casilla «?» elige al azar. La parrilla la monta el JavaScript con las
-personas de la lista: no hay que añadirlas en dos sitios. Lo que dura parado es
+personas de la lista: no hay que añadirlas en dos sitios. Tiene 50 casillas
+(49 personas y la «?»): si entra alguien más, hay que ampliar sus columnas en
+`css/quienes.css`. Lo que dura parado es
 `--pausa`, en `css/quienes.css`.
 
 La letra, `fonts/esn-arcade.woff`, está dibujada para esta página: solo tiene
