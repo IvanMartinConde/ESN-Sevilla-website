@@ -372,7 +372,7 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
 }
 
 /* La parrilla: todas las caras alrededor de la tarjeta mientras está el rótulo.
-   Son 5 filas de 10: 49 personas y la casilla «?». Con más, otra columna. */
+   Son 5 filas de 10: 50 personas. Con más, otra columna. */
 .esn-quienes__parrilla {
   --hueco: 6px;
   position: absolute;
@@ -401,6 +401,16 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
 
 .esn-quienes__casilla:nth-child(10n + 1) { grid-column: 1; }
 .esn-quienes__casilla:nth-child(10n + 6) { grid-column: 7; }
+
+/* La casilla «?», debajo a la derecha: ahí no pisa el rótulo. */
+.esn-quienes__casilla.esn-quienes__casilla:last-child {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  grid-column: auto;
+  width: 64px;
+  height: 64px;
+}
 
 .esn-quienes__casilla img {
   position: absolute;
@@ -532,6 +542,12 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
     grid-column: auto;
     font-size: 1rem;
   }
+
+  .esn-quienes__casilla.esn-quienes__casilla:last-child {
+    right: calc(-14px - var(--carta));
+    width: 44px;
+    height: 44px;
+  }
 }
 
 @media (max-width: 700px) {
@@ -579,6 +595,10 @@ body:has(.esn-quienes) .field--name-field-titulopagina {
     --hueco: 2px;
     --casilla: calc((var(--alto) - 4 * var(--hueco)) / 5 * 0.66);
     right: calc(var(--carta) + 10px);
+  }
+
+  .esn-quienes__casilla.esn-quienes__casilla:last-child {
+    right: calc(-10px - var(--carta));
   }
 
   .esn-quienes__casilla.is-elegida {
