@@ -760,3 +760,21 @@ Se despliega con el código; después, **vaciar la caché**. Sale al pulsar el
 tabulador al entrar en cualquier página. En la portada, la plantilla
 `templates/layout/page--front.html.twig` mete todos los bloques en el contenido
 principal; en las demás páginas se usa la de Bartik.
+
+## Google y redes
+
+- **Al compartir la web** (WhatsApp, Instagram, X) sale `images/compartir.jpg`
+  (1200 × 630). Para cambiarla, otra foto con ese nombre y tamaño. El título y la
+  descripción son los de cada página.
+- **Viajes para Google**: la página de Eventos lleva los datos de cada viaje
+  (`_esn_redesign_eventos_google()` en `esn_redesign.theme`). Un destino nuevo hay
+  que añadirlo a la lista `$lugares`; sin fecha cerrada no sale.
+- **Mapa del sitio**: `https://esnsevilla.org/sitemap.xml`, anunciado en
+  `robots.txt`. Se rehace solo con el cron.
+- **Una sola dirección**: `www.esnsevilla.org` lleva a `esnsevilla.org`
+  (`.htaccess`).
+- **Cron en producción**: la cuenta de Plesk no tiene permiso para tareas
+  programadas. Lo lanza Drupal con las visitas, cada hora como mucho. Los avisos de
+  entradas salen al guardar el viaje; el cron solo manda los que queden.
+- **Política de privacidad**: la parte de los formularios está en
+  `bloques/privacidad-formularios.html`.

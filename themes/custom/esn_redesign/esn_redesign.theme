@@ -662,6 +662,17 @@ function _esn_redesign_pagina_eventos(array &$variables) {
     }
   }
   $eventos = _esn_redesign_eventos_proximos($nodos);
+  if ($google = _esn_redesign_eventos_google($eventos)) {
+    $variables['#attached']['html_head'][] = [
+      [
+        '#tag' => 'script',
+        '#attributes' => ['type' => 'application/ld+json'],
+        '#value' => Markup::create(json_encode($google, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)),
+      ],
+      'esn_eventos_google',
+    ];
+    $variables['#cache']['contexts'][] = 'url.site';
+  }
   $variables['proximo'] = array_shift($eventos);
   $variables['meses'] = [];
   foreach ($eventos as $evento) {
@@ -747,6 +758,7 @@ function _esn_redesign_eventos_proximos(array $nodos) {
       'mes_titulo' => mb_strtoupper(mb_substr($mes_titulo, 0, 1)) . mb_substr($mes_titulo, 1),
       'clave_mes' => $dia->format('Y-m'),
       'fecha_iso' => $dia->format('Y-m-d'),
+      'fin_iso' => $vuelta->format('Y-m-d'),
       // Para el JS, porque la página puede venir de la caché: cuándo empieza y
       // el final del último día.
       'inicio' => $dia->getTimestamp() * 1000,
@@ -984,6 +996,128 @@ function esn_redesign_page_attachments_alter(array &$attachments) {
       ]],
     ], JSON_UNESCAPED_SLASHES));
   }
+
+  _esn_redesign_para_compartir($attachments);
+}
+
+/**
+ * Lo que enseñan Google, WhatsApp y las redes de cada página.
+ *
+ * El título, la descripción y la dirección son los del módulo Metatag; aquí se
+ * repiten con el nombre que leen las redes y se añade la foto
+ * (images/compartir.jpg, 1200 × 630). La página de Eventos es una vista y
+ * Metatag no le pone descripción.
+ */
+function _esn_redesign_para_compartir(array &$attachments) {
+  $puestas = [];
+  foreach ($attachments['#attached']['html_head'] ?? [] as $etiqueta) {
+    $atributos = $etiqueta[0]['#attributes'] ?? [];
+    $puestas[$etiqueta[1] ?? ''] = $atributos['content'] ?? $atributos['href'] ?? '';
+  }
+  $poner = function ($clave, $nombre, $texto, $atributo = 'property') use (&$attachments) {
+    if (trim((string) $texto) !== '') {
+      $attachments['#attached']['html_head'][] = [
+        ['#tag' => 'meta', '#attributes' => [$atributo => $nombre, 'content' => $texto]],
+        $clave,
+      ];
+    }
+  };
+
+  $sitio = \Drupal::config('system.site')->get('name');
+  $descripcion = $puestas['description'] ?? '';
+  if (\Drupal::routeMatch()->getParameter('view_id') === 'eventos_esn' && $descripcion === '') {
+    $descripcion = 'Los próximos viajes y eventos de ESN Sevilla para estudiantes Erasmus y de intercambio: fechas, fotos de otros años y entradas.';
+    $poner('description', 'description', $descripcion, 'name');
+  }
+  // La portada se llama «Pagina Principal» en Drupal: mejor el nombre de la web.
+  $titulo = \Drupal::service('path.matcher')->isFrontPage() ? $sitio : ($puestas['title'] ?? '');
+  if ($titulo === '') {
+    $ruta = \Drupal::routeMatch()->getRouteObject();
+    $titulo = $ruta ? \Drupal::service('title_resolver')->getTitle(\Drupal::request(), $ruta) : '';
+    $titulo = trim(strip_tags(is_array($titulo) ? (string) \Drupal::service('renderer')->renderPlain($titulo) : (string) $titulo)) ?: $sitio;
+  }
+
+  $poner('esn_og_tipo', 'og:type', 'website');
+  $poner('esn_og_sitio', 'og:site_name', $sitio);
+  $poner('esn_og_titulo', 'og:title', $titulo);
+  $poner('esn_og_descripcion', 'og:description', $descripcion);
+  $poner('esn_og_direccion', 'og:url', $puestas['canonical_url'] ?? '');
+  $poner('esn_og_foto', 'og:image', _esn_redesign_foto_compartir());
+  $poner('esn_og_foto_ancho', 'og:image:width', '1200');
+  $poner('esn_og_foto_alto', 'og:image:height', '630');
+  $poner('esn_og_foto_texto', 'og:image:alt', 'Voluntarios de ESN Sevilla');
+  $poner('esn_tarjeta_x', 'twitter:card', 'summary_large_image', 'name');
+  $attachments['#cache']['contexts'][] = 'url.site';
+}
+
+/**
+ * La dirección completa de la foto que sale al compartir la web.
+ */
+function _esn_redesign_foto_compartir() {
+  return \Drupal::service('file_url_generator')->generateAbsoluteString(\Drupal::service('extension.list.theme')->getPath('esn_redesign') . '/images/compartir.jpg');
+}
+
+/**
+ * Los viajes, contados para Google (schema.org/Event).
+ *
+ * Google pide fecha y lugar. Los que tienen la fecha por confirmar, o van a un
+ * sitio que no está en la lista, se quedan fuera: mejor nada que un dato
+ * inventado. Para un destino nuevo, añadirlo a $lugares.
+ *
+ * @param array $eventos
+ *   Lo que devuelve _esn_redesign_eventos_proximos().
+ */
+function _esn_redesign_eventos_google(array $eventos) {
+  // Lo que se busca en el título => ciudad, región y país.
+  $lugares = [
+    'Málaga' => ['Málaga', 'Andalucía', 'ES'],
+    'Córdoba' => ['Córdoba', 'Andalucía', 'ES'],
+    'Cádiz' => ['Cádiz', 'Andalucía', 'ES'],
+    'Granada' => ['Granada', 'Andalucía', 'ES'],
+    'Ronda' => ['Ronda', 'Andalucía', 'ES'],
+    'Tarifa' => ['Tarifa', 'Andalucía', 'ES'],
+    'Antequera' => ['Antequera', 'Andalucía', 'ES'],
+    'Jerez' => ['Jerez de la Frontera', 'Andalucía', 'ES'],
+    'Jérez' => ['Jerez de la Frontera', 'Andalucía', 'ES'],
+    'Mérida' => ['Mérida', 'Extremadura', 'ES'],
+    'Ibiza' => ['Ibiza', 'Islas Baleares', 'ES'],
+    'Lisboa' => ['Lisboa', 'Lisboa', 'PT'],
+  ];
+  $web = \Drupal::request()->getSchemeAndHttpHost();
+  $pagina = \Drupal\Core\Url::fromRoute('<current>', [], ['absolute' => TRUE])->toString();
+  $organiza = ['@type' => 'Organization', 'name' => 'ESN Sevilla', 'url' => \Drupal\Core\Url::fromRoute('<front>', [], ['absolute' => TRUE])->toString()];
+  $lista = [];
+  foreach ($eventos as $evento) {
+    $lugar = NULL;
+    foreach ($lugares as $nombre => $datos) {
+      if (mb_stripos($evento['titulo'], $nombre) !== FALSE) {
+        $lugar = $datos;
+        break;
+      }
+    }
+    if (!$lugar || $evento['por_confirmar'] !== '') {
+      continue;
+    }
+    $lista[] = array_filter([
+      '@context' => 'https://schema.org',
+      '@type' => 'Event',
+      'name' => $evento['titulo'],
+      'description' => 'Viaje de ESN Sevilla para estudiantes Erasmus y de intercambio.',
+      'startDate' => $evento['fecha_iso'],
+      'endDate' => $evento['varios_dias'] ? $evento['fin_iso'] : NULL,
+      'eventStatus' => 'https://schema.org/EventScheduled',
+      'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+      'location' => [
+        '@type' => 'Place',
+        'name' => $lugar[0],
+        'address' => ['@type' => 'PostalAddress', 'addressLocality' => $lugar[0], 'addressRegion' => $lugar[1], 'addressCountry' => $lugar[2]],
+      ],
+      'image' => $evento['imagen'] ? $web . $evento['imagen'] : _esn_redesign_foto_compartir(),
+      'url' => $pagina . '#evento-' . $evento['id'],
+      'organizer' => $organiza,
+    ]);
+  }
+  return $lista;
 }
 
 /**
