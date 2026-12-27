@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * La página «¿Quieres ser nuestro partner?» (/hazte-partner).
+ * El cupón se rellena con lo que se escribe (js/partner.js del tema).
+ */
+#}
+<div class="esn-partner__caja">
+  <div class="esn-partner__presentacion">
+    <h1 class="esn-locales__titulo">¿Quieres ser nuestro partner?</h1>
+    <p class="esn-partner__texto">Cuéntanos quién eres y qué se te ocurre. Acompañamos a los más de 2000 Erasmus que llegan a Sevilla cada año.</p>
+    <div class="esn-partner__cupon" aria-hidden="true">
+      <div class="esn-partner__cupon-texto">
+        <strong data-cupon-empresa>Tu empresa</strong>
+        <span>Partner de ESN Sevilla</span>
+      </div>
+      <div class="esn-partner__cupon-logo"><img src="{{ logo_esn }}" alt="" width="62"></div>
+    </div>
+    {% if form['#logos'] %}
+      <div class="esn-partner__ya">
+        <h2>Ya colaboran con nosotros</h2>
+        <ul>
+          {% for logo in form['#logos'] %}
+            <li><img src="{{ logo.src }}" alt="{{ logo.nombre }}" loading="lazy" decoding="async"></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="esn-partner__ficha{{ form['#enviada'] ? ' esn-partner__ficha--enviada' }}">
+    {% if form['#enviada'] %}
+      <h2 tabindex="-1" id="esn-partner-gracias">¡Muchas gracias!</h2>
+      <p>Hemos recibido tu propuesta. Pronto recibirás una respuesta en tu correo.</p>
+      <a class="esn-partner__volver" href="{{ path('<front>') }}">Volver al inicio</a>
+      <div hidden>{{ form }}</div>
+    {% else %}
+      {{ avisos }}
+      {{ form }}
+    {% endif %}
+  </div>
+</div>

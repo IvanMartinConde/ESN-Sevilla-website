@@ -32,6 +32,7 @@ global-styling:
       css/causas.css: {}
       css/barra.css: {}
       css/transiciones.css: {}
+      css/partner.css: {}
 
   js:
     js/custom.js: {}
@@ -48,6 +49,7 @@ global-styling:
     js/causas.js: {}
     js/eventos.js: {}
     js/locales.js: {}
+    js/partner.js: {}
 
 # CSS que antes estaba guardado en la base de datos con el módulo Asset Injector.
 # Se carga después de global-styling y en el mismo orden que antes,

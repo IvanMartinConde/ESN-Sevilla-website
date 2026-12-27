@@ -1,0 +1,5 @@
+esn_partners.lista:
+  title: 'Propuestas de partners'
+  description: 'Quién ha escrito desde «¿Quieres ser nuestro partner?».'
+  parent: system.admin_content
+  route_name: esn_partners.lista

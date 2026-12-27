@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * La tabla donde se guarda una copia de cada propuesta.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function esn_partners_schema() {
+  return [
+    'esn_partners_propuestas' => [
+      'description' => 'Propuestas de quien quiere ser partner.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'empresa' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE],
+        'contacto' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE],
+        'correo' => ['type' => 'varchar_ascii', 'length' => 254, 'not null' => TRUE],
+        'telefono' => ['type' => 'varchar', 'length' => 40, 'not null' => TRUE, 'default' => ''],
+        'web' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE, 'default' => ''],
+        'idea' => ['type' => 'text', 'size' => 'medium', 'not null' => TRUE],
+        'recibida' => ['type' => 'int', 'not null' => TRUE],
+        'enviada' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+        'intentos' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+    ],
+  ];
+}

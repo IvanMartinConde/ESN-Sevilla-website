@@ -1,0 +1,8 @@
+name: 'ESN Sevilla: partners'
+type: module
+description: 'La página «¿Quieres ser nuestro partner?»: el formulario, el correo a quien lleva las colaboraciones y la lista de propuestas.'
+package: 'ESN Sevilla'
+core_version_requirement: ^9.5 || ^10
+dependencies:
+  - drupal:image
+  - drupal:node

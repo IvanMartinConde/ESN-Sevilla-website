@@ -1,0 +1,359 @@
+/* ===================================================
+   ¿QUIERES SER NUESTRO PARTNER? (/hazte-partner)
+   La página y el formulario son del módulo esn_partners. El fondo y el título,
+   de los descuentos (css/locales.css). El cupón se rellena con js/partner.js.
+   =================================================== */
+/* El mismo cielo, pero a la medida de esta página, que es más corta. */
+.esn-locales.esn-partner {
+  background:
+    url('../images/cielo/nubes.svg') calc(50% + 330px) 10px / var(--dibujo) repeat-x,
+    linear-gradient(var(--cielo-amanecer), #f3eef0 24%, var(--cielo-manana) 50%, var(--cielo-mediodia) 72%, #fff);
+}
+
+.esn-partner__caja {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: 56px;
+  align-items: start;
+  margin: 0 var(--lado);
+}
+
+.esn-partner__presentacion {
+  position: sticky;
+  top: 124px;
+}
+
+.esn-partner .esn-partner__texto {
+  max-width: 30ch;
+  margin: 0.8rem 0 1.8rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+/* El cupón: dos papeles con la muesca en la línea de corte. */
+.esn-partner__cupon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  max-width: 370px;
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.14));
+  rotate: -2.5deg;
+}
+
+.esn-partner__cupon-texto,
+.esn-partner__cupon-logo {
+  background: var(--white);
+  -webkit-mask:
+    radial-gradient(circle 10px at var(--corte) 0, transparent 96%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 10px at var(--corte) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 10px at var(--corte) 0, transparent 96%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 10px at var(--corte) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
+}
+
+.esn-partner__cupon-texto {
+  --corte: 100%;
+  padding: 22px 20px;
+  border-radius: 18px 0 0 18px;
+}
+
+.esn-partner__cupon-texto strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font: 900 1.45rem/1.15 var(--font-base);
+  color: var(--esn-dark-blue);
+  overflow-wrap: anywhere;
+}
+
+.esn-partner__cupon-texto span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #475569;
+}
+
+.esn-partner__cupon-logo {
+  --corte: 0;
+  display: grid;
+  place-items: center;
+  border-left: 2px dashed #cbd5e1;
+  border-radius: 0 18px 18px 0;
+}
+
+.esn-partner__cupon-logo img {
+  width: 62px;
+  height: auto;
+}
+
+.esn-partner__ya {
+  margin-top: 44px;
+}
+
+.esn-partner .esn-partner__ya h2 {
+  margin: 0 0 0.9rem;
+  font: 800 1.15rem/1.3 var(--font-base);
+  color: #0f172a;
+}
+
+.esn-partner .esn-partner__ya ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 370px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.esn-partner .esn-partner__ya li {
+  display: grid;
+  place-items: center;
+  height: 88px;
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.esn-partner__ya img {
+  max-width: 74px;
+  max-height: 62px;
+  object-fit: contain;
+}
+
+/* ---------- El formulario ---------- */
+.esn-partner__ficha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 20px;
+  box-sizing: border-box;
+  padding: 34px 36px 32px;
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+}
+
+.esn-partner__ficha > :is(.form-item-empresa, .form-item-idea, .form-item-acepto, .form-actions, [data-drupal-messages], .messages, [role='alert']) {
+  grid-column: 1 / -1;
+}
+
+.esn-partner .form-item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.esn-partner label {
+  display: block;
+  position: static;
+  margin: 0;
+  padding: 0;
+  font: 700 1rem/1.4 var(--font-base);
+  text-transform: none;
+  letter-spacing: 0;
+  color: #0f172a;
+}
+
+/* Lo que no es obligatorio ya lo dice. */
+.esn-partner .form-required::after {
+  content: none;
+}
+
+.esn-partner label small {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #475569;
+}
+
+.esn-partner :is(.form-text, .form-email, .form-tel, .form-textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 48px;
+  margin: 0.4rem 0 0;
+  padding: 0 0.9rem;
+  border: 1.5px solid #6b7796;
+  border-radius: 12px;
+  background: var(--white);
+  font: 400 1.05rem/1.45 var(--font-base);
+  color: #0f172a;
+}
+
+.esn-partner .form-textarea {
+  display: block;
+  height: auto;
+  min-height: 150px;
+  padding: 0.7rem 0.9rem;
+  resize: vertical;
+}
+
+.esn-partner :is(.form-text, .form-email, .form-tel, .form-textarea, .form-checkbox):focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 1px;
+}
+
+.esn-partner :is(.form-text, .form-email, .form-tel, .form-textarea).error {
+  border-color: #b3261e;
+}
+
+.esn-partner .form-item-acepto {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+
+.esn-partner .form-checkbox {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--esn-dark-blue);
+}
+
+.esn-partner .form-item-acepto label {
+  font-weight: 400;
+  color: #334155;
+}
+
+.esn-partner .form-item-acepto a {
+  color: var(--esn-dark-blue);
+  text-decoration: underline;
+}
+
+.esn-partner .form-actions {
+  margin: 0;
+  padding: 0;
+}
+
+.esn-partner .form-actions .form-submit,
+.esn-partner .esn-partner__volver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 50px;
+  margin: 0 !important; /* el tema base le pone 10px a la derecha */
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--esn-orange);
+  box-shadow: none;
+  font: 700 1.05rem var(--font-base);
+  color: var(--esn-dark-blue);
+  text-decoration: none;
+  text-shadow: none;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease;
+}
+
+.esn-partner .form-submit[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.esn-partner :is(.form-submit, a):focus-visible {
+  outline: 3px solid var(--esn-dark-blue);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-partner :is(.form-submit, .esn-partner__volver):hover {
+    background: #ffa31a;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .esn-partner :is(.form-submit:not([aria-disabled='true']), .esn-partner__volver):active {
+    transform: scale(0.97);
+  }
+}
+
+/* Los errores salen en la ficha: el tema los repite arriba, y ahí sobran. */
+body:has(.esn-partner .messages) [data-drupal-messages]:not(.esn-partner *) {
+  display: none;
+}
+
+.esn-partner .messages__wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.esn-partner .messages {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  border: 0;
+  border-radius: 12px;
+  background: #fdecea;
+  box-shadow: none;
+  font: 400 1rem/1.5 var(--font-base);
+  color: #8c1d18;
+}
+
+.esn-partner .messages ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Enviada ---------- */
+.esn-partner__ficha--enviada {
+  display: block;
+  padding: 48px 44px;
+}
+
+.esn-partner .esn-partner__ficha--enviada h2 {
+  margin: 0;
+  font: 900 clamp(1.8rem, 3.4vw, 2.6rem)/1.1 var(--font-base);
+  letter-spacing: -0.02em;
+  color: var(--esn-dark-blue);
+  outline: 0;
+}
+
+.esn-partner .esn-partner__ficha--enviada p {
+  max-width: 34ch;
+  margin: 0.8rem 0 1.8rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+@media (max-width: 960px) {
+  .esn-partner__caja {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .esn-partner__presentacion {
+    position: static;
+  }
+
+  .esn-partner .esn-partner__texto {
+    max-width: 44ch;
+  }
+
+  .esn-partner__ya {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .esn-partner__caja {
+    margin: 0 12px;
+  }
+
+  .esn-partner__ficha {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .esn-partner .form-actions .form-submit {
+    width: 100%;
+  }
+}

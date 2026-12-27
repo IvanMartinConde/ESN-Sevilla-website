@@ -1,0 +1,113 @@
+<?php
+
+/**
+ * @file
+ * Quien quiere ser partner de ESN Sevilla escribe en /hazte-partner: su
+ * propuesta se guarda y sale sola por correo.
+ *
+ * El aspecto está en el tema (esn_redesign, css/partner.css y js/partner.js).
+ */
+
+use Drupal\Component\Utility\Html;
+
+/**
+ * A quién le llegan las propuestas.
+ */
+const ESN_PARTNERS_CORREO = 'partnership.manager@esnsevilla.org';
+
+/**
+ * Veces que se intenta mandar una propuesta antes de darla por imposible.
+ */
+const ESN_PARTNERS_INTENTOS = 3;
+
+/**
+ * Implements hook_theme().
+ */
+function esn_partners_theme() {
+  return [
+    'esn_partners_propuesta' => ['render element' => 'form'],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for esn_partners_propuesta.
+ */
+function esn_partners_preprocess_esn_partners_propuesta(array &$variables) {
+  $variables['logo_esn'] = theme_get_setting('logo.url');
+  $variables['avisos'] = ['#type' => 'status_messages'];
+}
+
+/**
+ * Manda una propuesta guardada y apunta si ha salido.
+ */
+function esn_partners_mandar($propuesta) {
+  try {
+    $mensaje = \Drupal::service('plugin.manager.mail')->mail('esn_partners', 'propuesta', ESN_PARTNERS_CORREO, 'es', [
+      'propuesta' => $propuesta,
+      // Si falla, quien escribe no ve un error: la propuesta ya está guardada.
+      '_error_message' => '',
+    ], $propuesta->correo);
+    $ha_salido = !empty($mensaje['result']);
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('esn_partners')->error('No se pudo mandar una propuesta de partner: @error', ['@error' => $e->getMessage()]);
+    $ha_salido = FALSE;
+  }
+  \Drupal::database()->update('esn_partners_propuestas')
+    ->fields(['enviada' => $ha_salido ? \Drupal::time()->getRequestTime() : 0])
+    ->expression('intentos', 'intentos + 1')
+    ->condition('id', $propuesta->id)
+    ->execute();
+  return $ha_salido;
+}
+
+/**
+ * Implements hook_mail().
+ *
+ * Solo texto: así llega igual con cualquier configuración de correo.
+ */
+function esn_partners_mail($key, &$message, $params) {
+  if ($key !== 'propuesta') {
+    return;
+  }
+  $p = $params['propuesta'];
+  $datos = [
+    'Empresa o proyecto' => $p->empresa,
+    'Persona de contacto' => $p->contacto,
+    'Correo' => $p->correo,
+    'Teléfono' => $p->telefono,
+    'Web o Instagram' => $p->web,
+  ];
+  $lineas = [];
+  foreach (array_filter($datos, 'strlen') as $que => $valor) {
+    $lineas[] = "$que: " . Html::escape($valor);
+  }
+  $message['subject'] = "Nueva propuesta de partner: $p->empresa";
+  // Drupal pasa el cuerpo de HTML a texto: sin escapar, se comería lo que vaya
+  // detrás de un «<».
+  $message['body'] = [
+    'Ha llegado una propuesta desde la página «¿Quieres ser nuestro partner?».',
+    implode("\n", $lineas),
+    "Su propuesta:\n" . Html::escape($p->idea),
+    'Para contestar a ' . Html::escape($p->contacto) . ', responde a este correo.',
+  ];
+}
+
+/**
+ * Implements hook_cron().
+ *
+ * Reintenta los correos que no salieron.
+ */
+function esn_partners_cron() {
+  $pendientes = \Drupal::database()->select('esn_partners_propuestas', 'p')
+    ->fields('p')
+    ->condition('enviada', 0)
+    ->condition('intentos', ESN_PARTNERS_INTENTOS, '<')
+    ->orderBy('id')
+    ->range(0, 20)
+    ->execute()
+    ->fetchAll();
+  foreach ($pendientes as $propuesta) {
+    esn_partners_mandar($propuesta);
+  }
+}

@@ -579,6 +579,28 @@ El texto se edita en Drupal, en el cuerpo del contenido: empieza por el título
 La copia de cada texto está en `bloques/descuentos/<número>-<nombre>.html`. Son
 datos, así que llegan a producción al importar la base de datos.
 
+## «¿Quieres ser nuestro partner?» (`/hazte-partner`)
+
+La página, el formulario y el correo son del módulo **«ESN Sevilla: partners»**
+(`modules/custom/esn_partners`); el aspecto, de `css/partner.css` y `js/partner.js`.
+Se entra por el menú, **Descuentos → Hazte partner**.
+
+- Cada propuesta sale por correo a la dirección de `ESN_PARTNERS_CORREO`, al
+  principio de `esn_partners.module`. Al responder, se escribe a la empresa.
+- Queda una copia en **Contenido → Propuestas de partners**, con el estado del
+  correo. Si no sale, lo reintenta el cron de Drupal (3 intentos en total). Las
+  copias no se borran solas: cada una tiene su enlace «Borrar».
+- La lista la ven los administradores. Para otro rol: **Usuarios → Permisos →
+  «Ver las propuestas de partners»**.
+- Los logotipos salen de los descuentos locales publicados; los seis primeros se
+  eligen en `Propuesta::LOGOS`.
+
+En producción: importando la base de datos local, el módulo y el enlace del menú ya
+van puestos. Si no, activar el módulo en **Ampliar** y añadir el enlace en el menú.
+En los dos casos hace falta la cuenta de correo de «Avisos por correo», y que la
+política de privacidad mencione estos datos: nombre, correo, teléfono y propuesta,
+para responderla. Después, mandar una propuesta de prueba.
+
 ## Página ESNcard (`/esncard`)
 
 Archivo: `bloques/pagina-esncard.html`. No es un bloque: es el cuerpo de la

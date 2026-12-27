@@ -1,0 +1,4 @@
+ver propuestas de partners:
+  title: 'Ver las propuestas de partners'
+  description: 'Nombres, correos y teléfonos de quien quiere colaborar. Solo para quien las gestione.'
+  restrict access: true

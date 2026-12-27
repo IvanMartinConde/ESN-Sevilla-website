@@ -1,0 +1,24 @@
+esn_partners.propuesta:
+  path: '/hazte-partner'
+  defaults:
+    _form: '\Drupal\esn_partners\Form\Propuesta'
+    _title: '¿Quieres ser nuestro partner?'
+  requirements:
+    _access: 'TRUE'
+
+esn_partners.lista:
+  path: '/admin/content/propuestas-de-partners'
+  defaults:
+    _controller: '\Drupal\esn_partners\Controller\Propuestas::lista'
+    _title: 'Propuestas de partners'
+  requirements:
+    _permission: 'ver propuestas de partners'
+
+esn_partners.borrar:
+  path: '/admin/content/propuestas-de-partners/{propuesta}/borrar'
+  defaults:
+    _form: '\Drupal\esn_partners\Form\Borrar'
+    _title: 'Borrar la propuesta'
+  requirements:
+    _permission: 'ver propuestas de partners'
+    propuesta: \d+
