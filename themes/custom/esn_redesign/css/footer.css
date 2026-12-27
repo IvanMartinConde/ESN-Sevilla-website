@@ -566,6 +566,11 @@
   transition: color 0.2s ease;
 }
 
+/* «Contáctanos», debajo y con el mismo formato. */
+.site-footer .esn-contactanos {
+  margin-top: 1.5rem;
+}
+
 .esn-red {
   display: grid;
   font-size: 1.5rem;

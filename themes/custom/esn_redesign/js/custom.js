@@ -583,4 +583,16 @@
   else {
     initAvisos();
   }
+
+  /**
+   * «Contáctanos» del pie: en el móvil, la web de Gmail pide iniciar sesión. Ahí
+   * se abre la aplicación de correo, también con la dirección puesta.
+   */
+  document.addEventListener('click', function (evento) {
+    var enlace = evento.target.closest && evento.target.closest('a[data-correo]');
+    if (enlace && window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+      enlace.href = 'mailto:' + enlace.dataset.correo;
+      enlace.removeAttribute('target');
+    }
+  });
 })();

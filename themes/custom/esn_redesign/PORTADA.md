@@ -295,6 +295,12 @@ textos legales. TikTok y WhatsApp no están entre las redes del módulo: los añ
 `esn_redesign_preprocess_social_media_links_platforms()`, donde están sus
 enlaces. Las demás se cambian en el bloque de redes sociales.
 
+«Contáctanos», debajo de «Síguenos», lo pone `_esn_redesign_contactanos()`
+(`esn_redesign.theme`), con su correo y sus enlaces. El de Gmail abre un correo
+nuevo a la junta; en el móvil, `js/custom.js` abre la aplicación de correo.
+Sustituye a la antigua página de Contacto, que está sin publicar y con su enlace
+del menú desactivado (en la base de datos); `/contact_list` lleva a este apartado.
+
 ## Silvio en la esquina (todas las páginas)
 
 Se aparta solo en el puente del pack, los vídeos, el mapa, los logos y el pie,
