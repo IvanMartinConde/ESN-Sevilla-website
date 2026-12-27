@@ -276,6 +276,11 @@ function esn_redesign_preprocess_node(array &$variables) {
   elseif (_esn_redesign_es_un_descuento($variables)) {
     _esn_redesign_pagina_descuento($variables);
   }
+  // «Silvio al vuelo»: su CSS y su JavaScript, solo en la página que lo lleva.
+  elseif ($variables['view_mode'] === 'full' && $variables['node']->hasField('body')
+    && strpos((string) $variables['node']->get('body')->value, 'class="esn-juego"') !== FALSE) {
+    $variables['#attached']['library'][] = 'esn_redesign/juego';
+  }
 }
 
 /**

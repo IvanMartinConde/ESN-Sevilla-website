@@ -1,0 +1,294 @@
+/* ===================================================
+   SILVIO AL VUELO (/silvio-al-vuelo)
+   El juego ocupa la pantalla entera, con la barra encima. Lo dibuja
+   js/juego.js en el lienzo; los textos van por encima, en la letra de puntos de
+   Quiénes somos (de 8 en 8 px, para que salga nítida). Solo se carga aquí.
+   =================================================== */
+
+/* De lado a lado y desde arriba: la barra va encima (css/barra.css). */
+body:has(.esn-juego) :is(#main-wrapper, #main, #content, #content > .section, .region-content, #block-esn-redesign-content),
+body:has(.esn-juego) #block-esn-redesign-content :is(.content, .node, .node__content, .field--name-body) {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body:has(.esn-juego) .field--name-field-titulopagina {
+  display: none;
+}
+
+:root body:has(.esn-juego) header#header.header {
+  position: fixed !important;
+  transition: opacity 0.2s ease-out, translate 0.25s ease-out, visibility 0s;
+}
+
+/* Mientras se juega, fuera: vuelve al chocar. */
+:root body:has(.esn-juego.is-jugando) header#header.header {
+  opacity: 0;
+  translate: 0 -100%;
+  visibility: hidden;
+  transition: opacity 0.2s ease-out, translate 0.25s ease-out, visibility 0s 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root body:has(.esn-juego.is-jugando) header#header.header {
+    translate: none;
+  }
+}
+
+.esn-juego {
+  --azul: #1d2a63;
+  --amarillo: #ffd21f;
+  --tinta: #1b0f12;
+  --barra: 88px; /* lo que ocupa la barra: lo mide js/juego.js */
+  --p: 4px; /* el grosor del borde de las letras: un «píxel» */
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+  background: linear-gradient(#3fa9dc, #a6dcf0 55%, #fbe3b4);
+  color: #fff;
+  font-family: 'ESN Arcade', ui-monospace, monospace;
+  text-transform: uppercase;
+  isolation: isolate;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Volando, el dedo solo vuela: ni baja la página ni amplía. */
+.esn-juego.is-jugando {
+  touch-action: none;
+}
+
+.esn-juego [hidden] {
+  display: none;
+}
+
+.esn-juego__lienzo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.esn-juego :is(.esn-juego__titulo, .esn-juego__puntos, .esn-juego__frase, .esn-juego__volar) {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 400;
+  text-align: center;
+  text-shadow:
+    var(--p) 0 var(--tinta), calc(-1 * var(--p)) 0 var(--tinta), 0 calc(-1 * var(--p)) var(--tinta),
+    var(--p) var(--p) var(--tinta), calc(-1 * var(--p)) var(--p) var(--tinta),
+    var(--p) calc(-1 * var(--p)) var(--tinta), calc(-1 * var(--p)) calc(-1 * var(--p)) var(--tinta),
+    0 calc(2 * var(--p)) var(--tinta), var(--p) calc(2 * var(--p)) var(--tinta), calc(-1 * var(--p)) calc(2 * var(--p)) var(--tinta);
+}
+
+.esn-juego__inicio {
+  position: absolute;
+  inset: 0;
+}
+
+.esn-juego .esn-juego__titulo {
+  position: absolute;
+  top: calc(var(--barra) + (100% - var(--barra)) * 0.2);
+  left: 0;
+  right: 0;
+  font-size: 96px;
+  line-height: 1.08;
+  color: var(--amarillo);
+  translate: 0 -50%;
+}
+
+.esn-juego__titulo span {
+  display: block;
+}
+
+.esn-juego .esn-juego__volar {
+  position: absolute;
+  top: calc(var(--barra) + (100% - var(--barra)) * 0.66);
+  left: 0;
+  right: 0;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1.25;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.esn-juego .esn-juego__puntos {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  font-size: 80px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.esn-juego__fin {
+  position: absolute;
+  top: calc(50% + var(--barra) / 3);
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+  padding: 0 16px;
+  translate: 0 -50%;
+}
+
+.esn-juego .esn-juego__frase {
+  max-width: 14em;
+  font-size: 56px;
+  line-height: 1.4; /* que la tilde de la Ñ no toque la línea de arriba */
+  color: var(--amarillo);
+  text-wrap: balance;
+}
+
+/* La música: debajo de la barra y, jugando, arriba del todo. */
+.esn-juego .esn-juego__sonido {
+  position: absolute;
+  top: calc(var(--barra) + 16px);
+  right: 16px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 4px solid var(--azul);
+  border-radius: 0;
+  background: #f6f1e2;
+  color: var(--azul);
+  cursor: pointer;
+}
+
+.esn-juego.is-jugando .esn-juego__sonido {
+  top: 16px;
+}
+
+.esn-juego__sonido[aria-pressed="true"] .esn-juego__sin-musica,
+.esn-juego__sonido[aria-pressed="false"] .esn-juego__con {
+  display: none;
+}
+
+/* El panel, como un azulejo. */
+.esn-juego .esn-juego__marcador {
+  box-sizing: border-box;
+  display: grid;
+  gap: 16px;
+  width: min(100%, 340px);
+  margin: 0;
+  padding: 24px 28px;
+  border: 4px solid var(--azul);
+  background: #f6f1e2;
+  box-shadow: inset 0 0 0 4px #f6f1e2, inset 0 0 0 8px #2b4fb3;
+  color: var(--azul);
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.esn-juego__marcador div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.esn-juego__marcador :is(dt, dd) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+.esn-juego__marcador dd {
+  color: #b23f12;
+}
+
+.esn-juego .esn-juego__otra {
+  min-height: 56px;
+  margin: 0;
+  padding: 12px 28px;
+  border: 4px solid var(--tinta);
+  border-radius: 0;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font: 400 24px/1.25 'ESN Arcade', ui-monospace, monospace;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.esn-juego .esn-juego__otra:active {
+  background: #f2b632;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .esn-juego .esn-juego__otra:hover {
+    background: #ffe36b;
+  }
+}
+
+.esn-juego :is(.esn-juego__otra, .esn-juego__volar, .esn-juego__sonido):focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+
+.esn-juego__sin {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--tinta);
+}
+
+@media (max-width: 1000px) {
+  .esn-juego .esn-juego__titulo { font-size: 72px; }
+}
+
+@media (max-width: 700px) {
+  .esn-juego { --p: 3px; }
+  .esn-juego .esn-juego__titulo { font-size: 48px; line-height: 1.16; }
+  .esn-juego .esn-juego__volar { font-size: 24px; line-height: 1.5; }
+  .esn-juego .esn-juego__puntos { font-size: 64px; }
+  .esn-juego .esn-juego__frase { font-size: 40px; }
+  .esn-juego__fin { gap: 28px; }
+}
+
+@media (max-width: 480px) {
+  .esn-juego .esn-juego__titulo { font-size: 40px; }
+}
+
+@media (max-width: 370px) {
+  .esn-juego { --p: 2px; }
+  .esn-juego .esn-juego__titulo { font-size: 32px; }
+  .esn-juego .esn-juego__volar { font-size: 16px; }
+  .esn-juego .esn-juego__frase { font-size: 32px; }
+}
+
+/* Móvil tumbado. */
+@media (max-height: 520px) {
+  .esn-juego { --p: 2px; min-height: 300px; }
+  .esn-juego .esn-juego__titulo { font-size: 40px; }
+  .esn-juego__titulo span { display: inline; }
+  .esn-juego .esn-juego__titulo { top: calc(var(--barra) + (100% - var(--barra)) * 0.13); }
+  .esn-juego .esn-juego__volar { top: calc(var(--barra) + (100% - var(--barra)) * 0.54); font-size: 16px; }
+  .esn-juego .esn-juego__puntos { font-size: 40px; }
+  .esn-juego .esn-juego__frase { font-size: 32px; max-width: none; }
+  .esn-juego__fin { top: calc(50% + var(--barra) / 2); gap: 10px; }
+  .esn-juego .esn-juego__marcador { display: flex; justify-content: space-between; width: min(100%, 400px); padding: 14px 20px; font-size: 16px; }
+  .esn-juego__marcador div { gap: 16px; }
+  .esn-juego .esn-juego__otra { min-height: 44px; padding: 6px 20px; font-size: 16px; }
+}

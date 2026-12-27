@@ -149,7 +149,7 @@
       puente.className = 'esn-puente';
       pack.closest('.block').appendChild(puente);
     }
-    var zonas = document.querySelectorAll('.esn-video, .esn-destacado, .esn-puente, .esn-tiktok, .esn-donde, #block-esn-redesign-partners-footer, .site-footer');
+    var zonas = document.querySelectorAll('.esn-video, .esn-juego, .esn-destacado, .esn-puente, .esn-tiktok, .esn-donde, #block-esn-redesign-partners-footer, .site-footer');
     var enZona = new Set();
     var bajando = false;
     var ultimo = window.scrollY;

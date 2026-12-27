@@ -689,6 +689,36 @@ La letra, `fonts/esn-arcade.woff`, está dibujada para esta página: solo tiene
 mayúsculas, números, tildes y signos. Para que se vea nítida, los tamaños van de
 8 en 8 px. Estilo: `css/quienes.css`.
 
+## «Silvio al vuelo», el juego (`/silvio-al-vuelo`)
+
+Archivo: `bloques/juego.html`. Es el cuerpo de la página «Silvio al vuelo». Se entra
+por la barra, entre Descuentos y Buddy Programme (Estructura → Menús).
+
+**En producción** (si se importa la base de datos local, ya va hecho): subir el
+código, crear una página básica con ese archivo en el cuerpo (*Full HTML*, *Código
+fuente*) y el alias `/silvio-al-vuelo`, añadir el enlace al menú y vaciar la caché.
+
+- **Frases al perder:** son los `<li>` de `esn-juego__frases`; sale una al azar y no
+  se repite hasta que han salido todas. Para añadir otra, copiar un `<li>`.
+- **Más fácil o más difícil:** los números del principio de `js/juego.js` (hueco,
+  velocidad, distancia…). Se va complicando hasta los 30 puntos.
+- **Música:** el himno de Andalucía, algo más rápido y con sonido de consola. No hay
+  archivo: lo toca el navegador con las notas de `COPLA`, en `js/juego.js`, sacadas de la
+  partitura oficial de la Junta. `PULSO` es la rapidez y `VOLUMEN`, el volumen. Suena al
+  jugar y se quita con el botón del altavoz, que se recuerda. Solo se usa la melodía,
+  que la ley declara popular; ni la letra ni el arreglo de José del Castillo. Ojo: la
+  Ley 3/1982 prohíbe versiones del himno que «menoscaben su alta significación».
+- **La barra de la web** se esconde mientras se juega (`is-jugando`, en `css/juego.css`).
+- **Obstáculos de abajo:** la Torre Pelli, la Giralda y Gambrinus, con más o menos
+  barriles según la altura. Gambrinus está redibujado en píxeles a partir de la mascota de
+  Cruzcampo, sin su nombre ni su logotipo; es una figura de la marca (Heineken España):
+  conviene pedirles permiso antes de publicarlo.
+- **Dibujos:** todos en `images/juego/hoja.webp` (7 KB). Si se cambia alguno de sitio,
+  sus medidas están en `DIBUJOS` y `TORRES`, en `js/juego.js`.
+- El récord se guarda solo en el navegador de cada persona (`esn-silvio-record`).
+- `css/juego.css` y `js/juego.js` se cargan solo en esta página, y el juego se para
+  si no está a la vista. Mientras se ve, el Silvio de la esquina se aparta.
+
 ## ESN (`/esn`)
 
 Archivo: `bloques/pagina-esn.html`. Es el cuerpo de la página «¿Qué es ESN?».

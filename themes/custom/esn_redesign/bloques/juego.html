@@ -1,0 +1,27 @@
+<section class="esn-juego" aria-labelledby="esn-juego-titulo">
+  <canvas class="esn-juego__lienzo" aria-hidden="true"></canvas>
+  <button class="esn-juego__sonido" type="button" aria-label="Música" aria-pressed="true">
+    <svg viewBox="0 0 16 16" width="32" height="32" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M1 5h3V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H1z"/><path class="esn-juego__con" d="M10 6h1v4h-1zM12 4h1v8h-1zM14 2h1v12h-1z"/><path class="esn-juego__sin-musica" d="M10 5h1v1h1v1h1V6h1V5h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V7h-1V6h-1z"/></svg>
+  </button>
+  <p class="esn-juego__puntos notranslate" translate="no" aria-hidden="true" hidden>0</p>
+  <div class="esn-juego__inicio">
+    <h1 class="esn-juego__titulo notranslate" id="esn-juego-titulo" translate="no">Silvio <span>al vuelo</span></h1>
+    <button class="esn-juego__volar" type="button">Pulsa para volar</button>
+  </div>
+  <div class="esn-juego__fin" role="group" aria-labelledby="esn-juego-frase" hidden>
+    <!-- Al perder sale una de estas frases, al azar. Para añadir otra, copiar un <li>. -->
+    <ul class="esn-juego__frases notranslate" translate="no" hidden>
+      <li>Ojú, qué malo eres</li>
+      <li>Hoy no, mañana</li>
+      <li>Casiii, matao</li>
+      <li>Pídeme una cortá</li>
+    </ul>
+    <p class="esn-juego__frase notranslate" id="esn-juego-frase" translate="no"></p>
+    <dl class="esn-juego__marcador">
+      <div><dt>Puntos</dt><dd class="esn-juego__total">0</dd></div>
+      <div><dt>Récord</dt><dd class="esn-juego__record">0</dd></div>
+    </dl>
+    <button class="esn-juego__otra" type="button">Otra vez</button>
+  </div>
+  <noscript><p class="esn-juego__sin">Para jugar hace falta JavaScript.</p></noscript>
+</section>

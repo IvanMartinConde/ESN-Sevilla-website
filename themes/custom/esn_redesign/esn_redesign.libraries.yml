@@ -51,6 +51,16 @@ global-styling:
     js/locales.js: {}
     js/partner.js: {}
 
+# El juego (/silvio-al-vuelo): solo se carga en su página.
+juego:
+  css:
+    theme:
+      css/juego.css: {}
+  js:
+    js/juego.js: {}
+  dependencies:
+    - esn_redesign/legacy
+
 # CSS que antes estaba guardado en la base de datos con el módulo Asset Injector.
 # Se carga después de global-styling y en el mismo orden que antes,
 # para que la web se vea exactamente igual. Ver css/legacy/README.md.
