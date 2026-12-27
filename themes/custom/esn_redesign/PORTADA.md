@@ -343,6 +343,20 @@ desplegar, **vaciar la caché**.
 - **Enlaces que abren otra pestaña:** el aviso «Se abre en otra pestaña» se
   pone solo (`js/custom.js`), no hay que escribirlo.
 
+## De una página a otra (todas las páginas)
+
+Al cambiar de página, el navegador funde la que se deja con la nueva
+(`css/transiciones.css`). De la portada a la ESNcard, si la tarjeta del pack está
+a la vista, viaja hasta la grande (`js/transiciones.js`, que va escrito dentro de
+la página). Con «menos movimiento» solo hay fundido. Los navegadores que no
+saben hacerlo, y las páginas que tardan más de unos 4 segundos, cambian como
+siempre.
+
+Al poner el ratón sobre un enlace de la web, Chrome y Edge van pidiendo esa
+página (`esn_redesign_page_attachments_alter()` en `esn_redesign.theme`). No
+cuenta visitas y no se hace con la sesión iniciada. **Si algún día una dirección
+hace algo solo con abrirla** (borrar, dar de baja…), hay que añadirla a `$fuera`.
+
 ## Aviso de cookies en español (todas las páginas)
 
 Se despliega con el código; después, **vaciar la caché**. No hay que traducir

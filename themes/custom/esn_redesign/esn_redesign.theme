@@ -938,6 +938,45 @@ function esn_redesign_preprocess_gtranslate(array &$variables) {
 }
 
 /**
+ * Implements hook_page_attachments_alter().
+ *
+ * De una página a otra: el viaje de la tarjeta (js/transiciones.js), que tiene
+ * que estar antes de pintar, y adelantar la carga. Al poner el ratón sobre un
+ * enlace de la web, el navegador va pidiendo esa página. Solo la pide: no la
+ * abre, así que no cuenta visitas. Solo para visitantes sin sesión.
+ */
+function esn_redesign_page_attachments_alter(array &$attachments) {
+  $poner = function ($clave, $tipo, $texto) use (&$attachments) {
+    $attachments['#attached']['html_head'][] = [
+      [
+        '#tag' => 'script',
+        '#attributes' => $tipo ? ['type' => $tipo] : [],
+        '#value' => Markup::create($texto),
+        '#type' => 'html_tag',
+      ],
+      $clave,
+    ];
+  };
+  $poner('esn_transiciones', '', file_get_contents(__DIR__ . '/js/transiciones.js'));
+
+  $attachments['#cache']['contexts'][] = 'user.roles:authenticated';
+  if (\Drupal::currentUser()->isAnonymous()) {
+    $base = base_path();
+    $fuera = [$base . 'user/*', $base . 'admin/*', $base . 'sites/*', $base . '*\\?(.+)'];
+    $poner('esn_adelantar', 'speculationrules', json_encode([
+      'prefetch' => [[
+        'where' => ['and' => array_merge(
+          [['href_matches' => $base . '*']],
+          array_map(function ($ruta) { return ['not' => ['href_matches' => $ruta]]; }, $fuera),
+          [['not' => ['selector_matches' => '[target="_blank"], [download]']]]
+        )],
+        'eagerness' => 'moderate',
+      ]],
+    ], JSON_UNESCAPED_SLASHES));
+  }
+}
+
+/**
  * Implements hook_js_settings_alter().
  *
  * Aviso de cookies en español. Los textos están en textos/cookies.php.

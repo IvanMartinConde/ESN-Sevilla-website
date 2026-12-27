@@ -1,0 +1,45 @@
+/* ===================================================
+   DE UNA PÁGINA A OTRA
+   El navegador funde la página que se deja con la nueva. No descarga nada ni
+   retrasa la carga; el que no sabe hacerlo cambia de página como siempre.
+   La barra está en el mismo sitio en todas, así que no se mueve.
+   =================================================== */
+@view-transition {
+  navigation: auto;
+}
+
+/* Se puede pulsar en la página nueva sin esperar al final. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+  animation-timing-function: ease-out;
+}
+
+/* De la portada a la ESNcard: la tarjeta del pack viaja hasta la grande. Las
+   clases las pone js/transiciones.js. */
+.esn-lleva-tarjeta .esn-pack__tarjeta,
+.esn-trae-tarjeta .esn-tarjeta__escena {
+  view-transition-name: esn-tarjeta;
+}
+
+/* Llega ya puesta: no vuelve a aparecer. */
+.esn-tarjeta-puesta .esn-tarjeta__escena {
+  animation: none;
+}
+
+::view-transition-group(esn-tarjeta) {
+  z-index: 1;
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+::view-transition-old(esn-tarjeta),
+::view-transition-new(esn-tarjeta) {
+  height: 100%;
+  object-fit: contain;
+  animation-duration: 0.25s;
+}

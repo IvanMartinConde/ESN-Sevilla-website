@@ -31,6 +31,7 @@ global-styling:
       css/que-es-esn.css: {}
       css/causas.css: {}
       css/barra.css: {}
+      css/transiciones.css: {}
 
   js:
     js/custom.js: {}
