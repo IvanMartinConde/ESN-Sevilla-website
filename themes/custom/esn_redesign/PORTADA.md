@@ -713,7 +713,9 @@ fuente*) y el alias `/silvio-al-vuelo`, añadir el enlace al menú y vaciar la c
   barriles según la altura. Gambrinus está redibujado en píxeles a partir de la mascota de
   Cruzcampo, sin su nombre ni su logotipo; es una figura de la marca (Heineken España):
   conviene pedirles permiso antes de publicarlo.
-- **Dibujos:** todos en `images/juego/hoja.webp` (7 KB). Si se cambia alguno de sitio,
+- **Segundo fondo:** a los 30 puntos (`PLAZA`) se deja Triana y se llega a la plaza de
+  toros, con la Torre del Oro al lado. Al empezar otra partida se vuelve a Triana.
+- **Dibujos:** todos en `images/juego/hoja.webp` (8 KB). Si se cambia alguno de sitio,
   sus medidas están en `DIBUJOS` y `TORRES`, en `js/juego.js`.
 - El récord se guarda solo en el navegador de cada persona (`esn-silvio-record`).
 - `css/juego.css` y `js/juego.js` se cargan solo en esta página, y el juego se para

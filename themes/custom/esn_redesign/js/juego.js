@@ -18,6 +18,7 @@
   var HASTA = 30; // puntos con los que se llega a lo más difícil
   var DISTANCIA = 116; // entre un obstáculo y el siguiente
   var DESNIVEL = 58; // lo más que cambia la altura de un hueco a otro
+  var PLAZA = 30; // puntos con los que Silvio deja Triana y llega a la plaza de toros
 
   var PASO = 1 / 120;
   var SUELO = 36;
@@ -29,6 +30,7 @@
     silvio: [144, 0, 44, 40], // y los otros dos aleteos, debajo
     farolillos: [96, 0, 44, 400],
     triana: [144, 122, 260, 70],
+    plaza: [480, 0, 320, 82],
     suelo: [144, 196, 96, 36]
   };
   // Las torres, y las cajas con las que se choca: x, y, ancho (hasta abajo). Son
@@ -39,6 +41,8 @@
     {dibujo: [0, 0, 40, 400], cajas: [[16, 9, 8], [10, 24, 20], [4, 37, 32]]},
     {dibujo: [408, 0, 64, 400], cajas: [[17, 7, 40], [8, 24, 48], [11, 62, 42]], asoma: 78}
   ];
+  // Por dónde se puede cortar Triana sin partir una casa ni el puente.
+  var CORTES = [0, 18, 32, 52, 64, 86, 102, 122, 254];
   var NUBES = [[244, 196, 27, 10, 24, 20], [276, 196, 54, 20, 140, 48], [244, 196, 27, 10, 262, 14], [244, 196, 27, 10, 372, 62]];
   // La cabeza y el cuerpo de Silvio, desde su centro: x, y, ancho, alto.
   var CUERPO = [[0, -11, 14, 14], [-12, 2, 22, 9]];
@@ -266,6 +270,9 @@
 
     var estado = 'inicio'; // inicio, jugando, cayendo, fin
     var recorrido = 0; // lo que ha avanzado el suelo
+    var fondo = 0; // lo que ha avanzado lo de detrás, más despacio
+    var prisa = 0;
+    var orilla = Infinity; // dónde acaba Triana y empieza la plaza de toros
     var x = 0;
     var y = 0;
     var vy = 0;
@@ -344,10 +351,11 @@
       return Math.round(n * k) / k;
     }
 
-    function poner(d, dx, dy, altura) {
+    function poner(d, dx, dy, altura, anchura) {
       var h = Math.min(altura === undefined ? d[3] : altura, d[3]);
-      if (h > 0 && dx < ancho && dx + d[2] > 0) {
-        tinta.drawImage(hoja, d[0], d[1], d[2], h, redondo(dx), redondo(dy), d[2], h);
+      var w = Math.min(anchura === undefined ? d[2] : anchura, d[2]);
+      if (h > 0 && w > 0 && dx < ancho && dx + w > 0) {
+        tinta.drawImage(hoja, d[0], d[1], w, h, redondo(dx), redondo(dy), w, h);
       }
     }
 
@@ -382,8 +390,13 @@
         poner(n, ((n[4] - recorrido * 0.12) % vuelta + vuelta) % vuelta - 56, bajoBarra + n[5]);
       });
       var t = DIBUJOS.triana;
-      for (var a = -(recorrido * 0.3 % t[2]); a < ancho; a += t[2]) {
-        poner(t, a, suelo - t[3]);
+      var corte = orilla - fondo;
+      for (var a = -(fondo % t[2]); a < Math.min(ancho, corte); a += t[2]) {
+        poner(t, a, suelo - t[3], undefined, corte - a);
+      }
+      var m = DIBUJOS.plaza;
+      for (var e = corte < 0 ? corte % m[2] : corte; e < ancho; e += m[2]) {
+        poner(m, e, suelo - m[3]);
       }
       obstaculos.forEach(function (o) {
         var f = DIBUJOS.farolillos;
@@ -403,6 +416,15 @@
     /* ---------- Partida ---------- */
     function dificultad(valores) {
       return valores[0] + (valores[1] - valores[0]) * Math.min(1, puntos / HASTA);
+    }
+
+    // La plaza entra por la derecha, por el primer sitio en que Triana se puede cortar.
+    function llegada() {
+      var largo = DIBUJOS.triana[2];
+      var borde = fondo + ancho;
+      var vuelta = Math.floor(borde / largo) * largo;
+      var corte = CORTES.filter(function (c) { return vuelta + c >= borde; })[0];
+      return vuelta + (corte === undefined ? largo : corte);
     }
 
     // Los que salen por la izquierda vuelven a entrar por la derecha.
@@ -425,6 +447,7 @@
     function empezar() {
       estado = 'jugando';
       puntos = 0;
+      orilla = Infinity;
       marcador.textContent = '0';
       marcador.hidden = false;
       inicio.hidden = true;
@@ -510,6 +533,7 @@
       aleteo += dt;
       if (estado === 'inicio') {
         recorrido += 30 * dt;
+        fondo += 9 * dt;
         y = alturaDeInicio() + Math.sin(reloj * 3) * 4;
         if (aleteo > 0.6) {
           aleteo = 0;
@@ -531,6 +555,12 @@
       }
       var trecho = dificultad(VELOCIDAD) * dt;
       recorrido += trecho;
+      if (puntos >= PLAZA && orilla === Infinity) {
+        orilla = llegada();
+      }
+      // Al cambiar de orilla lo de detrás corre más, para que la plaza no tarde en llegar.
+      prisa += ((orilla < Infinity && orilla - fondo > 30 ? 0.6 : 0) - prisa) * Math.min(1, dt * 3);
+      fondo += trecho * (0.3 + prisa);
       x += (Math.min(ancho * 0.27, 110) - x) * Math.min(1, dt * 4);
       obstaculos.forEach(function (o) {
         o.x -= trecho;
@@ -662,7 +692,7 @@
       juego.classList.add('is-lista');
       arrancar();
     };
-    hoja.src = 'themes/custom/esn_redesign/images/juego/hoja.webp';
+    hoja.src = 'themes/custom/esn_redesign/images/juego/hoja.webp?2'; // cambiar el número al cambiar la hoja
   }
 
   if (document.readyState === 'loading') {
