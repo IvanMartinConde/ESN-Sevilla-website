@@ -713,6 +713,9 @@ fuente*) y el alias `/silvio-al-vuelo`, añadir el enlace al menú y vaciar la c
   barriles según la altura. Gambrinus está redibujado en píxeles a partir de la mascota de
   Cruzcampo, sin su nombre ni su logotipo; es una figura de la marca (Heineken España):
   conviene pedirles permiso antes de publicarlo.
+- **Fluidez:** se dibuja lo que toca en cada imagen, sea la pantalla de 60 o de 144 Hz; el
+  sonido y los giros de Silvio se preparan en la pantalla de inicio. Los acordes del
+  estribillo son los de las grabaciones oficiales de la Junta.
 - **Segundo fondo:** a los 30 puntos (`PLAZA`) se deja Triana y se llega a la plaza de
   toros, con la Torre del Oro al lado. Al empezar otra partida se vuelve a Triana.
 - **Dibujos:** todos en `images/juego/hoja.webp` (8 KB). Si se cambia alguno de sitio,

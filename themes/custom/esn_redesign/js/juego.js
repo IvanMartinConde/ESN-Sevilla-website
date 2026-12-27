@@ -66,11 +66,15 @@
     // ¡Sean por Andalucía libre, España y la Humanidad!
     + ' G5 3 A5 1  B5 1 A5 1 G5 3 G5 1 F5 1 F5 1  G5 1 F5 1 E5 4 G5 2  G5 1 F5 1 E5 2  E5 3 D5 1  D5 3 C5 1  C5 4';
   // Un acorde cada dos golpes: el bajo y las tres notas que le contestan.
-  var ACORDES = {C: ['C3', 'C4', 'E4', 'G4'], D: ['D3', 'D4', 'F#4', 'A4'], F: ['F2', 'C4', 'F4', 'A4'], G: ['G2', 'B3', 'D4', 'G4'], Am: ['A2', 'C4', 'E4', 'A4']};
+  var ACORDES = {
+    C: ['C3', 'C4', 'E4', 'G4'], D: ['D3', 'D4', 'F#4', 'A4'], Dm: ['D3', 'D4', 'F4', 'A4'], E: ['E2', 'B3', 'E4', 'G#4'],
+    F: ['F2', 'C4', 'F4', 'A4'], G: ['G2', 'B3', 'D4', 'G4'], G7: ['G2', 'B3', 'D4', 'F4'], Am: ['A2', 'C4', 'E4', 'A4']
+  };
   var ARMONIA = 'C C  C C C D G G G G F F G G C C C C  C C C D G G G G F F G G C C C G'
-    + '  C C C C F G G G C C Am Am C C F F F G C C'
-    + '  C G C F F F D D G G'
-    + '  C C G C G G C C C C F C Am Am G G C C';
+    // El estribillo lleva los acordes de las grabaciones oficiales de la Junta.
+    + '  C C C C G7 C F G7 C C C C C C F Am Dm G7 E E'
+    + '  C C C F Am Am D D G G'
+    + '  C G Am G7 C G7 G7 C Am G G7 C C Dm G G7 C C';
   var REDOBLE = 64; // el golpe en que entra la caja, justo antes de «¡Andaluces…!»
   // La percusión: filtro, frecuencia y segundos.
   var GOLPES = {caja: ['bandpass', 1700, 0.09], plato: ['highpass', 7000, 0.03]};
@@ -190,13 +194,16 @@
     }
 
     return {
+      // Abrir el sonido tarda: se hace antes de jugar para que la partida no empiece con un parón.
+      preparar: function () {
+        if (audio || !Contexto) { return; }
+        try { montar(); }
+        catch (error) { Contexto = null; }
+      },
       // Siempre desde el principio; hay que llamarla dentro de un clic o una tecla.
       empezar: function () {
-        if (!Contexto) { return; }
-        if (!audio) {
-          try { montar(); }
-          catch (error) { Contexto = null; return; }
-        }
+        this.preparar();
+        if (!audio) { return; }
         // Lo que quedara por sonar de la partida anterior se calla con su salida.
         salida.disconnect();
         salida = audio.createGain();
@@ -256,6 +263,9 @@
     var fin = pieza('fin');
     var otra = pieza('otra');
     var marcador = pieza('puntos');
+    // Se cambia solo el número: rehacer el texto obliga a revisar los estilos de la página en cada punto.
+    marcador.textContent = '0';
+    var cifra = marcador.firstChild;
     var frases = Array.prototype.map.call(pieza('frases').children, function (li) { return li.textContent; });
     var calma = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -281,6 +291,7 @@
     var puntos = 0;
     var obstaculos = [];
     var turno = 0;
+    var resto = 0; // el tiempo que falta por avanzar: menos de un paso
     var parado = 0; // cuándo ha terminado la partida
     var bolsa = [];
     var ultimaFrase = '';
@@ -333,12 +344,12 @@
 
     // De franja a franja, con los puntos de una mezclados con los de la siguiente.
     function pintarCielo() {
-      cielo.width = 2;
+      cielo.width = Math.max(2, ancho);
       cielo.height = Math.max(1, alto - SUELO);
       var c = cielo.getContext('2d');
       for (var fila = 0; fila < cielo.height; fila++) {
         var v = fila / cielo.height * (CIELO.length - 1);
-        for (var col = 0; col < 2; col++) {
+        for (var col = 0; col < cielo.width; col++) {
           var mezcla = v % 1 < 0.5 + ((col + fila) % 2 ? 0.125 : -0.125) ? 0 : 1;
           c.fillStyle = CIELO[Math.min(CIELO.length - 1, Math.floor(v) + mezcla)];
           c.fillRect(col, fila, 1, 1);
@@ -375,23 +386,28 @@
       return girados[clave];
     }
 
+    // El juego avanza a pasos fijos y la pantalla va a los suyos (60, 90, 144 veces por
+    // segundo): se dibuja lo que falta hasta el paso siguiente, para que no vaya a tirones.
     function pintar() {
       if (!hoja.naturalWidth || !ancho) {
         return;
       }
       var suelo = alto - SUELO;
+      var volando = estado === 'jugando';
+      var pico = volando ? dificultad(VELOCIDAD) * resto : estado === 'inicio' ? 30 * resto : 0;
+      var suelto = recorrido + pico;
+      var lejos = fondo + pico * (0.3 + prisa);
+      var altura = y + (volando ? vy * resto : 0);
       tinta.setTransform(k, 0, 0, k, 0, 0);
       tinta.imageSmoothingEnabled = false;
-      for (var c = 0; c < ancho; c += 2) {
-        tinta.drawImage(cielo, c, 0);
-      }
+      tinta.drawImage(cielo, 0, 0);
       var vuelta = Math.max(ancho + 60, 440);
       NUBES.forEach(function (n) {
-        poner(n, ((n[4] - recorrido * 0.12) % vuelta + vuelta) % vuelta - 56, bajoBarra + n[5]);
+        poner(n, ((n[4] - suelto * 0.12) % vuelta + vuelta) % vuelta - 56, bajoBarra + n[5]);
       });
       var t = DIBUJOS.triana;
-      var corte = orilla - fondo;
-      for (var a = -(fondo % t[2]); a < Math.min(ancho, corte); a += t[2]) {
+      var corte = orilla - lejos;
+      for (var a = -(lejos % t[2]); a < Math.min(ancho, corte); a += t[2]) {
         poner(t, a, suelo - t[3], undefined, corte - a);
       }
       var m = DIBUJOS.plaza;
@@ -400,17 +416,19 @@
       }
       obstaculos.forEach(function (o) {
         var f = DIBUJOS.farolillos;
+        var ox = o.x - pico;
+        if (ox > ancho + 40) { return; }
         // Los farolillos cuelgan: se usa el final de la tira.
-        tinta.drawImage(hoja, f[0], f[1] + f[3] - o.arriba, f[2], o.arriba, redondo(o.x - f[2] / 2), 0, f[2], o.arriba);
-        poner(o.torre.dibujo, o.x - o.torre.dibujo[2] / 2, o.arriba + o.hueco, suelo - o.arriba - o.hueco);
+        tinta.drawImage(hoja, f[0], f[1] + f[3] - o.arriba, f[2], o.arriba, redondo(ox - f[2] / 2), 0, f[2], o.arriba);
+        poner(o.torre.dibujo, ox - o.torre.dibujo[2] / 2, o.arriba + o.hueco, suelo - o.arriba - o.hueco);
       });
       var s = DIBUJOS.suelo;
-      for (var b = -(recorrido % s[2]); b < ancho; b += s[2]) {
+      for (var b = -(suelto % s[2]); b < ancho; b += s[2]) {
         poner(s, b, suelo);
       }
       var cuadro = aleteo < 0.07 ? 0 : aleteo < 0.13 ? 1 : aleteo < 0.22 ? 2 : 1;
       var giro = estado === 'inicio' ? 0 : Math.max(-20, Math.min(estado === 'cayendo' || estado === 'fin' ? 70 : 32, (vy - 40) * 0.16));
-      tinta.drawImage(silvio(cuadro, Math.round(giro / 5) * 5), redondo(x - 30), redondo(y - 30));
+      tinta.drawImage(silvio(cuadro, Math.round(giro / 5) * 5), redondo(x - 30), redondo(altura - 30));
     }
 
     /* ---------- Partida ---------- */
@@ -448,7 +466,7 @@
       estado = 'jugando';
       puntos = 0;
       orilla = Infinity;
-      marcador.textContent = '0';
+      cifra.data = '0';
       marcador.hidden = false;
       inicio.hidden = true;
       fin.hidden = true;
@@ -567,7 +585,7 @@
         if (!o.pasado && o.x < x) {
           o.pasado = true;
           puntos++;
-          marcador.textContent = puntos;
+          cifra.data = puntos;
         }
       });
       if (obstaculos[0].x < -30) {
@@ -582,7 +600,6 @@
     /* ---------- Reloj: solo corre con el juego a la vista ---------- */
     var cuadro = null;
     var antes = 0;
-    var resto = 0;
     var aLaVista = true;
 
     function tic(ahora) {
@@ -610,6 +627,16 @@
         return;
       }
       cuadro = window.requestAnimationFrame(tic);
+    }
+
+    // Lo que tarda se hace mientras se lee la pantalla de inicio, no al empezar a volar.
+    function calentar() {
+      if (conMusica) { musica.preparar(); }
+      for (var giro = -20; giro <= 70; giro += 5) {
+        silvio(0, giro);
+        silvio(1, giro);
+        silvio(2, giro);
+      }
     }
 
     /* ---------- Clic, toque y teclado ---------- */
@@ -691,6 +718,7 @@
       medir();
       juego.classList.add('is-lista');
       arrancar();
+      (window.requestIdleCallback || window.setTimeout)(calentar);
     };
     hoja.src = 'themes/custom/esn_redesign/images/juego/hoja.webp?2'; // cambiar el número al cambiar la hoja
   }

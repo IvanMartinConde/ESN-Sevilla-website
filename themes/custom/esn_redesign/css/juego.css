@@ -21,20 +21,21 @@ body:has(.esn-juego) .field--name-field-titulopagina {
 
 :root body:has(.esn-juego) header#header.header {
   position: fixed !important;
-  transition: opacity 0.2s ease-out, translate 0.25s ease-out, visibility 0s;
+  transition: translate 0.25s ease-out, visibility 0s;
 }
 
-/* Mientras se juega, fuera: vuelve al chocar. */
+/* Mientras se juega, fuera: vuelve al chocar. Se desliza y no se desvanece: fundir
+   su cristal borroso frenaba el juego justo al despegar. */
 :root body:has(.esn-juego.is-jugando) header#header.header {
-  opacity: 0;
   translate: 0 -100%;
   visibility: hidden;
-  transition: opacity 0.2s ease-out, translate 0.25s ease-out, visibility 0s 0.25s;
+  transition: translate 0.25s ease-out, visibility 0s 0.25s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root body:has(.esn-juego.is-jugando) header#header.header {
+  :root body:has(.esn-juego) header#header.header {
     translate: none;
+    transition: none;
   }
 }
 
