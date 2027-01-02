@@ -467,35 +467,37 @@ nada en Drupal.
   del enlace, el formulario dice a cuántas personas se va a escribir.
 - El enlace del correo pasa por la web (`/evento/…/comprar`), así que si se
   corrige el de EventUp, los correos ya enviados llevan al bueno.
-- Se manda lo que da tiempo en unos 15 segundos; el resto, y los que fallen
-  (hasta 3 intentos), con el cron de Drupal.
+- Al guardar se manda durante un minuto como mucho. Lo que quede sale en tandas,
+  con las visitas a la web (cada 5 minutos) y con el cron: no hace falta ninguna
+  tarea programada en Plesk.
+- Si un correo falla se prueba hasta 10 veces. Si fallan todos, la web espera media
+  hora y vuelve a probar. En **Contenido → Listas de espera y avisos → Avisos** hay
+  un botón, **Enviar ahora los que faltan**, para no esperar.
+- «Enviado» quiere decir que el correo ha salido de la web, no que haya llegado.
 - Los datos se borran 30 días después del viaje. La política de privacidad
   también tiene que mencionar este uso del correo.
 
-Pasos en producción. El 1 y el 2, **antes de activar el módulo**, porque al
-activarlo los botones ya salen en la web:
+**Cuenta que envía.** Sin ella, los correos salen del servidor de Plesk. La prueba
+del 27-12-2026 a una dirección `@esnsevilla.org` no apareció en su Gmail, y a otras
+direcciones no se ha probado. Hace falta
+una cuenta de Google de la asociación con una «contraseña de aplicación»:
 
-1. **Política de privacidad**: que mencione la lista de espera y los avisos.
-2. **Cuenta que envía** (`/admin/config/system/smtp`; en el menú, **Configuración →
-   Sistema**, el apartado de SMTP). Afecta a todos los correos de la web.
-   - *SMTP server*, *SMTP port* y *Use encrypted protocol*: los da el proveedor
-     del correo. Lo habitual es el puerto 587 con *Use TLS* o el 465 con *Use SSL*.
-   - *Username* y *Password*: la dirección completa de la cuenta y su contraseña.
-     Si el correo es de Google, una «contraseña de aplicación», no la normal.
+1. En Google, con esa cuenta: activar la verificación en dos pasos y crear la
+   contraseña en `https://myaccount.google.com/apppasswords`.
+2. En la web, activar el módulo **SMTP Authentication Support** y abrir
+   `/admin/config/system/smtp`. Afecta a todos los correos de la web.
+   - *SMTP server*: `smtp.gmail.com`. *SMTP port*: `587`. *Use encrypted protocol*:
+     *Use TLS*.
+   - *Username*: la dirección completa. *Password*: la contraseña de aplicación.
    - *E-mail from address*: la misma dirección. *E-mail from name*: ESN Sevilla.
    - *E-mail address to reroute all emails to*: vacío.
    - *Set SMTP as the default mailsystem*: **On**.
-   - Al final, escribir una dirección propia en *E-mail address to send a test
-     e-mail to* y guardar. Tiene que llegar, y no a spam.
-3. **Activar el módulo** (pasos de «Página de Eventos»).
-4. **Cron**: en `/admin/config/system/cron`, copiar la dirección para ejecutarlo
-   desde fuera (`https://esnsevilla.org/cron/…`; no compartirla). En Plesk, **Tareas
-   programadas → Añadir tarea → Obtener una URL**, pegarla y ponerla cada 5
-   minutos (en estilo cron, `*/5 * * * *`).
-5. **Prueba final**: en **Contenido → Listas de espera y avisos**, entrar en los
-   avisos de un viaje y pulsar **Enviarme una prueba**. Llega al correo de la
-   cuenta con la que se ha entrado. Mirar que los dos enlaces empiezan por
-   `https://esnsevilla.org`.
+3. **Prueba final**: en los avisos de un viaje, pulsar **Enviarme una prueba**. Llega
+   al correo de la cuenta con la que se ha entrado. Tiene que llegar, y no a spam, y
+   los dos enlaces tienen que empezar por `https://esnsevilla.org`.
+
+La contraseña se guarda en la base de datos: quitarla de cualquier copia que se pase
+al equipo.
 
 ## Página de Descuentos (`/menu_descuentos`)
 

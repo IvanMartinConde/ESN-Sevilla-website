@@ -23,7 +23,17 @@ const ESN_VIAJES_DIAS_LISTA = 30;
 /**
  * Veces que se intenta mandar un aviso antes de darlo por imposible.
  */
-const ESN_VIAJES_INTENTOS = 3;
+const ESN_VIAJES_INTENTOS = 10;
+
+/**
+ * Segundos entre una tanda de avisos y la siguiente.
+ */
+const ESN_VIAJES_ESPERA = 300;
+
+/**
+ * Segundos que se espera para volver a probar si el correo falla.
+ */
+const ESN_VIAJES_ESPERA_FALLO = 1800;
 
 /**
  * Implements hook_form_BASE_FORM_ID_alter() for node_form.
@@ -120,7 +130,7 @@ function esn_viajes_pendientes($nid) {
  * Implements hook_ENTITY_TYPE_update() for node.
  *
  * Al guardar un viaje a la venta, los avisos salen al terminar de guardar. Los
- * que no quepan en ese rato salen con el cron.
+ * que no quepan en ese rato salen en tandas, con las visitas y con el cron.
  */
 function esn_viajes_node_update(NodeInterface $node) {
   if ($node->bundle() !== 'evento' || !esn_viajes_a_la_venta($node)) {
@@ -129,23 +139,35 @@ function esn_viajes_node_update(NodeInterface $node) {
   $pendientes = count(esn_viajes_pendientes($node->id()));
   if ($pendientes) {
     \Drupal::messenger()->addStatus(\Drupal::translation()->formatPlural($pendientes, 'Se está avisando por correo a 1 persona.', 'Se está avisando por correo a @count personas.'));
-    drupal_register_shutdown_function('esn_viajes_mandar_pendientes', 15);
+    drupal_register_shutdown_function('esn_viajes_mandar_pendientes', 60);
   }
 }
 
 /**
  * Manda los avisos pendientes de los viajes que están a la venta.
  *
+ * Si tres seguidos fallan, el problema es del correo y no de las direcciones:
+ * se para y se vuelve a probar más tarde.
+ *
  * @param int $segundos
  *   Tiempo máximo. Lo que falte queda para la próxima vez.
+ *
+ * @return array|null
+ *   Cuántos se han enviado («enviados»), cuántos no («fallados») y si se ha
+ *   dejado de intentar («parado»), o NULL si ya se estaban mandando.
  */
 function esn_viajes_mandar_pendientes($segundos) {
-  // De uno en uno: si coinciden el cron y un guardado, nadie recibe dos.
+  // De uno en uno: si coinciden dos envíos, nadie recibe dos correos.
   $cerrojo = \Drupal::lock();
   if (!$cerrojo->acquire('esn_viajes_avisos', $segundos + 60)) {
-    return;
+    return NULL;
+  }
+  if (function_exists('set_time_limit')) {
+    @set_time_limit($segundos + 60);
   }
   $fin = microtime(TRUE) + $segundos;
+  $total = ['enviados' => 0, 'fallados' => 0];
+  $seguidos = 0;
   $db = \Drupal::database();
   $almacen = \Drupal::entityTypeManager()->getStorage('node');
   foreach ($db->query('SELECT DISTINCT nid FROM {esn_viajes_avisos} WHERE enviado = 0')->fetchCol() as $nid) {
@@ -154,18 +176,47 @@ function esn_viajes_mandar_pendientes($segundos) {
       continue;
     }
     foreach (esn_viajes_pendientes($nid) as $aviso) {
-      if (microtime(TRUE) > $fin) {
+      if (microtime(TRUE) > $fin || $seguidos >= 3) {
         break 2;
       }
       // Se apunta antes de mandarlo: si algo se corta a medias, mejor que
       // falte un correo que mandar el mismo dos veces.
       $db->update('esn_viajes_avisos')->fields(['enviado' => time()])->condition('id', $aviso->id)->execute();
-      if (!esn_viajes_mandar_aviso($node, $aviso->correo, $aviso->clave)) {
+      if (esn_viajes_mandar_aviso($node, $aviso->correo, $aviso->clave)) {
+        $total['enviados']++;
+        $seguidos = 0;
+      }
+      else {
         $db->update('esn_viajes_avisos')->fields(['enviado' => 0, 'intentos' => $aviso->intentos + 1])->condition('id', $aviso->id)->execute();
+        $total['fallados']++;
+        $seguidos++;
       }
     }
   }
+  // Una dirección mala no frena a las demás: solo se espera si no sale ninguno
+  // o si han fallado tres seguidos.
+  $total['parado'] = $seguidos >= 3 || ($total['fallados'] && !$total['enviados']);
+  if ($total['parado']) {
+    \Drupal::state()->set('esn_viajes.proxima_tanda', time() + ESN_VIAJES_ESPERA_FALLO);
+    \Drupal::logger('esn_viajes')->error('El correo está fallando: @n avisos de entradas sin enviar. Se volverá a intentar solo.', ['@n' => $total['fallados']]);
+  }
   $cerrojo->release('esn_viajes_avisos');
+  return $total;
+}
+
+/**
+ * Manda una tanda de avisos, como mucho cada cinco minutos.
+ *
+ * Lo llama cada visita a la web (EventSubscriber/AvisosPendientes).
+ */
+function esn_viajes_mandar_si_toca() {
+  $estado = \Drupal::state();
+  if (PHP_SAPI === 'cli' || $estado->get('esn_viajes.proxima_tanda', 0) > time()) {
+    return;
+  }
+  $estado->set('esn_viajes.proxima_tanda', time() + ESN_VIAJES_ESPERA);
+  // Con PHP-FPM el visitante ya tiene su página. Sin él, tendría que esperar.
+  esn_viajes_mandar_pendientes(function_exists('fastcgi_finish_request') ? 30 : 3);
 }
 
 /**
@@ -177,6 +228,8 @@ function esn_viajes_mandar_aviso(NodeInterface $node, $correo, $clave, $prueba =
       'node' => $node,
       'clave' => $clave,
       'prueba' => $prueba,
+      // Sin el mensaje de error de Drupal: lo vería quien visita la web.
+      '_error_message' => FALSE,
     ]);
     return !empty($mensaje['result']);
   }

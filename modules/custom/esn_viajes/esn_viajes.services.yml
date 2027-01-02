@@ -1,0 +1,5 @@
+services:
+  esn_viajes.avisos_pendientes:
+    class: Drupal\esn_viajes\EventSubscriber\AvisosPendientes
+    tags:
+      - { name: event_subscriber }
