@@ -249,6 +249,11 @@ despliegan con el código.
 3. Marcar «Crear nueva revisión» (así se puede volver al texto anterior) y
    guardar.
 
+Ese contenido tiene su propia dirección, `/cabecera`, que es una página suelta sin
+diseño y salía en Google. En Configuración → Búsqueda y metadatos → Redirecciones
+de URL, añadir una de `node/1` a la portada (`<front>`), con código 301. No
+despublicar el contenido: la portada se quedaría sin este bloque.
+
 ## «Dónde estamos» (antes «We are here»)
 
 No hace falta crear nada en Drupal: se despliega con el código
@@ -777,6 +782,9 @@ principal; en las demás páginas se usa la de Bartik.
 - **Viajes para Google**: la página de Eventos lleva los datos de cada viaje
   (`_esn_redesign_eventos_google()` en `esn_redesign.theme`). Un destino nuevo hay
   que añadirlo a la lista `$lugares`; sin fecha cerrada no sale.
+- **Datos de la asociación**: la portada lleva, sin que se vean, el nombre, el logo,
+  el año y las redes (`_esn_redesign_asociacion_google()` en `esn_redesign.theme`).
+  Si cambia una red, se cambia ahí también.
 - **Mapa del sitio**: `https://esnsevilla.org/sitemap.xml`, anunciado en
   `robots.txt`. Se rehace solo con el cron.
 - **Una sola dirección**: `www.esnsevilla.org` lleva a `esnsevilla.org`

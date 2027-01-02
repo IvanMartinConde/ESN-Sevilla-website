@@ -997,7 +997,44 @@ function esn_redesign_page_attachments_alter(array &$attachments) {
     ], JSON_UNESCAPED_SLASHES));
   }
 
+  $attachments['#cache']['contexts'][] = 'url.path.is_front';
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    $attachments['#cache']['contexts'][] = 'url.site';
+    $poner('esn_asociacion_google', 'application/ld+json', json_encode(_esn_redesign_asociacion_google(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP));
+  }
+
   _esn_redesign_para_compartir($attachments);
+}
+
+/**
+ * Los datos de la asociación para Google, solo en la portada. No se ven.
+ *
+ * Sin correo ni oficinas a propósito: el correo atrae spam y las oficinas ya
+ * las saca Google de la ficha de Maps.
+ */
+function _esn_redesign_asociacion_google() {
+  $logo = \Drupal::service('extension.list.theme')->getPath('esn_redesign') . '/images/ES-sevilla-logo-colour-RGB.png';
+  return [
+    '@context' => 'https://schema.org',
+    '@type' => 'Organization',
+    'name' => 'ESN Sevilla',
+    'alternateName' => 'Erasmus Student Network Sevilla',
+    'url' => \Drupal\Core\Url::fromRoute('<front>', [], ['absolute' => TRUE])->toString(),
+    'logo' => \Drupal::service('file_url_generator')->generateAbsoluteString($logo),
+    'description' => 'Somos la asociación de estudiantes internacionales de Sevilla, sin ánimo de lucro y asociada a la Universidad de Sevilla. Desde 1992 acompañamos a los más de 2000 Erasmus que llegan cada año a la ciudad, con viajes, actividades culturales, el Buddy Programme y los descuentos de la ESNcard.',
+    'foundingDate' => '1992',
+    'parentOrganization' => [
+      '@type' => 'Organization',
+      'name' => 'ESN España',
+      'url' => 'https://www.esn-spain.org/',
+    ],
+    'sameAs' => [
+      'https://www.instagram.com/esn_sevilla',
+      'https://www.tiktok.com/@esnsevilla',
+      'https://www.facebook.com/esnsevilla',
+      'https://www.linkedin.com/company/erasmus-student-network-sevilla',
+    ],
+  ];
 }
 
 /**
