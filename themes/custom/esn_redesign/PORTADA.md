@@ -715,13 +715,19 @@ fuente*) y el alias `/silvio-al-vuelo`, añadir el enlace al menú y vaciar la c
   barriles según la altura. Gambrinus está redibujado en píxeles a partir de la mascota de
   Cruzcampo, sin su nombre ni su logotipo; es una figura de la marca (Heineken España):
   conviene pedirles permiso antes de publicarlo.
+- **Obstáculos de arriba:** se turnan los farolillos y las ramas de un naranjo, con naranjas
+  y azahar (`COLGANTES`).
 - **Fluidez:** se dibuja lo que toca en cada imagen, sea la pantalla de 60 o de 144 Hz; el
   sonido y los giros de Silvio se preparan en la pantalla de inicio. Los acordes del
   estribillo son los de las grabaciones oficiales de la Junta.
 - **Segundo fondo:** a los 30 puntos (`PLAZA`) se deja Triana y se llega a la plaza de
   toros, con la Torre del Oro al lado. Al empezar otra partida se vuelve a Triana.
-- **Dibujos:** todos en `images/juego/hoja.webp` (8 KB). Si se cambia alguno de sitio,
-  sus medidas están en `DIBUJOS` y `TORRES`, en `js/juego.js`.
+- **Atardecer y noche:** atardece a los 30 puntos (`TARDE`) y se hace de noche a los 60
+  (`NOCHE`), poco a poco (`CAMBIO`, en segundos). Los colores están en `LUCES`. Cada
+  partida empieza de día.
+- **Dibujos:** todos en `images/juego/hoja.webp` (14 KB). Si se cambia alguno de sitio,
+  sus medidas están en `DIBUJOS`, `TORRES`, `COLGANTES` y `ENCENDIDO` (las ventanas
+  iluminadas), en `js/juego.js`.
 - El récord se guarda solo en el navegador de cada persona (`esn-silvio-record`).
 - `css/juego.css` y `js/juego.js` se cargan solo en esta página, y el juego se para
   si no está a la vista. Mientras se ve, el Silvio de la esquina se aparta.

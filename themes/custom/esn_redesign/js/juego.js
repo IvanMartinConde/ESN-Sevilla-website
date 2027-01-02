@@ -19,6 +19,9 @@
   var DISTANCIA = 116; // entre un obstáculo y el siguiente
   var DESNIVEL = 58; // lo más que cambia la altura de un hueco a otro
   var PLAZA = 30; // puntos con los que Silvio deja Triana y llega a la plaza de toros
+  var TARDE = 30; // puntos con los que atardece
+  var NOCHE = 60; // puntos con los que se hace de noche
+  var CAMBIO = 8; // segundos que tarda en cambiar la luz
 
   var PASO = 1 / 120;
   var SUELO = 36;
@@ -28,10 +31,11 @@
   // Dónde está cada dibujo en la hoja: x, y, ancho, alto.
   var DIBUJOS = {
     silvio: [144, 0, 44, 40], // y los otros dos aleteos, debajo
-    farolillos: [96, 0, 44, 400],
     triana: [144, 122, 260, 70],
     plaza: [480, 0, 320, 82],
-    suelo: [144, 196, 96, 36]
+    suelo: [144, 196, 96, 36],
+    sol: [480, 264, 40, 40],
+    luna: [532, 264, 22, 22]
   };
   // Las torres, y las cajas con las que se choca: x, y, ancho (hasta abajo). Son
   // algo más pequeñas que el dibujo. «asoma» es lo menos que se ve de cada una.
@@ -41,12 +45,27 @@
     {dibujo: [0, 0, 40, 400], cajas: [[16, 9, 8], [10, 24, 20], [4, 37, 32]]},
     {dibujo: [408, 0, 64, 400], cajas: [[17, 7, 40], [8, 24, 48], [11, 62, 42]], asoma: 78}
   ];
+  // Lo que cuelga arriba, por turnos: los farolillos, siempre encendidos, y las ramas de un
+  // naranjo. Las cajas: medio ancho, y lo que les falta para llegar a la punta.
+  var COLGANTES = [
+    {dibujo: [96, 0, 44, 400], cajas: [[20, 4]], encendido: true},
+    {dibujo: [804, 0, 44, 400], cajas: [[17, 24], [11, 4]]}
+  ];
   // Por dónde se puede cortar Triana sin partir una casa ni el puente.
   var CORTES = [0, 18, 32, 52, 64, 86, 102, 122, 254];
   var NUBES = [[244, 196, 27, 10, 24, 20], [276, 196, 54, 20, 140, 48], [244, 196, 27, 10, 262, 14], [244, 196, 27, 10, 372, 62]];
   // La cabeza y el cuerpo de Silvio, desde su centro: x, y, ancho, alto.
   var CUERPO = [[0, -11, 14, 14], [-12, 2, 22, 9]];
-  var CIELO = ['#3fa9dc', '#5cbbe4', '#7fcceb', '#a6dcf0', '#cdeaf0', '#f3efd9', '#fbe3b4'];
+  // De día, al atardecer y de noche: el cielo, de arriba abajo, y la luz que tiñe lo de
+  // detrás (Triana, la plaza y las nubes), los obstáculos y el suelo. Silvio y los farolillos
+  // no se tiñen: de noche parecen encendidos.
+  var LUCES = [
+    {cielo: ['#3fa9dc', '#5cbbe4', '#7fcceb', '#a6dcf0', '#cdeaf0', '#f3efd9', '#fbe3b4']},
+    {cielo: ['#54569c', '#8463a6', '#b9719f', '#e38489', '#f6a176', '#fcc27a', '#ffe0a0'], detras: '#ffbfa0', torres: '#ffdcc6', ramas: '#ffe6d4', suelo: '#ffd0b0'},
+    {cielo: ['#0c1030', '#111740', '#182150', '#202c62', '#2b3a74', '#384a86', '#485c96'], detras: '#4f5d9c', torres: '#8d97cc', ramas: '#bcc6ee', suelo: '#7480ba'}
+  ];
+  // Las ventanas y los faroles encendidos: de dónde están en la hoja a dónde van.
+  var ENCENDIDO = [[480, 96, 320, 82, 480, 0], [480, 186, 260, 70, 144, 122]];
 
   /*
    * La música: el himno de Andalucía, solo la melodía, según la partitura oficial
@@ -270,7 +289,8 @@
     var calma = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     var hoja = new Image();
-    var cielo = document.createElement('canvas');
+    var cielos = LUCES.map(function () { return document.createElement('canvas'); });
+    var hojas = [hoja]; // la misma hoja con la luz de cada momento
     var girados = {};
     var ancho = 0;
     var alto = 0;
@@ -283,6 +303,8 @@
     var fondo = 0; // lo que ha avanzado lo de detrás, más despacio
     var prisa = 0;
     var orilla = Infinity; // dónde acaba Triana y empieza la plaza de toros
+    var luz = 0; // 0 de día, 1 al atardecer, 2 de noche
+    var poniente = 0; // de 0 a 1, lo que ha bajado el sol
     var x = 0;
     var y = 0;
     var vy = 0;
@@ -344,17 +366,66 @@
 
     // De franja a franja, con los puntos de una mezclados con los de la siguiente.
     function pintarCielo() {
-      cielo.width = Math.max(2, ancho);
-      cielo.height = Math.max(1, alto - SUELO);
-      var c = cielo.getContext('2d');
-      for (var fila = 0; fila < cielo.height; fila++) {
-        var v = fila / cielo.height * (CIELO.length - 1);
-        for (var col = 0; col < cielo.width; col++) {
-          var mezcla = v % 1 < 0.5 + ((col + fila) % 2 ? 0.125 : -0.125) ? 0 : 1;
-          c.fillStyle = CIELO[Math.min(CIELO.length - 1, Math.floor(v) + mezcla)];
-          c.fillRect(col, fila, 1, 1);
+      cielos.forEach(function (cielo, momento) {
+        cielo.width = Math.max(2, ancho);
+        cielo.height = Math.max(1, alto - SUELO);
+        var c = cielo.getContext('2d');
+        var colores = LUCES[momento].cielo.map(function (color) { return parseInt(color.slice(1), 16); });
+        var dibujo = c.createImageData(cielo.width, cielo.height);
+        for (var i = 0, fila = 0; fila < cielo.height; fila++) {
+          var v = fila / cielo.height * (colores.length - 1);
+          for (var col = 0; col < cielo.width; col++, i += 4) {
+            var mezcla = v % 1 < 0.5 + ((col + fila) % 2 ? 0.125 : -0.125) ? 0 : 1;
+            var color = colores[Math.min(colores.length - 1, Math.floor(v) + mezcla)];
+            dibujo.data[i] = color >> 16;
+            dibujo.data[i + 1] = color >> 8 & 255;
+            dibujo.data[i + 2] = color & 255;
+            dibujo.data[i + 3] = 255;
+          }
+        }
+        c.putImageData(dibujo, 0, 0);
+        if (momento === 2) { estrellas(c, cielo.width, cielo.height * 0.7); }
+      });
+    }
+
+    // Repartidas sin que se junten, y siempre en el mismo sitio.
+    function estrellas(c, w, h) {
+      for (var i = 0; i < w * h / 420; i++) {
+        c.fillStyle = i % 4 ? '#8e9ccf' : '#f6f1dc';
+        c.fillRect(Math.floor(i * 0.7549 % 1 * w), Math.floor(i * 0.5698 % 1 * h), 1, 1);
+      }
+    }
+
+    // La hoja con la luz del atardecer o de la noche. Se hace una vez.
+    function conLuz(momento) {
+      if (!hojas[momento]) {
+        var c = hojas[momento] = document.createElement('canvas');
+        c.width = hoja.naturalWidth;
+        c.height = hoja.naturalHeight;
+        var t = c.getContext('2d');
+        var l = LUCES[momento];
+        t.drawImage(hoja, 0, 0);
+        t.globalCompositeOperation = 'multiply';
+        t.fillStyle = l.detras;
+        t.fillRect(0, 0, c.width, c.height);
+        // Lo que no es de detrás se vuelve a poner con su color.
+        [[DIBUJOS.suelo, l.suelo], [COLGANTES[1].dibujo, l.ramas]].concat(TORRES.map(function (o) { return [o.dibujo, l.torres]; })).forEach(function (p) {
+          var d = p[0];
+          t.globalCompositeOperation = 'source-over';
+          t.drawImage(hoja, d[0], d[1], d[2], d[3], d[0], d[1], d[2], d[3]);
+          t.globalCompositeOperation = 'multiply';
+          t.fillStyle = p[1];
+          t.fillRect(d[0], d[1], d[2], d[3]);
+        });
+        // Teñir rellena también lo transparente: se recorta con la hoja.
+        t.globalCompositeOperation = 'destination-in';
+        t.drawImage(hoja, 0, 0);
+        t.globalCompositeOperation = 'source-over';
+        if (momento === 2) {
+          ENCENDIDO.forEach(function (e) { t.drawImage(hoja, e[0], e[1], e[2], e[3], e[4], e[5], e[2], e[3]); });
         }
       }
+      return hojas[momento];
     }
 
     /* ---------- Dibujo ---------- */
@@ -362,11 +433,33 @@
       return Math.round(n * k) / k;
     }
 
+    // Mientras cambia la luz se dibuja dos veces: con la de antes y, encima, la que llega.
+    function aLuz(dibujar) {
+      var momento = Math.floor(luz);
+      dibujar(momento);
+      if (luz > momento) {
+        tinta.globalAlpha = luz - momento;
+        dibujar(momento + 1);
+        tinta.globalAlpha = 1;
+      }
+    }
+
     function poner(d, dx, dy, altura, anchura) {
       var h = Math.min(altura === undefined ? d[3] : altura, d[3]);
       var w = Math.min(anchura === undefined ? d[2] : anchura, d[2]);
       if (h > 0 && w > 0 && dx < ancho && dx + w > 0) {
-        tinta.drawImage(hoja, d[0], d[1], w, h, redondo(dx), redondo(dy), w, h);
+        aLuz(function (momento) {
+          tinta.drawImage(conLuz(momento), d[0], d[1], w, h, redondo(dx), redondo(dy), w, h);
+        });
+      }
+    }
+
+    // El sol se va poniendo y la luna sale.
+    function astro(d, donde, altura, fuerza) {
+      if (fuerza > 0) {
+        tinta.globalAlpha = fuerza;
+        tinta.drawImage(hoja, d[0], d[1], d[2], d[3], redondo(ancho * donde - d[2] / 2), redondo(altura - d[3] / 2), d[2], d[3]);
+        tinta.globalAlpha = 1;
       }
     }
 
@@ -400,7 +493,11 @@
       var altura = y + (volando ? vy * resto : 0);
       tinta.setTransform(k, 0, 0, k, 0, 0);
       tinta.imageSmoothingEnabled = false;
-      tinta.drawImage(cielo, 0, 0);
+      aLuz(function (momento) { tinta.drawImage(cielos[momento], 0, 0); });
+      // Al anochecer acaba de esconderse detrás de las casas antes de apagarse.
+      var hundido = Math.max(0, luz - 1);
+      astro(DIBUJOS.sol, 0.7, suelo * (0.4 + 0.34 * poniente) + 130 * hundido, Math.min(luz, 1, 2 - hundido * 4));
+      astro(DIBUJOS.luna, 0.78, suelo * (0.56 - 0.28 * (luz - 1)), luz - 1);
       var vuelta = Math.max(ancho + 60, 440);
       NUBES.forEach(function (n) {
         poner(n, ((n[4] - suelto * 0.12) % vuelta + vuelta) % vuelta - 56, bajoBarra + n[5]);
@@ -415,11 +512,15 @@
         poner(m, e, suelo - m[3]);
       }
       obstaculos.forEach(function (o) {
-        var f = DIBUJOS.farolillos;
+        var f = o.colgante.dibujo;
         var ox = o.x - pico;
         if (ox > ancho + 40) { return; }
-        // Los farolillos cuelgan: se usa el final de la tira.
-        tinta.drawImage(hoja, f[0], f[1] + f[3] - o.arriba, f[2], o.arriba, redondo(ox - f[2] / 2), 0, f[2], o.arriba);
+        // Como cuelgan, se usa el final de la tira.
+        var tira = function (momento) {
+          tinta.drawImage(conLuz(momento), f[0], f[1] + f[3] - o.arriba, f[2], o.arriba, redondo(ox - f[2] / 2), 0, f[2], o.arriba);
+        };
+        if (o.colgante.encendido) { tira(0); }
+        else { aLuz(tira); }
         poner(o.torre.dibujo, ox - o.torre.dibujo[2] / 2, o.arriba + o.hueco, suelo - o.arriba - o.hueco);
       });
       var s = DIBUJOS.suelo;
@@ -447,7 +548,9 @@
 
     // Los que salen por la izquierda vuelven a entrar por la derecha.
     function colocar(o, donde, anterior) {
-      o.torre = TORRES[turno++ % TORRES.length]; // siempre por orden
+      // Siempre por orden.
+      o.colgante = COLGANTES[turno % COLGANTES.length];
+      o.torre = TORRES[turno++ % TORRES.length];
       var hueco = Math.round(dificultad(HUECO));
       var minimo = techo + (o.torre.asoma ? 12 : 22); // para que se le vea siempre un barril
       var maximo = Math.max(minimo, alto - SUELO - hueco - (o.torre.asoma || 26));
@@ -465,6 +568,8 @@
     function empezar() {
       estado = 'jugando';
       puntos = 0;
+      luz = 0;
+      poniente = 0;
       orilla = Infinity;
       cifra.data = '0';
       marcador.hidden = false;
@@ -501,7 +606,7 @@
         return CUERPO.some(function (c) {
           var l = x + c[0];
           var t = y + c[1];
-          if (l + c[2] > o.x - 20 && l < o.x + 20 && t < o.arriba - 4) {
+          if (o.colgante.cajas.some(function (b) { return l + c[2] > o.x - b[0] && l < o.x + b[0] && t < o.arriba - b[1]; })) {
             return true;
           }
           return o.torre.cajas.some(function (b) {
@@ -576,6 +681,8 @@
       if (puntos >= PLAZA && orilla === Infinity) {
         orilla = llegada();
       }
+      luz = Math.min(puntos >= NOCHE ? 2 : puntos >= TARDE ? 1 : 0, luz + dt / CAMBIO);
+      poniente += (Math.max(0, Math.min(1, (puntos - TARDE) / (NOCHE - TARDE))) - poniente) * Math.min(1, dt);
       // Al cambiar de orilla lo de detrás corre más, para que la plaza no tarde en llegar.
       prisa += ((orilla < Infinity && orilla - fondo > 30 ? 0.6 : 0) - prisa) * Math.min(1, dt * 3);
       fondo += trecho * (0.3 + prisa);
@@ -637,6 +744,8 @@
         silvio(1, giro);
         silvio(2, giro);
       }
+      conLuz(1);
+      conLuz(2);
     }
 
     /* ---------- Clic, toque y teclado ---------- */
@@ -720,7 +829,7 @@
       arrancar();
       (window.requestIdleCallback || window.setTimeout)(calentar);
     };
-    hoja.src = 'themes/custom/esn_redesign/images/juego/hoja.webp?2'; // cambiar el número al cambiar la hoja
+    hoja.src = 'themes/custom/esn_redesign/images/juego/hoja.webp?4'; // cambiar el número al cambiar la hoja
   }
 
   if (document.readyState === 'loading') {
